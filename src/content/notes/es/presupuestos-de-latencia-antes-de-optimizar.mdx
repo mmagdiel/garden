@@ -1,0 +1,18 @@
+---
+title: "Presupuestos de latencia antes de optimizar"
+summary: "Rastrea a dónde se van los milisegundos antes de decidir qué acelerar."
+lang: es
+pair: latency-budgets-before-optimization
+topics: [web]
+date: 2026-09-11
+eyebrow: "Ingeniería / Rendimiento"
+lead: "Cada solicitud tiene un presupuesto. Si lo gastas a ciegas, optimizarás lo que no es; si primero lo rastreas, el cuello de botella se delata solo."
+takeaway: "Un presupuesto convierte «hazlo más rápido» en un problema concreto de reparto."
+tags: ["Rendimiento", "Sistemas"]
+concepts: ["Ingeniería", "Rendimiento", "Sistemas"]
+coverTitle: "Presupuestos de latencia"
+---
+
+Un presupuesto de latencia empieza con el número que los usuarios sienten de verdad, por ejemplo 200 ms, y lo reparte entre las etapas de una solicitud: DNS, TLS, trabajo del servidor, consultas a la base de datos, renderizado. Hasta que no haces ese reparto, toda optimización es una suposición.
+
+El ejercicio da frutos de inmediato. Es habitual que los equipos descubran que su «API lenta» en realidad es rápida y que el tiempo se pierde en una consulta sin índice o en una llamada a un tercero que hace demasiados viajes. Primero mide, luego optimiza: el presupuesto te dice a dónde se fueron los milisegundos.

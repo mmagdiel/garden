@@ -401,9 +401,9 @@ Composition:
 | Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | solid: See projects | **Built**, needs real projects |
 | Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | solid: the demo or the code | **Built**, needs real content |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
-| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built**, needs Spanish posts |
-| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built**, needs Spanish posts |
-| Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built**, needs Spanish posts |
+| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built** |
+| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built** |
+| Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built** |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
 | 404 | — | Get back | One sentence and two links | solid: Go home | To build |
@@ -431,6 +431,7 @@ What goes where: **Learn** teaches step by step (including videos). **Blog** has
 - All code in articles and notes uses `CodeBlock`. A plain ``` block becomes one on its own; write `<CodeBlock file="src/rag.ts">` around it to name the file.
 - Posts and notes share these optional fields: `eyebrow`, `lead`, `takeaway`, `tags`, `concepts`, `coverTitle`, `updated`. Reading time is computed from the word count at build time: never store it.
 - Until a language has entries, its section index says so.
+- Publish a post in both languages at once, each with its own translated file name: the site stays symmetric and the EN / ES link always leads to the same content.
 - Always list with `listEntries(collection, lang)` from `@/lib/content`: it filters by language and drafts, and sorts.
 
 **Topics** in `src/lib/topics.ts`: ai, web, cloud, data, design, math, career. A starting list; adjust it with him and do not let it grow unchecked.

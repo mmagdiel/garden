@@ -1,0 +1,18 @@
+---
+title: "RAG: dale a tu modelo un mostrador de consulta"
+summary: "Cómo conectar modelos de lenguaje con contexto útil sin volver a entrenarlos."
+lang: es
+pair: rag-give-your-model-a-reference-desk
+topics: [ai]
+date: 2026-09-18
+eyebrow: "IA / Sistemas con LLM"
+lead: "Un modelo de lenguaje sabe lo que había en sus datos de entrenamiento y nada más. RAG lo resuelve dejándole consultar antes de hablar."
+takeaway: "Primero recuperar, después generar: respuestas apoyadas en tus propios documentos."
+tags: ["RAG", "LLM"]
+concepts: ["IA", "RAG", "LLM"]
+coverTitle: "Recuperación + generación"
+---
+
+La generación aumentada por recuperación divide el problema en dos. Primero, encuentra los pocos documentos relevantes para la pregunta, normalmente con embeddings y búsqueda vectorial. Después, entrega esos documentos al modelo como contexto y deja que escriba la respuesta.
+
+El resultado es un sistema que puede citar fuentes recientes, privadas o de nicho sin una sola actualización de gradiente. Cuando la respuesta es incorrecta, puedes depurar la recuperación: un fallo mucho más amable que un dato alucinado y grabado en los pesos.

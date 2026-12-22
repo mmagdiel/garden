@@ -1,0 +1,18 @@
+---
+title: "Idempotencia: la API que puedes reintentar sin miedo"
+summary: "Una pequeña decisión de diseño que evita que las solicitudes repetidas causen caos."
+lang: es
+pair: idempotency-the-retry-safe-api
+topics: [web]
+date: 2026-09-29
+eyebrow: "Ingeniería / Diseño de APIs"
+lead: "Las redes fallan de la peor manera posible: cuando el trabajo ya está hecho, pero antes de que llegue la confirmación. La idempotencia es lo que te permite reintentar sin miedo."
+takeaway: "Por qué «seguro de reintentar» es una propiedad que se diseña, no un error que se corrige después."
+tags: ["APIs", "Confiabilidad"]
+concepts: ["Ingeniería", "APIs", "Confiabilidad"]
+coverTitle: "Idempotencia"
+---
+
+Todo sistema distribuido termina haciéndose la misma pregunta: ¿esa solicitud llegó a completarse? Si un tiempo de espera agotado significa «quizás», la única respuesta segura es intentarlo de nuevo, y eso solo es seguro si repetir la solicitud no puede cobrar la tarjeta dos veces ni crear registros duplicados.
+
+El patrón es barato de adoptar: asigna a cada operación una clave única, guarda el resultado de la primera ejecución y devuélvelo cuando se repita. Una sola restricción en la base de datos convierte toda una clase de errores de reintento en una operación sin efecto.
