@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Private documents: the resumes hold personal data and this repository is public
+docs/*.pdf
