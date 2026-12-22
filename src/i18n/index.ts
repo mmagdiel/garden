@@ -18,7 +18,7 @@ export const projectsPath: Record<Lang, string> = { es: '/proyectos/', en: '/en/
 /** Page not found. Hosts serve the Spanish one for any missing URL; it sends /en/ visitors to the English one. */
 export const notFoundPath: Record<Lang, string> = { es: '/404/', en: '/en/404/' };
 
-/** Internal page, not indexed and not in the menu. */
+/** Linked from the footer: it shows visitors how the site is built. Not in the menu. */
 export const styleguidePath: Record<Lang, string> = { es: '/guia-de-estilos/', en: '/en/styleguide/' };
 
 /** Main menu order: Learn, Blog, Notes, Talks, About. Projects are the home page, so the logo leads to them.
@@ -27,7 +27,7 @@ export const menu: SectionKey[] = ['learn', 'blog', 'notes', 'talks', 'about'];
 
 const strings = {
   es: {
-    home: 'Inicio', learn: 'Aprende', blog: 'Blog', notes: 'Notas', talks: 'Charlas', about: 'Sobre mí', projects: 'Proyectos',
+    home: 'Inicio', learn: 'Aprende', blog: 'Blog', notes: 'Notas', talks: 'Charlas', about: 'Sobre mí', projects: 'Proyectos', styleguide: 'Guía de diseño',
     skip: 'Saltar al contenido', openMenu: 'Abrir menú', closeMenu: 'Cerrar menú', mainNav: 'Principal',
     toggleTheme: 'Cambiar entre tema claro y oscuro', otherLang: 'English', otherLangShort: 'EN',
     copy: 'Copiar', copied: 'Copiado', close: 'Cerrar', all: 'Todos', noResults: 'Nada con este filtro todavía.',
@@ -40,7 +40,7 @@ const strings = {
     email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
   },
   en: {
-    home: 'Home', learn: 'Learn', blog: 'Blog', notes: 'Notes', talks: 'Talks', about: 'About', projects: 'Projects',
+    home: 'Home', learn: 'Learn', blog: 'Blog', notes: 'Notes', talks: 'Talks', about: 'About', projects: 'Projects', styleguide: 'Style guide',
     skip: 'Skip to content', openMenu: 'Open menu', closeMenu: 'Close menu', mainNav: 'Main',
     toggleTheme: 'Switch between light and dark theme', otherLang: 'Español', otherLangShort: 'ES',
     copy: 'Copy', copied: 'Copied', close: 'Close', all: 'All', noResults: 'Nothing under this filter yet.',

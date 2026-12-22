@@ -1,8 +1,8 @@
 ---
-// Two compact rows: signature and name facing the contact links and sections, then copyright and a closing line.
+// Two compact rows: signature (it leads to the projects) and name facing the contact links and sections, then copyright and a closing line.
 import Signature from '../ui/Signature.astro';
 import Icon from '../ui/Icon.astro';
-import { getLang, menu, routes, t } from '@/i18n';
+import { getLang, menu, routes, styleguidePath, t } from '@/i18n';
 import { site } from '@/lib/site';
 const lang = getLang(Astro.url);
 const s = t(lang);
@@ -17,15 +17,15 @@ const contact = [
   <div class="mx-auto max-w-page px-4 md:px-6">
     <div class="flex flex-col gap-x-6 gap-y-4 md:flex-row md:items-end md:justify-between">
       <div>
-        <Signature class="w-44 text-brand-decor" />
+        <a class="site-footer__signature" href={routes.home[lang]} aria-label={s.projects}><Signature class="w-44 text-brand-decor" /></a>
         <p class="mt-3 text-h3 font-semibold text-heading">{site.author}</p>
       </div>
       <div class="md:grid md:justify-items-end">
         {contact.length > 0 && <ul class="flex flex-wrap gap-x-5">
           {contact.map(c => <li><a class="site-footer__contact" href={c.href} rel={c.rel}><Icon name={c.icon} />{c.label}</a></li>)}
         </ul>}
-        <nav aria-label={s.footerNav} class="flex flex-wrap gap-x-5">
-          <a href={routes.home[lang]}>{s.projects}</a>
+        <nav aria-label={s.footerNav} class="flex flex-wrap gap-x-4 lg:gap-x-5">
+          <a href={styleguidePath[lang]}>{s.styleguide}</a>
           {menu.map(key => <a href={routes[key][lang]}>{s[key]}</a>)}
         </nav>
       </div>

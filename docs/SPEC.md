@@ -313,12 +313,12 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
 
 - **Menu:** Aprende · Blog · Notas · Charlas · Sobre mí (Learn · Blog · Notes · Talks · About). Its order is `menu` in `src/i18n/index.ts`. It lists all of them, including sections still to be built. Before publishing, check that no link leads to a 404.
-- **Projects are not in the menu.** They are the home page, and the logo leads there. The footer does link to them by name.
+- **Projects are not in the menu.** They are the home page, and the logo leads there. The signature in the footer leads there too.
 - The current section is green with the stroke under it: `aria-current="page"` on the section itself and `"true"` on its inner pages.
 - Under 768px the menu moves to a panel that slides in from the right.
 - Do not add a CTA to the header: the hero's is the one that leads.
 
-**Footer.** One, the same on every page, and compact: two rows with no line between them. First row: the handwritten signature over the name on the left; on the right, the contact links (GitHub, LinkedIn, email) with their Tabler icons and a visible label, over the links to Projects and the menu sections. Second row: the copyright and the closing line ("Built with intention. Written with curiosity." / "Hecho con intención. Escrito con curiosidad."). Under 768px everything stacks on the left. Links and email come from `src/lib/site.ts` (`social`, `email`); empty ones are not rendered. Every text is in the page's language: never mix languages on the same page.
+**Footer.** One, the same on every page, and compact: two rows with no line between them. First row: the handwritten signature, which links to the projects, over the name on the left; on the right, the contact links (GitHub, LinkedIn, email) with their Tabler icons and a visible label, over the links to the style guide and the menu sections. The style guide shows recruiters a whole design system at work. Second row: the copyright and the closing line ("Built with intention. Written with curiosity." / "Hecho con intención. Escrito con curiosidad."). Under 768px everything stacks on the left. Links and email come from `src/lib/site.ts` (`social`, `email`); empty ones are not rendered. Every text is in the page's language: never mix languages on the same page.
 
 ### content/ · cards for lists
 
