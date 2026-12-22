@@ -1,21 +1,18 @@
 ---
-import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import ContourButton from "../components/ContourButton.astro";
-import ArticleCard from "../components/ArticleCard.astro";
-import { featured, notes, allNotes, categories } from "../data/notes";
+import Base from "../../layouts/Base.astro";
+import ContourButton from "../../components/ContourButton.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { featured, notes, allNotes, categories } from "../../data/notes";
 
 const featuredHref = `/blog/${featured.slug}`;
 const totalNotes = allNotes.length;
 ---
 
 <Base
-  title="Blog · Magdiel Márquez"
+  title="Blog"
   description="Brief explorations of mathematics, AI, and engineering. One focused idea at a time."
 >
-  <Header />
-  <main
+  <div
     class="flex w-full flex-col gap-12 px-6 pb-[72px] pt-16 md:px-12 xl:px-24"
   >
     <section
@@ -170,8 +167,7 @@ const totalNotes = allNotes.length;
         You’re all caught up / {totalNotes} of {totalNotes} notes
       </p>
     </section>
-  </main>
-  <Footer />
+  </div>
 
   <script>
     const filterButtons = Array.from(

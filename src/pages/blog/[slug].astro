@@ -1,7 +1,5 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import {
   allNotes,
@@ -33,11 +31,10 @@ const position = `NOTE ${noteNumber(note)} / ${note.category.toUpperCase()}`;
 ---
 
 <Base
-  title={`${note.title} · Magdiel Márquez`}
+  title={note.title}
   description={note.excerpt}
 >
-  <Header />
-  <main
+  <div
     class="flex w-full flex-col gap-10 px-6 pb-[72px] pt-10 md:px-12 xl:px-24"
   >
     <nav class="flex w-full items-start justify-between" aria-label="Breadcrumb">
@@ -204,8 +201,7 @@ const position = `NOTE ${noteNumber(note)} / ${note.category.toUpperCase()}`;
         {related.map((item) => <ArticleCard note={item} />)}
       </div>
     </section>
-  </main>
-  <Footer />
+  </div>
 
   <script>
     const copyButton = document.getElementById("copy-link");
