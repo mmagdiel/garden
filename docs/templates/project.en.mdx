@@ -1,0 +1,59 @@
+---
+# Copy this file to src/content/projects/en/ (its name becomes the URL) and its pair project.es.mdx to src/content/projects/es/.
+title: "One line that says what the project achieves"   # 80 characters at most
+summary: "Who it is for, what it does and the most important figure."   # 180 characters at most
+lang: en
+pair: my-project            # the same in both languages
+topics: [web]               # 1 to 3 from src/lib/topics.ts
+year: 2026
+role: Client project        # or Personal project
+stack: [Astro, TypeScript]  # 8 at most; the first 4 show on the card
+image: ../../../assets/projects/my-project/hero.jpg   # 16:9, 1920 x 1080
+imageAlt: "What the image shows."
+url: https://client-site.com/   # production, never development
+# repo: https://github.com/mmagdiel/my-project   # only if it is public
+order: 5                    # lower goes first
+draft: true                 # shows in development; remove it to publish
+---
+import Shots from '@/components/content/Shots.astro';
+import first from '@/assets/projects/my-project/first.jpg';
+import second from '@/assets/projects/my-project/second.jpg';
+import phoneOne from '@/assets/projects/my-project/phone-one.jpg';
+import phoneTwo from '@/assets/projects/my-project/phone-two.jpg';
+import phoneThree from '@/assets/projects/my-project/phone-three.jpg';
+import phoneFour from '@/assets/projects/my-project/phone-four.jpg';
+
+## The problem
+
+Who had the problem and why it mattered. Two or three sentences.
+
+## What I did
+
+One sentence that sums up the solution. Then the steps or the parts:
+
+1. **The first thing.** One sentence.
+2. **The second thing.** One sentence.
+3. **The third thing.** One sentence.
+
+{/* Desktop captures: in pairs, 4:3 (1920 x 1440). No personal data. */}
+<Shots items={[
+  { src: first, title: 'Two or three words', text: 'One short sentence.', alt: 'What the capture shows.' },
+  { src: second, title: 'Two or three words', text: 'One short sentence.', alt: 'What the capture shows.' },
+]} />
+
+{/* Phone captures: always four, 780 x 1688. */}
+<Shots kind="phone" items={[
+  { src: phoneOne, title: 'First screen', alt: 'What the capture shows.' },
+  { src: phoneTwo, title: 'Second screen', alt: 'What the capture shows.' },
+  { src: phoneThree, title: 'Third screen', alt: 'What the capture shows.' },
+  { src: phoneFour, title: 'Fourth screen', alt: 'What the capture shows.' },
+]} />
+
+## Decisions and trade-offs
+
+- **The decision in a few words.** Why you made it and what it cost in exchange.
+- **Another decision.** Three to five in total.
+
+## Outcome
+
+What changed for the client or the users, with real figures. If there are none, say so without making them up.

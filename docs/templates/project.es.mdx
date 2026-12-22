@@ -1,0 +1,59 @@
+---
+# Copia este archivo en src/content/projects/es/ (el nombre será la URL) y su par project.en.mdx en src/content/projects/en/.
+title: "Una línea que dice qué logra el proyecto"   # máximo 80 caracteres
+summary: "Para quién es, qué hace y la cifra más importante."   # máximo 180 caracteres
+lang: es
+pair: my-project            # igual en los dos idiomas
+topics: [web]               # 1 a 3 de src/lib/topics.ts
+year: 2026
+role: Proyecto para cliente # o Proyecto personal
+stack: [Astro, TypeScript]  # máximo 8; las 4 primeras salen en la tarjeta
+image: ../../../assets/projects/my-project/hero.jpg   # 16:9, 1920 x 1080
+imageAlt: "Qué se ve en la imagen."
+url: https://sitio-del-cliente.com/   # producción, nunca desarrollo
+# repo: https://github.com/mmagdiel/my-project   # solo si es público
+order: 5                    # el menor va primero
+draft: true                 # se ve en desarrollo; quítalo para publicar
+---
+import Shots from '@/components/content/Shots.astro';
+import first from '@/assets/projects/my-project/first.jpg';
+import second from '@/assets/projects/my-project/second.jpg';
+import phoneOne from '@/assets/projects/my-project/phone-one.jpg';
+import phoneTwo from '@/assets/projects/my-project/phone-two.jpg';
+import phoneThree from '@/assets/projects/my-project/phone-three.jpg';
+import phoneFour from '@/assets/projects/my-project/phone-four.jpg';
+
+## El problema
+
+Quién tenía el problema y por qué importaba. Dos o tres frases.
+
+## Qué hice
+
+Una frase que resume la solución. Luego, los pasos o las partes:
+
+1. **Lo primero.** Una frase.
+2. **Lo segundo.** Una frase.
+3. **Lo tercero.** Una frase.
+
+{/* Capturas de computador: de dos en dos, 4:3 (1920 x 1440). Sin datos personales. */}
+<Shots items={[
+  { src: first, title: 'Dos o tres palabras', text: 'Una frase corta.', alt: 'Qué se ve en la captura.' },
+  { src: second, title: 'Dos o tres palabras', text: 'Una frase corta.', alt: 'Qué se ve en la captura.' },
+]} />
+
+{/* Capturas de celular: siempre cuatro, 780 x 1688. */}
+<Shots kind="phone" items={[
+  { src: phoneOne, title: 'Primera pantalla', alt: 'Qué se ve en la captura.' },
+  { src: phoneTwo, title: 'Segunda pantalla', alt: 'Qué se ve en la captura.' },
+  { src: phoneThree, title: 'Tercera pantalla', alt: 'Qué se ve en la captura.' },
+  { src: phoneFour, title: 'Cuarta pantalla', alt: 'Qué se ve en la captura.' },
+]} />
+
+## Decisiones y costos
+
+- **La decisión en pocas palabras.** Por qué la tomaste y qué costó a cambio.
+- **Otra decisión.** De tres a cinco en total.
+
+## Resultado
+
+Qué cambió para el cliente o los usuarios, con cifras reales. Si no hay cifras, dilo sin inventarlas.

@@ -428,7 +428,7 @@ What goes where: **Learn** teaches step by step (including videos). **Blog** has
 **Collections** (`src/content.config.ts`): `projects`, `learn`, `blog`, `notes` and `talks`. One file per language, in `src/content/blog/es/` and `src/content/blog/en/`. The `pair` field is the same in both versions and joins them. The file name is the URL.
 
 - Files starting with `_` are ignored; `blog/es/_template.mdx` is the article template.
-- `draft: true` shows an entry in `npm run dev` and never in a build. The four sample projects in each language are drafts: they are there to see the layout. Delete them when there are enough real ones.
+- `draft: true` shows an entry in `npm run dev` and never in a build. To add a project, copy both templates in `docs/templates/`: they set the sections, the captures and their sizes.
 - Projects are sorted by `order`, lower first. The first one with `featured: true` leads the home page. Mark only one. Give every `image` an `imageAlt` that says what it shows. Take the captures on the development server; `url` always points to the client's production site, never to `canvastetic.cloud`, except for his own projects hosted there. Temporary exception: the clinic, until its production site is back. Never capture personal data, such as leads.
 - All code in articles and notes uses `CodeBlock`. A plain ``` block becomes one on its own; write `<CodeBlock file="src/rag.ts">` around it to name the file.
 - Posts and notes share these optional fields: `eyebrow`, `lead`, `takeaway`, `tags`, `concepts`, `coverTitle`, `updated`. Reading time is computed from the word count at build time: never store it.
