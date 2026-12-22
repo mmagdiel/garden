@@ -1,10 +1,10 @@
 ---
-import Base from "../layouts/Base.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import ContourButton from "../components/ContourButton.astro";
-import ArticleCard from "../components/ArticleCard.astro";
-import { featured, notes, allNotes, categories } from "../data/notes";
+import Base from "@/layouts/Base.astro";
+
+import Footer from "@/components/Footer.astro";
+import ContourButton from "@/components/ContourButton.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
+import { featured, notes, allNotes, categories } from "@/data/notes";
 
 const featuredHref = `/blog/${featured.slug}`;
 const totalNotes = allNotes.length;
@@ -14,7 +14,6 @@ const totalNotes = allNotes.length;
   title="Blog · Magdiel Márquez"
   description="Brief explorations of mathematics, AI, and engineering. One focused idea at a time."
 >
-  <Header />
   <main
     class="flex w-full flex-col gap-12 px-6 pb-[72px] pt-16 md:px-12 xl:px-24"
   >

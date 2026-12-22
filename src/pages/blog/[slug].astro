@@ -1,14 +1,14 @@
 ---
-import Base from "../../layouts/Base.astro";
-import Header from "../../components/Header.astro";
-import Footer from "../../components/Footer.astro";
-import ArticleCard from "../../components/ArticleCard.astro";
+import Base from "@/layouts/Base.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ArticleCard from "@/components/ArticleCard.astro";
 import {
   allNotes,
   noteNumber,
   relatedNotes,
   type Note,
-} from "../../data/notes";
+} from "@/data/notes";
 
 export function getStaticPaths() {
   return allNotes.map((note) => ({
