@@ -9,11 +9,14 @@ role: Proyecto para cliente
 stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
 image: ../../../assets/projects/clinic/hero.jpg
 imageAlt: "Inicio de la página: el titular Tu piel, renovada con precisión clínica sobre un video grande con botón de reproducir."
+url: https://laser-co2-fractal.canvastetic.cloud/
 order: 2
 ---
 import Shots from '@/components/content/Shots.astro';
 import treatments from '@/assets/projects/clinic/treatments.jpg';
 import assessment from '@/assets/projects/clinic/assessment.jpg';
+import about from '@/assets/projects/clinic/about.jpg';
+import form from '@/assets/projects/clinic/form.jpg';
 import phoneVideo from '@/assets/projects/clinic/phone-video.jpg';
 import phoneTreatments from '@/assets/projects/clinic/phone-treatments.jpg';
 import phoneAssessment from '@/assets/projects/clinic/phone-assessment.jpg';
@@ -35,6 +38,8 @@ Construí una página guiada por un video, un formato conocido como VSL (*video 
 <Shots items={[
   { src: treatments, title: 'Los tratamientos', text: 'Se abren después de 45 segundos de video.', alt: 'Sección de la página con tres tarjetas de tratamientos y sus fotos.' },
   { src: assessment, title: 'La evaluación', text: 'Dos preguntas que preparan la llamada de ventas.', alt: 'Pregunta qué es lo que más incomoda de la piel, con cuatro respuestas para elegir.' },
+  { src: about, title: 'La clínica', text: 'Quiénes son, con criterio médico.', alt: 'Presentación de la clínica sobre la foto de una persona con gafas de protección.' },
+  { src: form, title: 'El contacto', text: 'Tres datos y un botón.', alt: 'Formulario con nombre, teléfono y correo, junto a los datos de la clínica.' },
 ]} />
 
 <Shots kind="phone" items={[

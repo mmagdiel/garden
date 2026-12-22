@@ -9,11 +9,14 @@ role: Client project
 stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
 image: ../../../assets/projects/clinic/hero.jpg
 imageAlt: "Top of the page, in Spanish: a headline about renewed skin over a large video with a play button."
+url: https://laser-co2-fractal.canvastetic.cloud/
 order: 2
 ---
 import Shots from '@/components/content/Shots.astro';
 import treatments from '@/assets/projects/clinic/treatments.jpg';
 import assessment from '@/assets/projects/clinic/assessment.jpg';
+import about from '@/assets/projects/clinic/about.jpg';
+import form from '@/assets/projects/clinic/form.jpg';
 import phoneVideo from '@/assets/projects/clinic/phone-video.jpg';
 import phoneTreatments from '@/assets/projects/clinic/phone-treatments.jpg';
 import phoneAssessment from '@/assets/projects/clinic/phone-assessment.jpg';
@@ -35,6 +38,8 @@ I built a page led by a video, a format known as a VSL (video sales letter):
 <Shots items={[
   { src: treatments, title: 'The treatments', text: 'They open after 45 seconds of video.', alt: 'Section of the page with three treatment cards and their photos.' },
   { src: assessment, title: 'The assessment', text: 'Two questions that prepare the sales call.', alt: 'It asks what bothers you most about your skin, with four answers to choose from.' },
+  { src: about, title: 'The clinic', text: 'Who they are, with medical judgment.', alt: 'Introduction to the clinic over a photo of a person wearing protective goggles.' },
+  { src: form, title: 'The contact form', text: 'Three fields and a button.', alt: 'Form with name, phone and email, next to the details of the clinic.' },
 ]} />
 
 <Shots kind="phone" items={[
