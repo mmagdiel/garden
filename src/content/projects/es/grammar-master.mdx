@@ -1,0 +1,45 @@
+---
+title: "Grammar Master: la app con la que aprobé mi examen de inglés"
+summary: "Necesitaba aprobar un examen difícil, así que construí mi propia herramienta de estudio: 21 temas de gramática para leer, analizar, escribir y hablar."
+lang: es
+pair: grammar-master
+topics: [web]
+year: 2026
+role: Proyecto personal
+stack: [Astro, React, TypeScript, Tailwind CSS, Web Speech API, PWA, Docker]
+image: ../../../assets/projects/grammar-master.png
+imageAlt: "Ejercicio para hablar: la app muestra una frase en inglés, un botón para escucharla y un micrófono para repetirla."
+url: https://english.canvastetic.cloud/
+repo: https://github.com/mmagdiel/studyEnglishExam
+order: 1
+featured: true
+---
+## El problema
+
+Estudiaba inglés en una academia de Bogotá. En el nivel avanzado se analiza a fondo cada tema de gramática, y el examen era especialmente difícil. Necesitaba una forma de practicar cada estructura, entender para qué se usa y decirla en voz alta.
+
+## Qué hice
+
+Construí una aplicación que convierte cada tema en práctica. Hoy tiene 21 temas, 104 objetivos comunicativos y 1.058 ejercicios. Cada tema se trabaja de cinco formas:
+
+- **Estudiar:** para qué sirve cada estructura, con ejemplos.
+- **Leer:** reconocer la intención de una frase, como pedir permiso u ofrecer algo.
+- **Estructuras:** identificar primero la forma gramatical y luego su propósito.
+- **Hablar:** escuchar una frase, repetirla y ver cuánto entendió el navegador.
+- **Escribir:** ordenar las palabras hasta armar la frase.
+
+Al final hay una prueba que mezcla todo: 12 ejercicios al azar, y termina al tercer error. No dice de qué tema viene cada uno: hay que reconocerlo.
+
+## Decisiones y costos
+
+- **Sin cuentas ni servidor.** El sitio es estático y el puntaje se guarda en el navegador. Es simple y privado; a cambio, el progreso no pasa de un dispositivo a otro.
+- **La voz la pone el navegador.** Uso la Web Speech API para escuchar y reconocer, sin servicios de pago. El reconocimiento no existe en todos los navegadores, así que la prueba cambia esos ejercicios por otros cuando el micrófono no está disponible.
+- **Una nota de voz sencilla.** Comparo las palabras reconocidas con las de la frase, y se aprueba con el 80 %. Sirve para practicar, aunque no evalúa el acento ni la entonación.
+- **TypeScript cuida el contenido.** Si un ejercicio apunta a un objetivo que no existe en su tema, el proyecto no compila. Con más de mil ejercicios, eso evita errores difíciles de ver.
+- **Se instala como una app.** Es una PWA que guarda todas sus páginas en el celular, para poder abrirla sin conexión.
+
+## Resultado
+
+Aprobé el examen. Varios de mis compañeros también la instalaron en su celular, y les ayudó a aprobar.
+
+Construí la herramienta que necesitaba y fui su primer usuario.

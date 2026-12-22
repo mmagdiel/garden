@@ -40,7 +40,10 @@ export const collections = {
     loader: from('projects'),
     schema: ({ image }) => z.object({
       ...base, year: z.number().int(), role: z.string(), stack: z.array(z.string()).max(8),
-      image: image().optional(), url: z.url().optional(), repo: z.url().optional(), featured: z.boolean().default(false),
+      image: image().optional(),
+      /** What the image shows. Read aloud on the project page. */
+      imageAlt: z.string().optional(),
+      url: z.url().optional(), repo: z.url().optional(), featured: z.boolean().default(false),
       /** Lower goes first. */
       order: z.number().default(100),
     }),

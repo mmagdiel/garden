@@ -1,0 +1,45 @@
+---
+title: "Grammar Master: the app that helped me pass my English exam"
+summary: "I had a hard exam to pass, so I built my own study tool: 21 grammar topics to read, analyze, write and say out loud."
+lang: en
+pair: grammar-master
+topics: [web]
+year: 2026
+role: Personal project
+stack: [Astro, React, TypeScript, Tailwind CSS, Web Speech API, PWA, Docker]
+image: ../../../assets/projects/grammar-master.png
+imageAlt: "Speaking exercise: the app shows a sentence in English, a button to listen to it and a microphone to repeat it."
+url: https://english.canvastetic.cloud/
+repo: https://github.com/mmagdiel/studyEnglishExam
+order: 1
+featured: true
+---
+## The problem
+
+I was studying English at an academy in Bogotá. The advanced level takes every grammar topic apart, and the exam was especially hard. I needed a way to practice each structure, understand what it is for and say it out loud.
+
+## What I did
+
+I built an app that turns each topic into practice. Today it has 21 topics, 104 communicative goals and 1,058 exercises. You work on each topic in five ways:
+
+- **Study:** what each structure is for, with examples.
+- **Read:** recognize the intent of a sentence, such as asking for permission or offering something.
+- **Structures:** identify the grammatical form first, then its purpose.
+- **Speak:** listen to a sentence, repeat it and see how much the browser understood.
+- **Write:** put the words in order to build the sentence.
+
+At the end, a test mixes everything: 12 random exercises, and it ends at the third mistake. It does not say which topic each one comes from: you have to recognize it.
+
+## Decisions and trade-offs
+
+- **No accounts, no backend.** The site is static and the score stays in the browser. That is simple and private; in exchange, progress does not move between devices.
+- **The browser provides the voice.** I use the Web Speech API to listen and to recognize speech, with no paid services. Not every browser supports recognition, so the test swaps those exercises for others when the microphone is not available.
+- **A simple speaking score.** I compare the recognized words with the ones in the sentence, and 80% is a pass. It works for practice, but it does not grade accent or intonation.
+- **TypeScript looks after the content.** If an exercise points to a goal that does not exist in its topic, the project does not compile. With more than a thousand exercises, that prevents mistakes that are hard to spot.
+- **It installs like an app.** It is a PWA that keeps all its pages on the phone, so it opens without a connection.
+
+## Outcome
+
+I passed the exam. Several of my classmates installed it on their phones too, and it helped them pass.
+
+I built the tool I needed and I was its first user.
