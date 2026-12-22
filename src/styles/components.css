@@ -16,6 +16,8 @@
 .frame--enter .frame__mask { animation: frame-enter 700ms var(--ease-out) both; }
 /* Without JavaScript: a plain border. The <head> script adds the .js class. */
 html:not(.js) [data-frame] { box-shadow: inset 0 0 0 1.5px var(--frame-color); }
+/* Controls that only work with JavaScript. */
+html:not(.js) .js-only { display: none !important; }
 
 /* ---------- Button ---------------------------------------------------------- */
 .btn {

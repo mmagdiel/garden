@@ -6,7 +6,11 @@ import Icon from './Icon.astro';
 import { getLang, t } from '@/i18n';
 import { codeTheme } from '@/lib/code-theme.mjs';
 interface Props { file?: string; lang?: string; code?: string }
-const { file, lang = 'ts', code } = Astro.props;
+const { file, code } = Astro.props;
+// The ``` block inside may already be a CodeBlock (see Pre.astro): keep only its <pre>.
+const slotted = code ? '' : await Astro.slots.render('default');
+const pre = slotted.match(/<pre[\s\S]*<\/pre>/)?.[0] ?? slotted;
+const lang = Astro.props.lang ?? pre.match(/data-language="([^"]+)"/)?.[1] ?? 'ts';
 const s = t(getLang(Astro.url));
 ---
 <figure class="code" data-code>
@@ -14,7 +18,7 @@ const s = t(getLang(Astro.url));
     <span>{file ?? lang}</span>
     <button type="button" class="code__copy" data-done={s.copied}><Icon name="copy" /><span aria-live="polite">{s.copy}</span></button>
   </figcaption>
-  {code ? <Code code={code} lang={lang as any} theme={codeTheme as any} /> : <slot />}
+  {code ? <Code code={code} lang={lang as any} theme={codeTheme as any} /> : <Fragment set:html={pre} />}
 </figure>
 <script>
   document.querySelectorAll('[data-code]').forEach(block => {

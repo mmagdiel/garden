@@ -1,0 +1,18 @@
+---
+title: "Idempotency: the retry-safe API"
+summary: "One small design decision that keeps repeated requests from causing chaos."
+lang: en
+pair: idempotency-the-retry-safe-api
+topics: [web]
+date: 2026-09-29
+eyebrow: "Engineering / API Design"
+lead: "Networks fail in the worst possible way: after the work is done but before the confirmation arrives. Idempotency is what lets you retry without fear."
+takeaway: "Why ‘safe to retry’ is a property you design in, not a bug you patch later."
+tags: ["APIs", "Reliability"]
+concepts: ["Engineering", "APIs", "Reliability"]
+coverTitle: "Idempotency"
+---
+
+Every distributed system eventually asks the same question: did that request actually go through? If a timeout means maybe, the only safe response is to try again — and that is only safe if repeating the request can’t charge the card twice or create duplicate records.
+
+The pattern is cheap to adopt: give each operation a unique key, store the result of the first execution, and return it on replay. One database constraint turns a whole class of retry bugs into a no-op.

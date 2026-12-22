@@ -11,3 +11,7 @@ export const topics = {
 } as const;
 export type Topic = keyof typeof topics;
 export const topicKeys = Object.keys(topics) as [Topic, ...Topic[]];
+
+/** Free-form tags that do not repeat a topic already on screen ("AI" next to the AI badge). */
+export const extraTags = (tags: string[], list: Topic[], lang: 'es' | 'en') =>
+  tags.filter(tag => !list.some(topic => topics[topic][lang].toLowerCase() === tag.toLowerCase()));

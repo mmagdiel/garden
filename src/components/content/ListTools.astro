@@ -1,0 +1,66 @@
+---
+// Search, topic chips and sort order for the <div id="…"> grid whose cards carry data-topics, data-search and data-date.
+// A card with data-featured is already shown above the grid: it only joins the grid while searching or filtering.
+import Button from '../ui/Button.astro';
+import Chip from '../ui/Chip.astro';
+import Field from '../ui/Field.astro';
+import { getLang, t } from '@/i18n';
+import { topics, type Topic } from '@/lib/topics';
+interface Props { target: string; label: string; topics: { key: Topic; count: number }[]; total: number }
+const { target, label, topics: list, total } = Astro.props;
+const lang = getLang(Astro.url);
+const s = t(lang);
+---
+<div class="js-only grid gap-5" data-list-tools={target}>
+  <div class="flex flex-wrap items-center justify-between gap-x-8 gap-y-2">
+    <div class="w-full sm:w-72"><Field id={`${target}-search`} label={label} type="search" autocomplete="off" /></div>
+    <Button variant="text" icon="arrow-down" data-sort data-newest={s.newestFirst} data-oldest={s.oldestFirst}><span>{s.newestFirst}</span></Button>
+  </div>
+  <div class="flex flex-wrap gap-2" role="group" aria-label={s.filterByTopic}>
+    <Chip active data-topic="">{s.all} · {total}</Chip>
+    {list.map(({ key, count }) => <Chip data-topic={key}>{topics[key][lang]} · {count}</Chip>)}
+  </div>
+  <p class="text-sm" role="status" data-status data-empty={s.noResults} data-showing={s.showing}></p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-list-tools]').forEach(root => {
+    const grid = document.getElementById(root.dataset.listTools!)!;
+    const cards = [...grid.children] as HTMLElement[];
+    const chips = root.querySelectorAll<HTMLElement>('.chip');
+    const search = root.querySelector<HTMLInputElement>('input')!;
+    const sort = root.querySelector<HTMLButtonElement>('[data-sort]')!;
+    const status = root.querySelector<HTMLElement>('[data-status]')!;
+    const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    let topic = '';
+    let newest = true;
+    const apply = () => {
+      const query = plain(search.value.trim());
+      const active = !!topic || !!query;
+      let found = 0;
+      for (const card of cards) {
+        const { topics = '', search: text = '', featured } = card.dataset;
+        const match = (!topic || topics.split(' ').includes(topic)) && plain(text).includes(query);
+        card.hidden = !match || (!active && featured !== undefined);
+        if (match) found++;
+      }
+      status.textContent = found
+        ? status.dataset.showing!.replace('{n}', String(found)).replace('{total}', String(cards.length))
+        : status.dataset.empty!;
+    };
+    root.addEventListener('click', e => {
+      const chip = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+      if (!chip) return;
+      topic = chip.dataset.topic!;
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+      apply();
+    });
+    search.addEventListener('input', apply);
+    sort.addEventListener('click', () => {
+      newest = !newest;
+      sort.querySelector('span')!.textContent = newest ? sort.dataset.newest! : sort.dataset.oldest!;
+      sort.querySelector('.icon')!.classList.toggle('rotate-180', !newest);
+      grid.append(...cards.sort((a, b) => (newest ? -1 : 1) * (a.dataset.date ?? '').localeCompare(b.dataset.date ?? '')));
+    });
+    apply();
+  });
+</script>

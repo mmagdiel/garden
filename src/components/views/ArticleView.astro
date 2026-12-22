@@ -1,0 +1,116 @@
+---
+// One post or one note, in either language. The body comes from the MDX file.
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Section from '../site/Section.astro';
+import Badge from '../ui/Badge.astro';
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+import Button from '../ui/Button.astro';
+import Cover from '../ui/Cover.astro';
+import Pre from '../ui/Pre.astro';
+import ArticleCard from '../content/ArticleCard.astro';
+import { formatDate, getLang, routes, t } from '@/i18n';
+import { articleCard, listEntries, readingMinutes, relatedArticles, translationUrl } from '@/lib/content';
+import { site } from '@/lib/site';
+import { extraTags, topics } from '@/lib/topics';
+interface Props { entry: CollectionEntry<'blog' | 'notes'> }
+const { entry } = Astro.props;
+const { data, collection } = entry;
+const lang = getLang(Astro.url);
+const s = t(lang);
+const copy = {
+  es: {
+    blog: { one: 'Artículo', inside: 'En este artículo', all: 'Todos los artículos' },
+    notes: { one: 'Nota', inside: 'En esta nota', all: 'Todas las notas' },
+    related: 'Sigue el hilo', talk: 'Hablemos',
+  },
+  en: {
+    blog: { one: 'Article', inside: 'In this article', all: 'All articles' },
+    notes: { one: 'Note', inside: 'In this note', all: 'All notes' },
+    related: 'Keep following the thread', talk: 'Let’s talk',
+  },
+}[lang];
+const own = copy[collection];
+const tech = data.topics.includes('ai');
+const color = tech ? 'tech' : 'brand';
+const topic = topics[data.topics[0]][lang];
+
+// Numbered from the oldest to the newest, so the newest has the highest number.
+const siblings = await listEntries(collection, lang);
+const number = String(siblings.length - siblings.findIndex(e => e.id === entry.id)).padStart(3, '0');
+const related = await relatedArticles(entry, lang);
+const initials = site.author.split(/\s+/).slice(0, 2).map(word => word[0]).join('');
+const shareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(new URL(Astro.url.pathname, Astro.site).href)}`;
+const { Content } = await render(entry);
+---
+<Base title={data.title} description={data.summary} section={collection} alternate={await translationUrl(collection, data.pair, lang)}>
+  <PageHeader title={data.title} eyebrow={data.eyebrow} lead={data.lead ?? data.summary} tech={tech}>
+    <div slot="before" class="mb-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <Breadcrumbs items={[{ label: s[collection], href: routes[collection][lang] }, { label: data.title }]} />
+      <p class="font-mono text-sm">{own.one} {number} / {topic}</p>
+    </div>
+    <Fragment slot="actions">
+      <div class="flex items-center gap-3">
+        <span class="grid size-11 place-items-center rounded-md bg-subtle text-sm font-medium text-brand" aria-hidden="true">{initials}</span>
+        <div class="text-sm">
+          <p class="font-medium text-heading">{site.author}</p>
+          <p><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time> · {readingMinutes(entry)} {s.minutes}</p>
+          {data.updated && <p>{s.updated}: <time datetime={data.updated.toISOString().slice(0, 10)}>{formatDate(data.updated, lang)}</time></p>}
+        </div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {'kind' in data && <Badge>{s[data.kind]}</Badge>}
+        {data.topics.map(x => <Badge color={topics[x].color === 'tech' ? 'tech' : 'neutral'}>{topics[x][lang]}</Badge>)}
+        {extraTags(data.tags, data.topics, lang).map(x => <Badge>{x}</Badge>)}
+      </div>
+    </Fragment>
+  </PageHeader>
+
+  <div class="mx-auto grid max-w-page gap-12 px-4 pt-4 pb-16 md:px-6 lg:grid-cols-[minmax(0,42rem)_minmax(0,16rem)] lg:justify-between">
+    <article class="min-w-0">
+      <Cover title={data.coverTitle ?? data.title} topic={topic} color={color} class="mb-10" />
+      <div class="prose"><Content components={{ pre: Pre }} /></div>
+      <span class:list={['brand-stroke mt-10', tech && 'bg-tech-decor!']} aria-hidden="true"></span>
+      <div class="mt-10 border-t border-line pt-6 text-sm">
+        <p class="font-medium text-heading">{s.writtenBy} {site.author}</p>
+        <p class="mt-2">{site.bio[lang]}</p>
+      </div>
+    </article>
+
+    <aside class="grid content-start gap-5 border-t border-line pt-6 text-sm lg:sticky lg:top-24 lg:self-start lg:border-t-0 lg:pt-0" aria-label={own.inside}>
+      {(data.takeaway || data.concepts.length > 0) && <div class="grid gap-3">
+        <p class="font-semibold text-heading">{own.inside}</p>
+        {data.takeaway && <p>{data.takeaway}</p>}
+        {data.concepts.length > 0 && <ul class="grid gap-1 border-t border-line pt-3">{data.concepts.map(x => <li>{x}</li>)}</ul>}
+      </div>}
+      <div>
+        <p class="font-semibold text-heading">{s.share}</p>
+        <div class="mt-1 flex flex-wrap gap-x-5 lg:flex-col lg:items-start">
+          <Button variant="text" icon="link" class="js-only" data-copy-link data-done={s.linkCopied} data-failed={s.linkNotCopied}>{s.copyLink}</Button>
+          <Button variant="text" icon="brand-linkedin" href={shareUrl} target="_blank" rel="noopener">LinkedIn</Button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  {related.length > 0 && <Section title={copy.related} id="related" class="border-t border-line">
+    <a slot="link" class="link py-2.5" href={routes[collection][lang]}>{own.all}</a>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(e => <ArticleCard {...articleCard(e, lang)} />)}</div>
+  </Section>}
+
+  <div class="mx-auto max-w-page px-4 pb-section md:px-6">
+    <Button variant="signature" size="lg" href={`mailto:${site.email}`} icon="arrow-up-right">{copy.talk}</Button>
+  </div>
+</Base>
+<script>
+  import { toast } from '@/lib/toast';
+  document.querySelectorAll<HTMLElement>('[data-copy-link]').forEach(button => button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      toast(button.dataset.done!, 'success');
+    } catch {
+      toast(button.dataset.failed!, 'error');
+    }
+  }));
+</script>

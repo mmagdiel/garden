@@ -273,6 +273,7 @@ All in `src/components/`. Import them with `@/components/...`.
 | `Alert` | `type`: success, warning, error, info · `title` | A message inside the page |
 | `Field` | `id`, `label`, `type`, `hint`, `error`, `options`, `required` | Every form field |
 | `CodeBlock` | `file`, `lang`, `code` or a ``` block inside | Code with a file name and a copy button |
+| `Pre` | — | Turns the plain ``` blocks of an MDX body into `CodeBlock`: `<Content components={{ pre: Pre }} />` |
 | `Tabs` | `id`, `label`, `items`, one slot per item | Equivalent alternatives (npm / pnpm) |
 | `Dialog` | `id`, `title`, slot `actions` | Confirm. Opens with `data-open="id"`; closes with `data-close`, Esc or a click outside |
 | `Quote` | `author`, `source` | One highlighted sentence. One per page |
@@ -308,7 +309,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
 
-- **Menu:** Aprende · Blog · Notas · Charlas · Sobre mí (Learn · Blog · Notes · Talks · About). Its order is `menu` in `src/i18n/index.ts`. It lists only sections whose pages exist in both languages: add each one when it is built. With an empty menu, the header shows no menu and no menu button.
+- **Menu:** Aprende · Blog · Notas · Charlas · Sobre mí (Learn · Blog · Notes · Talks · About). Its order is `menu` in `src/i18n/index.ts`. It lists all of them, including sections still to be built. Before publishing, check that no link leads to a 404.
 - **Projects are not in the menu.** They are the home page, and the logo leads there. The footer does link to them by name.
 - The current section is green with the stroke under it: `aria-current="page"` on the section itself and `"true"` on its inner pages.
 - Under 768px the menu moves to a panel that slides in from the right.
@@ -322,7 +323,9 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 |---|---|
 | `FeaturedProject` | The project that leads the home page. Wide `signature` card with a button |
 | `ProjectCard` | Every other project |
-| `ArticleCard` | Blog posts and notes. `minutes` is optional |
+| `ArticleCard` | Blog posts and notes: `{...articleCard(entry, lang)}` from `@/lib/content` gives it everything |
+| `FeaturedArticle` | The newest post, at the top of the blog. Wide `signature` card with its cover |
+| `ListTools` | Search, topic chips with counts and sort order for a grid. `target` = id of the grid, `label`, `topics` |
 | `MediaCard` | Learn and talks: cover, title and a line of data in `meta` |
 | `TopicFilter` | Chips that filter a grid. `target` = id of the grid, `topics` |
 
@@ -331,13 +334,13 @@ They take collection data directly. With the `ai` topic they turn tech on their 
 ```astro
 <TopicFilter target="post-grid" topics={['ai', 'web']} />
 <div id="post-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-  {posts.map(p => <ArticleCard {...p.data} href={entryUrl('blog', p.id, lang)} />)}
+  {posts.map(p => <ArticleCard {...articleCard(p, lang)} />)}
 </div>
 ```
 
 ### views/ · whole pages
 
-A view is one page in both languages: it reads the language from the URL, and each route file only renders it. `HomeView` and `ProjectView` are done; follow them for the rest.
+A view is one page in both languages: it reads the language from the URL, and each route file only renders it. `HomeView`, `ProjectView`, `BlogView`, `NotesView` and `ArticleView` (posts and notes) are done; follow them for the rest.
 
 ## 7. How to build a page
 
@@ -350,7 +353,7 @@ import PageHeader from '@/components/site/PageHeader.astro';
 import Section from '@/components/site/Section.astro';
 import ArticleCard from '@/components/content/ArticleCard.astro';
 import { getLang } from '@/i18n';
-import { entryUrl, listEntries } from '@/lib/content';
+import { articleCard, listEntries } from '@/lib/content';
 const lang = getLang(Astro.url);
 const copy = {
   es: { title: 'Lo que aprendo llevando IA a producción', lead: 'Artículos con código que puedes probar.', all: 'Todos los artículos' },
@@ -362,7 +365,7 @@ const posts = await listEntries('blog', lang);
   <PageHeader title={copy.title} lead={copy.lead} />
   <Section title={copy.all} id="posts">
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {posts.map(p => <ArticleCard {...p.data} href={entryUrl('blog', p.id, lang)} />)}
+      {posts.map(p => <ArticleCard {...articleCard(p, lang)} />)}
     </div>
   </Section>
 </Base>
@@ -396,16 +399,16 @@ Composition:
 | Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | signature: See projects | **Built**, needs real projects |
 | Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | signature: the demo or the code | **Built**, needs real content |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
-| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | To build |
-| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | To build |
-| Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | To build |
+| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built**, needs Spanish posts |
+| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built**, needs Spanish posts |
+| Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built**, needs Spanish posts |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
 | 404 | — | Get back | One sentence and two links | signature: Go home | To build |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
 
-`/proyectos/` and `/en/projects/` redirect to the home page. A section enters `menu` only once its pages exist in both languages.
+`/proyectos/` and `/en/projects/` redirect to the home page.
 
 ## 8. Two languages
 
@@ -423,7 +426,9 @@ What goes where: **Learn** teaches step by step (including videos). **Blog** has
 - Files starting with `_` are ignored; `blog/es/_template.mdx` is the article template.
 - `draft: true` shows an entry in `npm run dev` and never in a build. The four sample projects in each language are drafts: they are there to see the layout. Delete them when the real ones exist.
 - Projects are sorted by `order`, lower first. The first one with `featured: true` leads the home page. Mark only one.
-- All code in articles and notes uses `CodeBlock`.
+- All code in articles and notes uses `CodeBlock`. A plain ``` block becomes one on its own; write `<CodeBlock file="src/rag.ts">` around it to name the file.
+- Posts and notes share these optional fields: `eyebrow`, `lead`, `takeaway`, `tags`, `concepts`, `coverTitle`, `updated`. Reading time is computed from the word count at build time: never store it.
+- Until a language has entries, its section index says so.
 - Always list with `listEntries(collection, lang)` from `@/lib/content`: it filters by language and drafts, and sorts.
 
 **Topics** in `src/lib/topics.ts`: ai, web, cloud, data, design, math, career. A starting list; adjust it with him and do not let it grow unchecked.

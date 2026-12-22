@@ -14,6 +14,24 @@ const base = {
   topics: z.array(z.enum(topicKeys)).min(1).max(3),
   draft: z.boolean().default(false),
 };
+/** Shared by blog and notes. Reading time is not here: it is computed from the text (src/lib/content.ts). */
+const article = {
+  ...base,
+  date: z.coerce.date(),
+  updated: z.coerce.date().optional(),
+  /** Small line above the title. */
+  eyebrow: z.string().optional(),
+  /** Opening paragraph under the title. Falls back to "summary". */
+  lead: z.string().optional(),
+  /** One sentence for the sidebar: what the reader takes away. */
+  takeaway: z.string().optional(),
+  /** Free-form labels shown on cards. "topics" is the closed list used to filter. */
+  tags: z.array(z.string()).default([]),
+  /** Free-form subjects listed in the sidebar. */
+  concepts: z.array(z.string()).default([]),
+  /** Short title for the cover, 2 to 6 words. Falls back to "title". */
+  coverTitle: z.string().optional(),
+};
 const from = (folder: string) => glob({ pattern: '**/[^_]*.{md,mdx}', base: `./src/content/${folder}` });
 
 export const collections = {
@@ -35,12 +53,12 @@ export const collections = {
   /** Long, edited articles. */
   blog: defineCollection({
     loader: from('blog'),
-    schema: z.object({ ...base, date: z.coerce.date(), updated: z.coerce.date().optional(), minutes: z.number().int().positive() }),
+    schema: z.object(article),
   }),
   /** Brief: a hack or a snippet, like a GitHub gist. */
   notes: defineCollection({
     loader: from('notes'),
-    schema: z.object({ ...base, date: z.coerce.date(), kind: z.enum(['note', 'experiment', 'paper']).default('note') }),
+    schema: z.object({ ...article, kind: z.enum(['note', 'snippet', 'experiment', 'paper']).default('note') }),
   }),
   /** Talks given at events. */
   talks: defineCollection({

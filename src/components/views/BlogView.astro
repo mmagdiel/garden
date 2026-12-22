@@ -1,0 +1,51 @@
+---
+// Blog index in both languages: the newest post, then all of them with search, filter and sort.
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Section from '../site/Section.astro';
+import ArticleCard from '../content/ArticleCard.astro';
+import FeaturedArticle from '../content/FeaturedArticle.astro';
+import ListTools from '../content/ListTools.astro';
+import { getLang } from '@/i18n';
+import { articleCard, listEntries } from '@/lib/content';
+import { topicKeys } from '@/lib/topics';
+
+const lang = getLang(Astro.url);
+const copy = {
+  es: {
+    title: 'Ideas en foco', all: 'Últimos artículos', search: 'Buscar artículos',
+    lead: 'Exploraciones de matemáticas, IA e ingeniería. Una idea a la vez, desde los primeros principios hasta los sistemas que construimos.',
+    count: (n: number) => `${n} ${n === 1 ? 'artículo' : 'artículos'} / siempre con curiosidad`,
+    empty: 'Todavía no hay artículos en español.',
+  },
+  en: {
+    title: 'Ideas in focus', all: 'Latest articles', search: 'Search articles',
+    lead: 'Explorations of mathematics, AI, and engineering. One focused idea at a time, from first principles to the systems we build.',
+    count: (n: number) => `${n} ${n === 1 ? 'article' : 'articles'} / always curious`,
+    empty: 'There are no articles in English yet.',
+  },
+}[lang];
+
+const posts = (await listEntries('blog', lang)).map(post => articleCard(post, lang));
+const featured = posts[0];
+const used = topicKeys
+  .map(key => ({ key, count: posts.filter(p => p.topics.includes(key)).length }))
+  .filter(({ count }) => count > 0);
+const searchText = (p: (typeof posts)[number]) => [p.title, p.summary, p.eyebrow, ...p.tags, ...p.concepts].join(' ');
+// Never leave a single card on the last row.
+const columns = (posts.length - 1) % 3 === 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3';
+---
+<Base title="Blog" description={copy.lead} section="blog">
+  <PageHeader title={copy.title} lead={copy.lead}>
+    {posts.length > 0 && <p slot="actions" class="font-mono text-sm">{copy.count(posts.length)}</p>}
+  </PageHeader>
+  {featured ? <Section title={copy.all} id="articles">
+    <FeaturedArticle {...featured} />
+    {posts.length > 1 && <Fragment>
+      <div class="mt-12"><ListTools target="article-grid" label={copy.search} topics={used} total={posts.length} /></div>
+      <div id="article-grid" class:list={['mt-6 grid gap-5', columns]}>
+        {posts.map(p => <ArticleCard {...p} data-search={searchText(p)} data-date={p.date.toISOString()} data-featured={p === featured ? '' : undefined} />)}
+      </div>
+    </Fragment>}
+  </Section> : <Section><p class="text-center text-lg">{copy.empty}</p></Section>}
+</Base>

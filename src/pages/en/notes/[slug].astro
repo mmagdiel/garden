@@ -1,0 +1,7 @@
+---
+import ArticleView from '@/components/views/ArticleView.astro';
+import { listEntries, slug } from '@/lib/content';
+export const getStaticPaths = async () =>
+  (await listEntries('notes', 'en')).map(entry => ({ params: { slug: slug(entry.id) }, props: { entry } }));
+---
+<ArticleView entry={Astro.props.entry} />

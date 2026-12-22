@@ -16,8 +16,8 @@ export type SectionKey = keyof typeof routes;
 export const projectsPath: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 
 /** Main menu order: Learn, Blog, Notes, Talks, About. Projects are the home page, so the logo leads to them.
-    List only sections whose pages exist in both languages; add each one when it is built. */
-export const menu: SectionKey[] = [];
+    It lists every section, including the ones still to be built. */
+export const menu: SectionKey[] = ['learn', 'blog', 'notes', 'talks', 'about'];
 
 const strings = {
   es: {
@@ -28,7 +28,9 @@ const strings = {
     minutes: 'min de lectura', previous: 'Anterior', next: 'Siguiente', nextProject: 'Siguiente proyecto', filterByTopic: 'Filtrar por tema', breadcrumbs: 'Ruta de navegación',
     pagination: 'Paginación', featured: 'destacado', viewCase: 'Ver el caso', liveDemo: 'Ver en vivo', sourceCode: 'Ver el código',
     tutorial: 'Tutorial', guide: 'Guía', course: 'Curso', video: 'Video',
-    note: 'nota', experiment: 'experimento', paper: 'paper',
+    note: 'nota', snippet: 'snippet', experiment: 'experimento', paper: 'paper',
+    newestFirst: 'Más recientes primero', oldestFirst: 'Más antiguos primero', showing: 'Mostrando {n} de {total}', readArticle: 'Leer el artículo',
+    updated: 'Actualizado', writtenBy: 'Escrito por', share: 'Compartir', copyLink: 'Copiar enlace', linkCopied: 'Enlace copiado', linkNotCopied: 'No se pudo copiar. Copia la dirección desde el navegador.',
     email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
   },
   en: {
@@ -39,7 +41,9 @@ const strings = {
     minutes: 'min read', previous: 'Previous', next: 'Next', nextProject: 'Next project', filterByTopic: 'Filter by topic', breadcrumbs: 'Breadcrumb',
     pagination: 'Pagination', featured: 'featured', viewCase: 'See the case study', liveDemo: 'See it live', sourceCode: 'See the code',
     tutorial: 'Tutorial', guide: 'Guide', course: 'Course', video: 'Video',
-    note: 'note', experiment: 'experiment', paper: 'paper',
+    note: 'note', snippet: 'snippet', experiment: 'experiment', paper: 'paper',
+    newestFirst: 'Newest first', oldestFirst: 'Oldest first', showing: 'Showing {n} of {total}', readArticle: 'Read the article',
+    updated: 'Updated', writtenBy: 'Written by', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied', linkNotCopied: 'Could not copy. Copy the address from your browser.',
     email: 'Email', footerNav: 'Footer', closing: 'Built with intention. Written with curiosity.',
   },
 } as const;
