@@ -2,7 +2,7 @@
 import type { HTMLAttributes } from 'astro/types';
 import Icon from './Icon.astro';
 type BaseProps = {
-  /** signature = invites (CTA). solid = confirms. text = tertiary. icon = icon only, requires aria-label. */
+  /** solid = the main action. signature = the personal invitation. text = tertiary. icon = icon only, requires aria-label. */
   variant?: 'signature' | 'solid' | 'text' | 'icon';
   color?: 'brand' | 'accent' | 'tech' | 'danger';
   size?: 'sm' | 'md' | 'lg';

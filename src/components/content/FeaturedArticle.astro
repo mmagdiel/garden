@@ -20,7 +20,7 @@ const color = list.includes('ai') ? 'tech' : 'brand';
       <h3 class="mt-2 font-display text-h2 font-medium">{title}</h3>
       <p class="mt-3">{summary}</p>
       <div class="mt-5 flex flex-wrap gap-2"><Badge color="accent">{s.featured}</Badge>{list.map(x => <Badge color={topics[x].color === 'tech' ? 'tech' : 'neutral'}>{topics[x][lang]}</Badge>)}{extraTags(tags, list, lang).map(x => <Badge>{x}</Badge>)}</div>
-      <Button variant="signature" color={color} href={href} icon="arrow-right" class="mt-7" aria-label={`${s.readArticle}: ${title}`}>{s.readArticle}</Button>
+      <Button size="lg" color={color} href={href} icon="arrow-right" iconEnd class="mt-7" aria-label={`${s.readArticle}: ${title}`}>{s.readArticle}</Button>
     </div>
   </div>
 </Card>

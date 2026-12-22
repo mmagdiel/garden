@@ -29,8 +29,8 @@ const next = all.length > 1 ? all[(all.findIndex(p => p.id === entry.id) + 1) % 
     {data.image && <Image src={data.image} alt="" class="w-full rounded-lg" widths={[800, 1200, 1800]} sizes="(max-width: 72rem) 100vw, 72rem" />}
     <div class="prose"><Content components={{ pre: Pre }} /></div>
     {(data.url || data.repo) && <div class="flex flex-wrap items-center gap-5">
-      {data.url && <Button variant="signature" size="lg" href={data.url} icon="arrow-up-right">{s.liveDemo}</Button>}
-      {data.repo && <Button variant={data.url ? 'text' : 'signature'} href={data.repo} icon="brand-github">{s.sourceCode}</Button>}
+      {data.url && <Button size="lg" href={data.url} icon="arrow-up-right" iconEnd>{s.liveDemo}</Button>}
+      {data.repo && <Button variant={data.url ? 'text' : 'solid'} size={data.url ? 'md' : 'lg'} href={data.repo} icon="brand-github">{s.sourceCode}</Button>}
     </div>}
   </div>
   {next && <section class="border-t border-line py-12"><div class="mx-auto max-w-page px-4 md:px-6">

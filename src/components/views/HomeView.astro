@@ -36,7 +36,7 @@ const showFilter = rest.length >= 6 && used.length > 1;
   <PageHeader large eyebrow="Forward Deployed Engineer" title={copy.title.join(' ')} lead={copy.lead}>
     <span slot="title">{copy.title[0]} <span class="text-brand-heading">{copy.title[1]}</span></span>
     <Fragment slot="actions">
-      {projects.length > 0 && <Button variant="signature" size="lg" href="#projects" icon="arrow-down">{copy.cta}</Button>}
+      {projects.length > 0 && <Button size="lg" href="#projects" icon="arrow-down" iconEnd>{copy.cta}</Button>}
       <Button variant="text" href={routes.about[lang]}>{copy.about}</Button>
     </Fragment>
   </PageHeader>

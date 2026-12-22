@@ -58,7 +58,7 @@ These make a piece recognizable. A good page uses at least three. None of them i
 | Sign | What it is | Where |
 |---|---|---|
 | Logo | An M and a hexagon in one open stroke | Header, favicon, avatars |
-| Signature frame | A rectangle in one gesture, thick at the start and thin at the end | CTAs and cards |
+| Signature frame | A rectangle in one gesture, thick at the start and thin at the end | The invitation to talk, and cards |
 | Brand stroke | A bar that starts round and ends in a point | Under the home headline, current page, tabs, covers |
 | Green on cream or ink | Emerald as the only dominant color | Everywhere |
 | Fraunces | High contrast serif | Headings only |
@@ -186,17 +186,18 @@ Only `transform`, `opacity`, colors and shadows are animated; the button glint a
 
 ### 5.1 Button
 
-How to choose: **signature invites, solid confirms.**
+How to choose: **solid leads, signature invites to talk.** The main action of a view is solid. The frame is kept for the personal invitation, so it stays special.
 
 | Variant | What for | Where | Sizes |
 |---|---|---|---|
-| `signature` | Invite: "See projects", "Subscribe", "Hire me" | Hero, end of page, call-to-action band | md 44px, lg 52px |
-| `solid` | Confirm or run: send, save, apply, delete | Forms, dialogs, tools | sm 32, md 40, lg 48 |
+| `signature` | Invite to talk: "Let's talk", "Invite me", "Write to me" | End of page, call-to-action band. Never inside a `signature` card | md 44px, lg 52px |
+| `solid` | The main action: "See projects", "Read the article", send, save, delete | Hero, `signature` cards, forms, dialogs, tools | sm 32, md 40, lg 48 |
 | `text` | Tertiary: "Read the blog", "Cancel" | Next to the other two | any |
 | `icon` | Copy, close, open menu | Bars; requires `aria-label` | 44px |
 
 ```astro
-<Button variant="signature" size="lg" href="#projects" icon="arrow-down">See projects</Button>
+<Button size="lg" href="#projects" icon="arrow-down" iconEnd>See projects</Button>
+<Button variant="signature" size="lg" href="mailto:…" icon="arrow-up-right">Let's talk</Button>
 <Button type="submit" icon="send">Send message</Button>
 <Button color="danger" data-open="delete-draft">Delete draft</Button>
 <Button loading>Sending</Button>
@@ -204,7 +205,8 @@ How to choose: **signature invites, solid confirms.**
 
 Rules:
 
-- One `signature` button per section, and never inside forms or dialogs. Pair it with a `text` button, not with another `signature`.
+- One `signature` button per page, and never inside forms, dialogs or `signature` cards: a frame inside a frame cancels both.
+- One large `solid` button per section leads. Pair it with a `text` button, not with another `solid`.
 - `danger` never uses the frame (the component throws). If it deletes data, confirm with `<Dialog>`.
 - The label is a verb that says what happens: "Send message", not "OK".
 - If it navigates, it is a link (`href`). If it changes something, it is a button.
@@ -290,7 +292,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 
 - `base`: informs, not clickable. Has a surface, a border and a shadow.
 - `interactive`: leads to a **single** place. At rest, thin border and no background; on hover or focus the border becomes the frame. No links or buttons inside: the whole card is the link. Topics go as `Badge`, not `Tag`.
-- `signature`: the most important thing in the view, with the frame always on. A button is allowed here.
+- `signature`: the most important thing in the view, with the frame always on. One `solid` button is allowed here.
 
 **Pills, which one:** not clickable, `Badge`. Leads to another page, `Tag`. Filters what is on screen, `Chip`. Two badge colors per card at most, besides neutral.
 
@@ -396,15 +398,15 @@ Composition:
 
 | Page | Spanish / English URL | Goal | Sections | Main action | Status |
 |---|---|---|---|---|---|
-| Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | signature: See projects | **Built**, needs real projects |
-| Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | signature: the demo or the code | **Built**, needs real content |
+| Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | solid: See projects | **Built**, needs real projects |
+| Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | solid: the demo or the code | **Built**, needs real content |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
 | Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built**, needs Spanish posts |
 | Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built**, needs Spanish posts |
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built**, needs Spanish posts |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
-| 404 | — | Get back | One sentence and two links | signature: Go home | To build |
+| 404 | — | Get back | One sentence and two links | solid: Go home | To build |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
 
@@ -477,6 +479,7 @@ Do not reopen them unless Magdiel asks:
 | No tertiary text | Two levels are enough |
 | Frame with no background; not on avatars or thumbnails | A gap was visible |
 | Topics and free-form tags are `Badge`, not `Tag`, until topic pages exist | A `Tag` must lead somewhere |
+| Main actions are `solid`; the framed button is only for the invitation to talk | With every CTA framed, no page showed a solid button, and featured cards had a frame inside a frame |
 | "Let's talk" is a `signature` button at the end of the article page | The header carries no CTA |
 | Pills without the signature gesture | They repeat a lot |
 | Code always on ink | A brand sign |
@@ -492,7 +495,7 @@ Out of scope for now: carousels, sortable tables, date pickers, scroll animation
 - [ ] Names, comments and commits in English. Visible text in the language of the page.
 - [ ] Viewed in light and dark, at 360, 768 and 1280px.
 - [ ] Walked through with Tab from start to end.
-- [ ] One `signature` button per section at most, and none in forms.
+- [ ] The main action is `solid`. One `signature` button per page at most, and none in forms or framed cards.
 - [ ] Exists in Spanish and English, and the language link leads to the same page.
 - [ ] No invented data, no unmarked filler text.
 - [ ] At least three brand signs are recognizable.
@@ -678,7 +681,7 @@ Sample SVG, 200 × 52 in brand green. It shows the shape; do not stretch it.
 import type { HTMLAttributes } from 'astro/types';
 import Icon from './Icon.astro';
 type BaseProps = {
-  /** signature = invites (CTA). solid = confirms. text = tertiary. icon = icon only, requires aria-label. */
+  /** solid = the main action. signature = the personal invitation. text = tertiary. icon = icon only, requires aria-label. */
   variant?: 'signature' | 'solid' | 'text' | 'icon';
   color?: 'brand' | 'accent' | 'tech' | 'danger';
   size?: 'sm' | 'md' | 'lg';

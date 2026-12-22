@@ -16,10 +16,10 @@ const date = new Date('2026-01-15');
   <section class="flex flex-wrap items-center gap-8"><Logo class="w-16!" /><Signature class="w-40 text-brand-decor" /></section>
   <section class="grid gap-4"><h3>Buttons</h3>
     <div class="flex flex-wrap items-center gap-4">
-      <Button variant="signature" size="lg" href="#" icon="arrow-right">See projects</Button><Button variant="signature" color="accent">Hire me</Button><Button variant="signature" color="tech">Read the paper</Button>
+      <Button variant="signature" size="lg" href="#" icon="arrow-up-right">Let’s talk</Button><Button variant="signature" color="accent">Hire me</Button><Button variant="signature" color="tech">Write to me</Button>
     </div>
     <div class="flex flex-wrap items-center gap-4">{colors.map(c => <Button color={c}>{labels[c]}</Button>)}</div>
-    <div class="flex flex-wrap items-center gap-4"><Button size="lg" icon="send">Send message</Button><Button size="sm">Apply</Button><Button loading>Sending</Button><Button disabled>Send</Button></div>
+    <div class="flex flex-wrap items-center gap-4"><Button size="lg" href="#" icon="arrow-right" iconEnd>See projects</Button><Button size="lg" icon="send">Send message</Button><Button size="sm">Apply</Button><Button loading>Sending</Button><Button disabled>Send</Button></div>
     <div class="flex flex-wrap items-center gap-4"><Button variant="signature" loading>Opening</Button><Button variant="text" href="#">Read the blog</Button><Button variant="text" color="danger">Discard</Button><Button variant="icon" aria-label="Copy" icon="copy" /></div>
   </section>
   <section class="grid gap-4"><h3>Cards</h3>
