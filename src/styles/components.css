@@ -331,7 +331,10 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .menu-panel .nav-link { min-height: 52px; padding: 0; font-size: var(--text-lg); border-bottom: 1px solid var(--line); }
 .menu-panel .nav-link::after { left: 0; right: 55%; bottom: 6px; }
 .site-footer { border-top: 1px solid var(--line); padding-block: 48px 32px; font-size: var(--text-sm); }
-.site-footer a:not(.btn) { color: var(--body); text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; }
+.site-footer a:not(.btn) { color: var(--body); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a.site-footer__contact { gap: 8px; color: var(--brand); font-weight: 500; }
+.site-footer a.site-footer__contact .icon { width: 18px; height: 18px; color: var(--brand-decor); }
+.site-footer a.site-footer__contact:hover { color: var(--brand-strong); }
 .site-footer a:not(.btn):hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
 
 /* ---------- 16:9 cover (articles, videos, social) ---------------------------

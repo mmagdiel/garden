@@ -308,13 +308,13 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
 
-- **Menu:** Aprende · Blog · Notas · Charlas · Sobre mí (Learn · Blog · Notes · Talks · About). Its order is `menu` in `src/i18n/index.ts`.
+- **Menu:** Aprende · Blog · Notas · Charlas · Sobre mí (Learn · Blog · Notes · Talks · About). Its order is `menu` in `src/i18n/index.ts`. It lists only sections whose pages exist in both languages: add each one when it is built. With an empty menu, the header shows no menu and no menu button.
 - **Projects are not in the menu.** They are the home page, and the logo leads there. The footer does link to them by name.
 - The current section is green with the stroke under it: `aria-current="page"` on the section itself and `"true"` on its inner pages.
 - Under 768px the menu moves to a panel that slides in from the right.
 - Do not add a CTA to the header: the hero's is the one that leads.
 
-**Footer.** Signature, copyright, links and social. Social links come from `src/lib/site.ts`; empty ones are not rendered.
+**Footer.** The same on every page. From top to bottom: the handwritten signature with the name, the contact links (GitHub, LinkedIn, email) with their Tabler icons and a visible label, the links to Projects and the menu sections, and a last row with the copyright and the closing line ("Built with intention. Written with curiosity." / "Hecho con intención. Escrito con curiosidad."). Links and email come from `src/lib/site.ts` (`social`, `email`); empty ones are not rendered. Every text is in the page's language: never mix languages on the same page.
 
 ### content/ · cards for lists
 
@@ -405,7 +405,7 @@ Composition:
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are short and unpolished: something learned, an experiment, a paper being read; AI research goes here. **Talks** are given at events.
 
-`/proyectos/` and `/en/projects/` redirect to the home page. Until a section is built, its menu link leads to a 404: build the pages before publishing, or remove the item from `menu`.
+`/proyectos/` and `/en/projects/` redirect to the home page. A section enters `menu` only once its pages exist in both languages.
 
 ## 8. Two languages
 

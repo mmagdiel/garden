@@ -16,21 +16,21 @@ const current = (key: SectionKey) => key !== section ? undefined : Astro.url.pat
   <div class="mx-auto max-w-page px-4 md:px-6">
     <div class="site-header__row">
       <a class="site-header__logo" href={routes.home[lang]} aria-label={`${site.name}, ${s.home}`} aria-current={current('home')}><Logo />{site.name}</a>
-      <nav class="site-header__nav" aria-label={s.mainNav}>
+      {menu.length > 0 && <nav class="site-header__nav" aria-label={s.mainNav}>
         {menu.map(key => <a class="nav-link" href={routes[key][lang]} aria-current={current(key)}>{s[key]}</a>)}
-      </nav>
+      </nav>}
       <a class="nav-link" href={alternate} hreflang={other} lang={other} aria-label={s.otherLang}>{s.otherLangShort}</a>
       <ThemeToggle />
-      <Button variant="icon" class="site-header__menu" popovertarget="mobile-menu" aria-label={s.openMenu} icon="menu-2" />
+      {menu.length > 0 && <Button variant="icon" class="site-header__menu" popovertarget="mobile-menu" aria-label={s.openMenu} icon="menu-2" />}
     </div>
   </div>
 </header>
-<div class="menu-panel" id="mobile-menu" popover>
+{menu.length > 0 && <div class="menu-panel" id="mobile-menu" popover>
   <div class="flex justify-end"><Button variant="icon" popovertarget="mobile-menu" popovertargetaction="hide" aria-label={s.closeMenu} icon="x" /></div>
   <nav aria-label={s.mainNav}>
     {menu.map(key => <a class="nav-link" href={routes[key][lang]} aria-current={current(key)}>{s[key]}</a>)}
   </nav>
-</div>
+</div>}
 <script>
   const header = document.querySelector<HTMLElement>('[data-header]')!;
   const update = () => header.toggleAttribute('data-scrolled', scrollY > 8);

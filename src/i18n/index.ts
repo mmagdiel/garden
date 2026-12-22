@@ -15,8 +15,9 @@ export type SectionKey = keyof typeof routes;
 /** Where each project page lives. Its index is the home page. */
 export const projectsPath: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 
-/** Main menu order. Projects are the home page, so the logo leads to them. */
-export const menu: SectionKey[] = ['learn', 'blog', 'notes', 'talks', 'about'];
+/** Main menu order: Learn, Blog, Notes, Talks, About. Projects are the home page, so the logo leads to them.
+    List only sections whose pages exist in both languages; add each one when it is built. */
+export const menu: SectionKey[] = [];
 
 const strings = {
   es: {
@@ -28,6 +29,7 @@ const strings = {
     pagination: 'Paginación', featured: 'destacado', viewCase: 'Ver el caso', liveDemo: 'Ver en vivo', sourceCode: 'Ver el código',
     tutorial: 'Tutorial', guide: 'Guía', course: 'Curso', video: 'Video',
     note: 'nota', experiment: 'experimento', paper: 'paper',
+    email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
   },
   en: {
     home: 'Home', learn: 'Learn', blog: 'Blog', notes: 'Notes', talks: 'Talks', about: 'About', projects: 'Projects',
@@ -38,6 +40,7 @@ const strings = {
     pagination: 'Pagination', featured: 'featured', viewCase: 'See the case study', liveDemo: 'See it live', sourceCode: 'See the code',
     tutorial: 'Tutorial', guide: 'Guide', course: 'Course', video: 'Video',
     note: 'note', experiment: 'experiment', paper: 'paper',
+    email: 'Email', footerNav: 'Footer', closing: 'Built with intention. Written with curiosity.',
   },
 } as const;
 
