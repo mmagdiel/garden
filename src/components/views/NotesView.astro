@@ -1,0 +1,31 @@
+---
+// Notes index in both languages: a simple list by date.
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Section from '../site/Section.astro';
+import Badge from '../ui/Badge.astro';
+import { formatDate, getLang, t } from '@/i18n';
+import { articleCard, listEntries } from '@/lib/content';
+import { extraTags, topics } from '@/lib/topics';
+
+const lang = getLang(Astro.url);
+const s = t(lang);
+const copy = {
+  es: { title: 'Soluciones cortas, listas para copiar', empty: 'Todavía no hay notas en español.' },
+  en: { title: 'Small fixes, ready to copy', empty: 'There are no notes in English yet.' },
+}[lang];
+const notes = (await listEntries('notes', lang)).map(note => ({ ...articleCard(note, lang), kind: note.data.kind }));
+---
+<Base title={s.notes} description={copy.title} section="notes">
+  <PageHeader title={copy.title} />
+  <Section>
+    {notes.length > 0 ? <ul class="max-w-reading divide-y divide-line border-y border-line">
+      {notes.map(n => <li class="grid gap-3 py-8">
+        <p class="text-sm"><time datetime={n.date.toISOString().slice(0, 10)}>{formatDate(n.date, lang)}</time> · {n.minutes} {s.minutes}</p>
+        <h2 class="text-h3"><a class="block py-2 underline-offset-4 hover:underline" href={n.href}>{n.title}</a></h2>
+        <p>{n.summary}</p>
+        <div class="flex flex-wrap gap-2"><Badge>{s[n.kind]}</Badge>{n.topics.map(x => <Badge color={topics[x].color === 'tech' ? 'tech' : 'neutral'}>{topics[x][lang]}</Badge>)}{extraTags(n.tags, n.topics, lang).map(x => <Badge>{x}</Badge>)}</div>
+      </li>)}
+    </ul> : <p class="text-center text-lg">{copy.empty}</p>}
+  </Section>
+</Base>

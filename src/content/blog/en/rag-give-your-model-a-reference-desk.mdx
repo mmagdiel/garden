@@ -1,0 +1,18 @@
+---
+title: "RAG: give your model a reference desk"
+summary: "Connecting language models to useful context, without retraining them."
+lang: en
+pair: rag-give-your-model-a-reference-desk
+topics: [ai]
+date: 2026-09-18
+eyebrow: "AI / LLM Systems"
+lead: "A language model knows what was in its training data — nothing more. RAG fixes that by letting it look things up before it speaks."
+takeaway: "Retrieve first, generate second: grounding answers in your own documents."
+tags: ["RAG", "LLMs"]
+concepts: ["AI", "RAG", "LLMs"]
+coverTitle: "Retrieval + Generation"
+---
+
+Retrieval-augmented generation splits the problem in two. First, find the handful of documents relevant to the question — usually with embeddings and vector search. Then, hand those documents to the model as context and let it write the answer.
+
+The result is a system that can cite fresh, private, or niche sources without a single gradient update. When the answer is wrong, you can debug the retrieval — a much friendlier failure mode than a hallucinated fact baked into weights.

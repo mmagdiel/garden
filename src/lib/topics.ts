@@ -6,7 +6,12 @@ export const topics = {
   cloud:  { es: 'Cloud',   en: 'Cloud',  color: 'brand' },
   data:   { es: 'Datos',   en: 'Data',   color: 'brand' },
   design: { es: 'Diseño',  en: 'Design', color: 'brand' },
+  math:   { es: 'Matemáticas', en: 'Mathematics', color: 'brand' },
   career: { es: 'Carrera', en: 'Career', color: 'brand' },
 } as const;
 export type Topic = keyof typeof topics;
 export const topicKeys = Object.keys(topics) as [Topic, ...Topic[]];
+
+/** Free-form tags that do not repeat a topic already on screen ("AI" next to the AI badge). */
+export const extraTags = (tags: string[], list: Topic[], lang: 'es' | 'en') =>
+  tags.filter(tag => !list.some(topic => topics[topic][lang].toLowerCase() === tag.toLowerCase()));

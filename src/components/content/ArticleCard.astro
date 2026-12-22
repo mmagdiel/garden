@@ -1,15 +1,17 @@
 ---
-// Blog posts and notes. Notes have no reading time.
+// Blog posts and notes: <ArticleCard {...articleCard(entry, lang)} />
 import Card from '../ui/Card.astro';
 import Badge from '../ui/Badge.astro';
 import { formatDate, getLang, t } from '@/i18n';
-import { topics, type Topic } from '@/lib/topics';
-interface Props { title: string; summary: string; href: string; date: Date; minutes?: number; topics: Topic[] }
-const p = Astro.props;
+import { extraTags, topics, type Topic } from '@/lib/topics';
+interface Props { title: string; summary: string; href: string; date: Date; minutes?: number; topics: Topic[]; tags?: string[]; [attr: `data-${string}`]: unknown }
+const { title, summary, href, date, minutes, topics: list, tags = [], ...rest } = Astro.props;
+// Only data-* attributes reach the card; the other collection fields stay out.
+const data = Object.fromEntries(Object.entries(rest).filter(([key]) => key.startsWith('data-')));
 const lang = getLang(Astro.url);
 ---
-<Card variant="interactive" color={p.topics.includes('ai') ? 'tech' : 'brand'} title={p.title} href={p.href} data-topics={p.topics.join(' ')}>
-  <p class="text-sm" slot="top"><time datetime={p.date.toISOString().slice(0, 10)}>{formatDate(p.date, lang)}</time>{p.minutes && ` · ${p.minutes} ${t(lang).minutes}`}</p>
-  <p>{p.summary}</p>
-  <Fragment slot="footer">{p.topics.map(x => <Badge color={topics[x].color === 'tech' ? 'tech' : 'neutral'}>{topics[x][lang]}</Badge>)}</Fragment>
+<Card variant="interactive" color={list.includes('ai') ? 'tech' : 'brand'} title={title} href={href} data-topics={list.join(' ')} {...data}>
+  <p class="text-sm" slot="top"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date, lang)}</time>{minutes && ` · ${minutes} ${t(lang).minutes}`}</p>
+  <p>{summary}</p>
+  <Fragment slot="footer">{list.map(x => <Badge color={topics[x].color === 'tech' ? 'tech' : 'neutral'}>{topics[x][lang]}</Badge>)}{extraTags(tags, list, lang).map(x => <Badge>{x}</Badge>)}</Fragment>
 </Card>

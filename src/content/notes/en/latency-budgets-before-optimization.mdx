@@ -1,0 +1,18 @@
+---
+title: "Latency budgets before optimization"
+summary: "Trace where the milliseconds go before deciding what to make faster."
+lang: en
+pair: latency-budgets-before-optimization
+topics: [web]
+date: 2026-09-11
+eyebrow: "Engineering / Performance"
+lead: "Every request has a budget. Spend it blindly and you’ll optimize the wrong thing; trace it first and the bottleneck names itself."
+takeaway: "A budget turns ‘make it faster’ into a concrete allocation problem."
+tags: ["Performance", "Systems"]
+concepts: ["Engineering", "Performance", "Systems"]
+coverTitle: "Latency Budgets"
+---
+
+A latency budget starts with the number users actually feel — say, 200ms — and divides it across the stages of a request: DNS, TLS, server work, database queries, rendering. Until you do the division, every optimization is a guess.
+
+The exercise pays off immediately. Teams routinely discover their ‘slow API’ is actually fast and the time is vanishing in an unindexed query or a chatty third-party call. Measure first, then optimize — the budget tells you where the milliseconds went.

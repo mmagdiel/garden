@@ -4,7 +4,7 @@ import Button from '../ui/Button.astro'; import Card from '../ui/Card.astro'; im
 import Tag from '../ui/Tag.astro'; import Chip from '../ui/Chip.astro'; import Alert from '../ui/Alert.astro';
 import Field from '../ui/Field.astro'; import CodeBlock from '../ui/CodeBlock.astro'; import Tabs from '../ui/Tabs.astro';
 import Quote from '../ui/Quote.astro'; import Dialog from '../ui/Dialog.astro'; import Pagination from '../ui/Pagination.astro'; import Breadcrumbs from '../ui/Breadcrumbs.astro';
-import ArticleCard from '../content/ArticleCard.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro';
+import ArticleCard from '../content/ArticleCard.astro'; import FeaturedArticle from '../content/FeaturedArticle.astro'; import ListTools from '../content/ListTools.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro';
 interface Props { theme: 'light' | 'dark' }
 const { theme } = Astro.props;
 const code = `// embed the corpus\nimport { embed } from './rag';\n\nexport async function search(text: string) {\n  const v = await embed(text, 1536);\n  return { v, source: "docs", ready: true };\n}`;
@@ -30,6 +30,14 @@ const date = new Date('2026-01-15');
       <Card title="Base"><p>Informs. Not clickable.</p></Card>
       <ArticleCard title="Sample article" summary="One line that says what you will learn." href="#" date={date} minutes={8} topics={['ai', 'web']} />
       <MediaCard title="Sample video" href="#" date={date} topics={['ai']} meta={['Video', '12:40']} />
+    </div>
+  </section>
+  <section class="grid gap-5"><h3>Article list</h3>
+    <FeaturedArticle title="Sample article" summary="One line that says what you will learn." href="#" date={date} minutes={8} topics={['ai']} tags={['Sample tag']} />
+    <ListTools target={`articles-${theme}`} label="Search articles" topics={[{ key: 'web', count: 1 }, { key: 'math', count: 1 }]} total={2} />
+    <div id={`articles-${theme}`} class="grid gap-5 sm:grid-cols-2">
+      <ArticleCard title="Newer article" summary="Sample text." href="#" date={date} minutes={3} topics={['web']} data-search="newer" data-date="2026-01-15" />
+      <ArticleCard title="Older article" summary="Sample text." href="#" date={new Date('2026-01-01')} minutes={5} topics={['math']} data-search="older" data-date="2026-01-01" />
     </div>
   </section>
   <section class="grid gap-4"><h3>Pills</h3>

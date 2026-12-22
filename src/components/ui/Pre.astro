@@ -1,0 +1,5 @@
+---
+// Turns a plain ``` block of an MDX file into a CodeBlock: <Content components={{ pre: Pre }} />
+import CodeBlock from './CodeBlock.astro';
+---
+<CodeBlock><pre {...Astro.props}><slot /></pre></CodeBlock>

@@ -21,3 +21,25 @@ export async function translationUrl(collection: CollectionKey, pair: string, la
   const match = (await listEntries(collection, other)).find(e => e.data.pair === pair);
   return match && entryUrl(collection, match.id, other);
 }
+
+const wordsPerMinute = 200;
+
+/** Reading time of an entry, from the words in its title, lead and body. Imports and tags do not count. */
+export function readingMinutes({ body = '', data }: CollectionEntry<'blog' | 'notes'>) {
+  const text = body.replace(/^import .*$/gm, '').replace(/<\/?[A-Za-z][^>]*>/g, ' ');
+  const words = `${data.title} ${data.lead ?? data.summary} ${text}`.split(/\s+/).filter(w => /[\p{L}\p{N}]/u.test(w)).length;
+  return Math.max(1, Math.round(words / wordsPerMinute));
+}
+
+/** Everything a card needs to show a post or a note. */
+export const articleCard = (entry: CollectionEntry<'blog' | 'notes'>, lang: Lang) =>
+  ({ ...entry.data, minutes: readingMinutes(entry), href: entryUrl(entry.collection, entry.id, lang) });
+
+/** Posts and notes to read next: those that share a topic first, then the newest. */
+export async function relatedArticles(entry: CollectionEntry<'blog' | 'notes'>, lang: Lang, count = 3) {
+  const all = [...await listEntries('blog', lang), ...await listEntries('notes', lang)]
+    .filter(e => e.id !== entry.id || e.collection !== entry.collection)
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const shares = (e: (typeof all)[number]) => e.data.topics.some(topic => entry.data.topics.includes(topic));
+  return [...all.filter(shares), ...all.filter(e => !shares(e))].slice(0, count);
+}
