@@ -1,6 +1,6 @@
 # mmagdiel.dev
 
-Read `docs/SPEC.md` through section 12 before creating or changing a page. It is the source of truth for the design.
+Read `../docs/SPEC.md` through section 12 before creating or changing a page. It is the source of truth for the design.
 
 - Code, names, comments, docs and commits in English. Only visitor-facing text and URLs follow the language of the page.
 - Compose with `src/components/`. The page `/en/styleguide/` shows them all.

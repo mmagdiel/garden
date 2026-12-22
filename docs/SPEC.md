@@ -16,6 +16,7 @@ The repository already contains the whole system, running. Your job is to build 
 7. **Finish with the checklist in section 12.**
 
 ```bash
+cd frontend
 npm install
 npm run dev      # http://localhost:4321  ·  styleguide at /en/styleguide/
 npm run check    # types: must report 0 errors
