@@ -1,0 +1,24 @@
+# Coolify: base directory /deploy, compose file /docker-compose.yml, domain on port 8090.
+services:
+  garden:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    restart: unless-stopped
+    # Not published on the host: only the proxy reaches it, so the visitor's IP can be trusted.
+    expose:
+      - "8090"
+    environment:
+      PB_SUPERUSER_EMAIL: ${PB_SUPERUSER_EMAIL:?}
+      PB_SUPERUSER_PASSWORD: ${PB_SUPERUSER_PASSWORD:?}
+      NOTIFY_EMAIL: ${NOTIFY_EMAIL:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - pb_data:/pb/pb_data
+
+volumes:
+  pb_data:

@@ -1,0 +1,12 @@
+**
+!frontend
+!backend
+**/node_modules
+**/.astro
+**/.env*
+**/.DS_Store
+frontend/dist
+backend/pb_data
+backend/public/*
+!backend/public/.gitkeep
+backend/server
