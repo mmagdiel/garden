@@ -332,7 +332,7 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .menu-panel nav { display: grid; margin-top: 8px; }
 .menu-panel .nav-link { min-height: 52px; padding: 0; font-size: var(--text-lg); border-bottom: 1px solid var(--line); }
 .menu-panel .nav-link::after { left: 0; right: 55%; bottom: 6px; }
-.site-footer { border-top: 1px solid var(--line); padding-block: 48px 32px; font-size: var(--text-sm); }
+.site-footer { border-top: 1px solid var(--line); padding-block: 40px 24px; font-size: var(--text-sm); }
 .site-footer a:not(.btn) { color: var(--body); text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer a.site-footer__contact { gap: 8px; color: var(--brand); font-weight: 500; }
 .site-footer a.site-footer__contact .icon { width: 18px; height: 18px; color: var(--brand-decor); }

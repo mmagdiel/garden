@@ -1,5 +1,5 @@
 ---
-// Signature and name, contact links with their icons, the site's sections, copyright and a closing line.
+// Two compact rows: signature and name facing the contact links and sections, then copyright and a closing line.
 import Signature from '../ui/Signature.astro';
 import Icon from '../ui/Icon.astro';
 import { getLang, menu, routes, t } from '@/i18n';
@@ -14,22 +14,24 @@ const contact = [
 ];
 ---
 <footer class="site-footer">
-  <div class="mx-auto grid max-w-page gap-8 px-4 md:px-6">
-    <div class="flex flex-wrap items-end justify-between gap-6">
+  <div class="mx-auto max-w-page px-4 md:px-6">
+    <div class="flex flex-col gap-x-6 gap-y-4 md:flex-row md:items-end md:justify-between">
       <div>
         <Signature class="w-44 text-brand-decor" />
         <p class="mt-3 text-h3 font-semibold text-heading">{site.author}</p>
       </div>
-      {contact.length > 0 && <ul class="flex flex-wrap gap-x-6">
-        {contact.map(c => <li><a class="site-footer__contact" href={c.href} rel={c.rel}><Icon name={c.icon} />{c.label}</a></li>)}
-      </ul>}
+      <div class="md:grid md:justify-items-end">
+        {contact.length > 0 && <ul class="flex flex-wrap gap-x-5">
+          {contact.map(c => <li><a class="site-footer__contact" href={c.href} rel={c.rel}><Icon name={c.icon} />{c.label}</a></li>)}
+        </ul>}
+        <nav aria-label={s.footerNav} class="flex flex-wrap gap-x-5">
+          <a href={routes.home[lang]}>{s.projects}</a>
+          {menu.map(key => <a href={routes[key][lang]}>{s[key]}</a>)}
+        </nav>
+      </div>
     </div>
-    <nav aria-label={s.footerNav} class="flex flex-wrap gap-x-6">
-      <a href={routes.home[lang]}>{s.projects}</a>
-      {menu.map(key => <a href={routes[key][lang]}>{s[key]}</a>)}
-    </nav>
-    <div class="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-line pt-6">
-      <p>© {new Date().getFullYear()} {site.author}</p>
+    <div class="mt-6 flex flex-wrap justify-between gap-x-6 gap-y-1">
+      <p>© {new Date().getFullYear()} {site.name}</p>
       <p>{s.closing}</p>
     </div>
   </div>

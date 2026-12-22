@@ -315,7 +315,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 - Under 768px the menu moves to a panel that slides in from the right.
 - Do not add a CTA to the header: the hero's is the one that leads.
 
-**Footer.** The same on every page. From top to bottom: the handwritten signature with the name, the contact links (GitHub, LinkedIn, email) with their Tabler icons and a visible label, the links to Projects and the menu sections, and a last row with the copyright and the closing line ("Built with intention. Written with curiosity." / "Hecho con intención. Escrito con curiosidad."). Links and email come from `src/lib/site.ts` (`social`, `email`); empty ones are not rendered. Every text is in the page's language: never mix languages on the same page.
+**Footer.** One, the same on every page, and compact: two rows with no line between them. First row: the handwritten signature over the name on the left; on the right, the contact links (GitHub, LinkedIn, email) with their Tabler icons and a visible label, over the links to Projects and the menu sections. Second row: the copyright and the closing line ("Built with intention. Written with curiosity." / "Hecho con intención. Escrito con curiosidad."). Under 768px everything stacks on the left. Links and email come from `src/lib/site.ts` (`social`, `email`); empty ones are not rendered. Every text is in the page's language: never mix languages on the same page.
 
 ### content/ · cards for lists
 
