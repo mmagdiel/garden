@@ -1,0 +1,57 @@
+---
+title: "Un catálogo que dice qué batería lleva cada vehículo"
+summary: "Para un mayorista de repuestos: el catálogo impreso se volvió un buscador con más de 1.700 vehículos, desde carros hasta camiones."
+lang: es
+pair: battery-catalog
+topics: [web, data]
+year: 2025
+role: Proyecto para cliente
+stack: [Astro, React, TypeScript, Tailwind CSS, SWR, PHP, Leaf, MySQL]
+image: ../../../assets/projects/batteries/hero.jpg
+imageAlt: "Buscador con la marca Mazda y un modelo elegidos, y debajo la primera batería compatible con su foto y sus medidas."
+order: 3
+---
+import Shots from '@/components/content/Shots.astro';
+import choose from '@/assets/projects/batteries/choose.jpg';
+import results from '@/assets/projects/batteries/results.jpg';
+import phoneStart from '@/assets/projects/batteries/phone-start.jpg';
+import phoneChoose from '@/assets/projects/batteries/phone-choose.jpg';
+import phoneResults from '@/assets/projects/batteries/phone-results.jpg';
+import phoneTruck from '@/assets/projects/batteries/phone-truck.jpg';
+
+## El problema
+
+Un mayorista de repuestos para vehículos tenía su catálogo en papel, y mantenerlo al día era costoso. En la división de baterías, además, la consulta más importante es muy concreta: qué batería le sirve a este vehículo.
+
+## Qué hice
+
+Construí un catálogo virtual que responde esa pregunta en tres pasos:
+
+1. **Elegir el tipo de vehículo.** Ligero o pesado.
+2. **Elegir marca y modelo.** El modelo incluye los años, el motor y el combustible.
+3. **Ver las baterías compatibles.** Cada una con su foto, referencia, garantía, medidas y capacidad.
+
+<Shots items={[
+  { src: choose, title: 'Marca y modelo', text: 'Listas para elegir, sin escribir nada.', alt: 'Buscador con la marca Mazda y un modelo con sus años y motor.' },
+  { src: results, title: 'Baterías compatibles', text: 'Foto, referencia, garantía y medidas.', alt: 'Resultados con dos baterías, sus fotos y sus datos técnicos.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneStart, title: 'Desde el celular', alt: 'Buscador de baterías en el celular.' },
+  { src: phoneChoose, title: 'Elegir el modelo', alt: 'Marca y modelo elegidos en el celular.' },
+  { src: phoneResults, title: 'Ver la batería', alt: 'Batería compatible en el celular, con foto y datos.' },
+  { src: phoneTruck, title: 'También camiones', alt: 'Batería compatible con un camión Kenworth, en el celular.' },
+]} />
+
+También construí un **panel de administración** con acceso privado, para gestionar los productos, los vehículos y las fotos.
+
+## Decisiones y costos
+
+- **Elegir en lugar de escribir.** Las listas solo muestran marcas y modelos que existen en el catálogo, así nadie falla por un error de escritura.
+- **Las equivalencias viven en los datos.** Cada vehículo guarda la referencia que le corresponde en cada línea de producto, y la búsqueda es directa. A cambio, agregar una línea nueva implica cambiar la base de datos.
+- **Cada búsqueda deja una pista.** El sistema registra las marcas consultadas y las baterías mostradas, y el panel resume las más buscadas.
+- **Las fotos se preparan solas.** Al subir una imagen, el servidor la comprime y le quita los metadatos para que la página cargue más rápido.
+
+## Resultado
+
+El catálogo está en producción y se usa como referencia para saber qué batería corresponde a cada vehículo. Reúne 88 marcas de vehículos ligeros y 28 de pesados.

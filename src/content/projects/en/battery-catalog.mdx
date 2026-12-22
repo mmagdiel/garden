@@ -1,0 +1,57 @@
+---
+title: "A catalog that tells you which battery fits each vehicle"
+summary: "For an auto parts wholesaler: the printed catalog became a search tool with more than 1,700 vehicles, from cars to trucks."
+lang: en
+pair: battery-catalog
+topics: [web, data]
+year: 2025
+role: Client project
+stack: [Astro, React, TypeScript, Tailwind CSS, SWR, PHP, Leaf, MySQL]
+image: ../../../assets/projects/batteries/hero.jpg
+imageAlt: "Search tool, in Spanish, with Mazda and a model selected, and below it the first matching battery with its photo and size."
+order: 3
+---
+import Shots from '@/components/content/Shots.astro';
+import choose from '@/assets/projects/batteries/choose.jpg';
+import results from '@/assets/projects/batteries/results.jpg';
+import phoneStart from '@/assets/projects/batteries/phone-start.jpg';
+import phoneChoose from '@/assets/projects/batteries/phone-choose.jpg';
+import phoneResults from '@/assets/projects/batteries/phone-results.jpg';
+import phoneTruck from '@/assets/projects/batteries/phone-truck.jpg';
+
+## The problem
+
+An auto parts wholesaler had its catalog on paper, and keeping it up to date was expensive. In the battery division, the most important question is also a very specific one: which battery fits this vehicle.
+
+## What I did
+
+I built an online catalog that answers that question in three steps:
+
+1. **Choose the type of vehicle.** Light or heavy.
+2. **Choose the make and model.** The model includes the years, the engine and the fuel.
+3. **See the batteries that fit.** Each one with its photo, part number, warranty, size and capacity.
+
+<Shots items={[
+  { src: choose, title: 'Make and model', text: 'Lists to choose from, nothing to type.', alt: 'Search tool, in Spanish, with Mazda and a model with its years and engine.' },
+  { src: results, title: 'Batteries that fit', text: 'Photo, part number, warranty and size.', alt: 'Results with two batteries, their photos and technical data.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneStart, title: 'On the phone', alt: 'Battery search on a phone.' },
+  { src: phoneChoose, title: 'Choose the model', alt: 'Make and model selected on a phone.' },
+  { src: phoneResults, title: 'See the battery', alt: 'Matching battery on a phone, with photo and data.' },
+  { src: phoneTruck, title: 'Trucks too', alt: 'Battery that fits a Kenworth truck, on a phone.' },
+]} />
+
+I also built an **admin panel** with private access, to manage the products, the vehicles and the photos.
+
+## Decisions and trade-offs
+
+- **Choose instead of type.** The lists only show makes and models that exist in the catalog, so nobody misses a result because of a typo.
+- **The matches live in the data.** Each vehicle stores its part number for every product line, and the search is direct. In exchange, adding a new line means changing the database.
+- **Every search leaves a clue.** The system records the makes people look up and the batteries it shows, and the panel sums up the most searched ones.
+- **Photos prepare themselves.** When someone uploads an image, the server compresses it and removes its metadata so the page loads faster.
+
+## Outcome
+
+The catalog is in production and is used as the reference for which battery goes with each vehicle. It covers 88 makes of light vehicles and 28 of heavy ones.

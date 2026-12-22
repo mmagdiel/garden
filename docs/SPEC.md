@@ -400,7 +400,7 @@ Composition:
 
 | Page | Spanish / English URL | Goal | Sections | Main action | Status |
 |---|---|---|---|---|---|
-| Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | solid: See projects | **Built**, two real projects so far |
+| Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | solid: See projects | **Built**, three real projects so far |
 | Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Large image · problem · what I did, with `Shots` of the real product · decisions and trade-offs · outcome · demo or code · next project | solid: the demo or the code | **Built** |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
 | Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built** |
@@ -429,7 +429,7 @@ What goes where: **Learn** teaches step by step (including videos). **Blog** has
 
 - Files starting with `_` are ignored; `blog/es/_template.mdx` is the article template.
 - `draft: true` shows an entry in `npm run dev` and never in a build. The four sample projects in each language are drafts: they are there to see the layout. Delete them when there are enough real ones.
-- Projects are sorted by `order`, lower first. The first one with `featured: true` leads the home page. Mark only one. Give every `image` an `imageAlt` that says what it shows.
+- Projects are sorted by `order`, lower first. The first one with `featured: true` leads the home page. Mark only one. Give every `image` an `imageAlt` that says what it shows. Take the captures on the development server; `url` always points to the client's production site, never to `canvastetic.cloud`, except for his own projects hosted there.
 - All code in articles and notes uses `CodeBlock`. A plain ``` block becomes one on its own; write `<CodeBlock file="src/rag.ts">` around it to name the file.
 - Posts and notes share these optional fields: `eyebrow`, `lead`, `takeaway`, `tags`, `concepts`, `coverTitle`, `updated`. Reading time is computed from the word count at build time: never store it.
 - Until a language has entries, its section index says so.
