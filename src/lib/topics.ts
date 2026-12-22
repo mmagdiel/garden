@@ -6,6 +6,7 @@ export const topics = {
   cloud:  { es: 'Cloud',   en: 'Cloud',  color: 'brand' },
   data:   { es: 'Datos',   en: 'Data',   color: 'brand' },
   design: { es: 'Diseño',  en: 'Design', color: 'brand' },
+  math:   { es: 'Matemáticas', en: 'Mathematics', color: 'brand' },
   career: { es: 'Carrera', en: 'Career', color: 'brand' },
 } as const;
 export type Topic = keyof typeof topics;

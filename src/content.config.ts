@@ -37,7 +37,7 @@ export const collections = {
     loader: from('blog'),
     schema: z.object({ ...base, date: z.coerce.date(), updated: z.coerce.date().optional(), minutes: z.number().int().positive() }),
   }),
-  /** Short and unpolished: something learned, an experiment, a paper being read. */
+  /** Brief: a hack or a snippet, like a GitHub gist. */
   notes: defineCollection({
     loader: from('notes'),
     schema: z.object({ ...base, date: z.coerce.date(), kind: z.enum(['note', 'experiment', 'paper']).default('note') }),

@@ -396,14 +396,14 @@ Composition:
 | Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | signature: See projects | **Built**, needs real projects |
 | Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | signature: the demo or the code | **Built**, needs real content |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
-| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured · filter · grid · pagination | The card | To build |
-| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose` · topics as `Tag` · next article | — | To build |
+| Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | To build |
+| Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | To build |
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | To build |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
 | 404 | — | Get back | One sentence and two links | signature: Go home | To build |
 
-What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are short and unpolished: something learned, an experiment, a paper being read; AI research goes here. **Talks** are given at events.
+What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
 
 `/proyectos/` and `/en/projects/` redirect to the home page. A section enters `menu` only once its pages exist in both languages.
 
@@ -423,9 +423,10 @@ What goes where: **Learn** teaches step by step (including videos). **Blog** has
 - Files starting with `_` are ignored; `blog/es/_template.mdx` is the article template.
 - `draft: true` shows an entry in `npm run dev` and never in a build. The four sample projects in each language are drafts: they are there to see the layout. Delete them when the real ones exist.
 - Projects are sorted by `order`, lower first. The first one with `featured: true` leads the home page. Mark only one.
+- All code in articles and notes uses `CodeBlock`.
 - Always list with `listEntries(collection, lang)` from `@/lib/content`: it filters by language and drafts, and sorts.
 
-**Topics** in `src/lib/topics.ts`: ai, web, cloud, data, design, career. A starting list; adjust it with him and do not let it grow unchecked.
+**Topics** in `src/lib/topics.ts`: ai, web, cloud, data, design, math, career. A starting list; adjust it with him and do not let it grow unchecked.
 
 **Covers.** `<Cover>` is the 16:9 image for articles, videos and social. Its recipe, also for thumbnails made in Figma or video:
 
@@ -470,6 +471,8 @@ Do not reopen them unless Magdiel asks:
 | No separate high contrast mode | The regular palette already reaches AAA |
 | No tertiary text | Two levels are enough |
 | Frame with no background; not on avatars or thumbnails | A gap was visible |
+| Topics and free-form tags are `Badge`, not `Tag`, until topic pages exist | A `Tag` must lead somewhere |
+| "Let's talk" is a `signature` button at the end of the article page | The header carries no CTA |
 | Pills without the signature gesture | They repeat a lot |
 | Code always on ink | A brand sign |
 | The system's theme at first, with a toggle | Respects the visitor |
