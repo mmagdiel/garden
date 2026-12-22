@@ -7,13 +7,23 @@ topics: [web]
 year: 2026
 role: Personal project
 stack: [Astro, React, TypeScript, Tailwind CSS, Web Speech API, PWA, Docker]
-image: ../../../assets/projects/grammar-master.png
+image: ../../../assets/projects/grammar-master/speak.png
 imageAlt: "Speaking exercise: the app shows a sentence in English, a button to listen to it and a microphone to repeat it."
 url: https://english.canvastetic.cloud/
 repo: https://github.com/mmagdiel/studyEnglishExam
 order: 1
 featured: true
 ---
+import Shots from '@/components/content/Shots.astro';
+import study from '@/assets/projects/grammar-master/study.png';
+import read from '@/assets/projects/grammar-master/read.png';
+import structures from '@/assets/projects/grammar-master/structures.png';
+import write from '@/assets/projects/grammar-master/write.png';
+import phoneHome from '@/assets/projects/grammar-master/phone-home.png';
+import phoneSpeak from '@/assets/projects/grammar-master/phone-speak.png';
+import phoneWrite from '@/assets/projects/grammar-master/phone-write.png';
+import phoneTest from '@/assets/projects/grammar-master/phone-test.png';
+
 ## The problem
 
 I was studying English at an academy in Bogotá. The advanced level takes every grammar topic apart, and the exam was especially hard. I needed a way to practice each structure, understand what it is for and say it out loud.
@@ -28,7 +38,21 @@ I built an app that turns each topic into practice. Today it has 21 topics, 104 
 - **Speak:** listen to a sentence, repeat it and see how much the browser understood.
 - **Write:** put the words in order to build the sentence.
 
+<Shots items={[
+  { src: study, title: 'Study', text: 'What each structure is for, with examples.', alt: 'Grammar notes about would: wishes, offers, permission and requests.' },
+  { src: read, title: 'Read', text: 'Recognize the intent of a sentence.', alt: 'Multiple choice question with the right answer marked in green.' },
+  { src: structures, title: 'Structures', text: 'First the form, then the purpose.', alt: 'Exercise that asks which grammatical structure the sentence uses.' },
+  { src: write, title: 'Write', text: 'Put the words in order to build the sentence.', alt: 'Exercise with loose words and a half-built sentence.' },
+]} />
+
 At the end, a test mixes everything: 12 random exercises, and it ends at the third mistake. It does not say which topic each one comes from: you have to recognize it.
+
+<Shots kind="phone" items={[
+  { src: phoneHome, title: '21 topics on the phone', alt: 'List of grammar topics on a phone screen.' },
+  { src: phoneSpeak, title: 'Listen and repeat', alt: 'Speaking exercise on a phone, with a listen button and a microphone.' },
+  { src: phoneWrite, title: 'Build sentences', alt: 'Word ordering exercise on a phone.' },
+  { src: phoneTest, title: 'A test with three lives', alt: 'Test on a phone, with three hearts that show the mistakes allowed.' },
+]} />
 
 ## Decisions and trade-offs
 

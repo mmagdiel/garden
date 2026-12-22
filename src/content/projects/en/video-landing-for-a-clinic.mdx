@@ -7,11 +7,19 @@ topics: [web, cloud]
 year: 2026
 role: Client project
 stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
-image: ../../../assets/projects/clinic-video-landing.png
-imageAlt: "Assessment on the page, in Spanish: it asks what bothers you most about your skin and offers four answers to choose from."
+image: ../../../assets/projects/clinic/hero.jpg
+imageAlt: "Top of the page, in Spanish: a headline about renewed skin over a large video with a play button."
 url: https://laser-co2-fractal.canvastetic.cloud/
 order: 2
 ---
+import Shots from '@/components/content/Shots.astro';
+import treatments from '@/assets/projects/clinic/treatments.jpg';
+import assessment from '@/assets/projects/clinic/assessment.jpg';
+import phoneVideo from '@/assets/projects/clinic/phone-video.jpg';
+import phoneTreatments from '@/assets/projects/clinic/phone-treatments.jpg';
+import phoneAssessment from '@/assets/projects/clinic/phone-assessment.jpg';
+import phoneForm from '@/assets/projects/clinic/phone-form.jpg';
+
 ## The problem
 
 An aesthetic clinic in Miami wanted to present its CO₂ laser treatment and collect the details of people who were interested. A treatment like this needs an explanation before you ask anyone for their phone number. I also wanted the page to be cheap to keep online.
@@ -24,6 +32,18 @@ I built a page led by a video, a format known as a VSL (video sales letter):
 2. **After 45 seconds the rest opens.** The treatments, the assessment and the contact form appear, for people who have already shown interest.
 3. **A two-question assessment.** What bothers them about their skin and what they have tried before.
 4. **The form.** The details arrive together with the answers, so the sales team knows what to talk about before calling.
+
+<Shots items={[
+  { src: treatments, title: 'The treatments', text: 'They open after 45 seconds of video.', alt: 'Section of the page with three treatment cards and their photos.' },
+  { src: assessment, title: 'The assessment', text: 'Two questions that prepare the sales call.', alt: 'It asks what bothers you most about your skin, with four answers to choose from.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneVideo, title: 'The video first', alt: 'Top of the page on a phone, with the headline and the video.' },
+  { src: phoneTreatments, title: 'Treatments', alt: 'Treatments of the clinic on a phone.' },
+  { src: phoneAssessment, title: 'Assessment', alt: 'First question of the assessment on a phone.' },
+  { src: phoneForm, title: 'Form', alt: 'Contact form on a phone: name, phone and email.' },
+]} />
 
 ## Decisions and trade-offs
 

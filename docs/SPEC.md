@@ -326,6 +326,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 |---|---|
 | `FeaturedProject` | The project that leads the home page. Wide `signature` card with a button |
 | `ProjectCard` | Every other project |
+| `Shots` | Screenshots inside a project, wider than the text. `items`: `src`, `alt`, `title`, `text` · `kind`: screen (pairs, 4:3) or phone (four, portrait). Visible at once, never a carousel: recruiters scan |
 | `ArticleCard` | Blog posts and notes: `{...articleCard(entry, lang)}` from `@/lib/content` gives it everything |
 | `FeaturedArticle` | The newest post, at the top of the blog. Wide `signature` card with its cover |
 | `ListTools` | Search, topic chips with counts and sort order for a grid. `target` = id of the grid, `label`, `topics` |
@@ -400,7 +401,7 @@ Composition:
 | Page | Spanish / English URL | Goal | Sections | Main action | Status |
 |---|---|---|---|---|---|
 | Home = Projects | `/` · `/en/` | Know who he is and see proof | Hero · featured project · project grid (filter from 6 projects up) | solid: See projects | **Built**, two real projects so far |
-| Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Problem · what I did · decisions and trade-offs · outcome · demo or code · next project | solid: the demo or the code | **Built** |
+| Project | `/proyectos/x/` · `/en/projects/x/` | Show judgment | Large image · problem · what I did, with `Shots` of the real product · decisions and trade-offs · outcome · demo or code · next project | solid: the demo or the code | **Built** |
 | Learn | `/aprende/` · `/en/learn/` | Learn something concrete | Latest featured · filter · grid of tutorials, guides, courses and videos | The card | To build |
 | Blog | `/blog/` · `/en/blog/` | Find an article | Latest featured (the newest one, no extra field) · search, topic filter and sort · grid, all on one page for now | The card | **Built** |
 | Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built** |

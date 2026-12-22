@@ -27,7 +27,7 @@ const next = all.length > 1 ? all[(all.findIndex(p => p.id === entry.id) + 1) % 
   <div class="mx-auto grid max-w-page gap-10 px-4 pb-16 md:px-6">
     <div class="flex flex-wrap items-center gap-2"><span class="mr-2 text-sm">{data.year} · {data.role}</span>{data.stack.map(x => <Badge>{x}</Badge>)}</div>
     {data.image && <Image src={data.image} alt={data.imageAlt ?? ''} class="w-full rounded-lg" widths={[800, 1200, 1800]} sizes="(max-width: 72rem) 100vw, 72rem" />}
-    <div class="prose"><Content components={{ pre: Pre }} /></div>
+    <div class="prose prose--wide"><Content components={{ pre: Pre }} /></div>
     {(data.url || data.repo) && <div class="flex flex-wrap items-center gap-5">
       {data.url && <Button size="lg" href={data.url} icon="arrow-up-right" iconEnd>{s.liveDemo}</Button>}
       {data.repo && <Button variant={data.url ? 'text' : 'solid'} size={data.url ? 'md' : 'lg'} href={data.repo} icon="brand-github">{s.sourceCode}</Button>}

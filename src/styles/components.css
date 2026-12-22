@@ -363,6 +363,10 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 /* ---------- Prose: the body of articles and case studies -------------------- */
 .prose { max-width: 42rem; font-size: var(--text-lg); line-height: 1.7; }
 .prose > * + * { margin-top: 1.25em; }
+/* Project pages: the text keeps its reading width and the screenshots use the whole page. */
+.prose--wide { max-width: none; min-width: 0; }
+.prose--wide > :not(.shots) { max-width: 42rem; }
+.prose > .shots { margin-block: 2.5rem; }
 .prose > :first-child { margin-top: 0 !important; }
 .prose :is(h2, h3) { margin-top: 2em; margin-bottom: 0; scroll-margin-top: 6rem; }
 .prose :is(h2, h3) + * { margin-top: .75em; }
@@ -375,7 +379,7 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .prose :not(pre) > code { padding: .12em .4em; border-radius: var(--radius-sm); background: var(--subtle); color: var(--heading); font-size: .88em; overflow-wrap: anywhere; }
 .prose > pre { border: 1px solid var(--code-line); border-radius: var(--radius-md); }
 .prose blockquote:not(.quote) { padding-left: 1.25em; border-left: 3px solid var(--brand-decor); color: var(--heading); }
-.prose img { border-radius: var(--radius-lg); }
+.prose img:not([class]) { border-radius: var(--radius-lg); }
 .prose .footnote-ref { font-size: 1em; top: -.2em; }
 .prose .footnote-ref a { padding: 8px 4px; margin-inline: -2px; color: var(--brand); font-weight: 600; text-decoration: none; scroll-margin-top: 8rem; }
 .prose .footnote-ref a:hover { text-decoration: underline; }

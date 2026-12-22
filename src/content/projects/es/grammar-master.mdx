@@ -7,13 +7,23 @@ topics: [web]
 year: 2026
 role: Proyecto personal
 stack: [Astro, React, TypeScript, Tailwind CSS, Web Speech API, PWA, Docker]
-image: ../../../assets/projects/grammar-master.png
+image: ../../../assets/projects/grammar-master/speak.png
 imageAlt: "Ejercicio para hablar: la app muestra una frase en inglés, un botón para escucharla y un micrófono para repetirla."
 url: https://english.canvastetic.cloud/
 repo: https://github.com/mmagdiel/studyEnglishExam
 order: 1
 featured: true
 ---
+import Shots from '@/components/content/Shots.astro';
+import study from '@/assets/projects/grammar-master/study.png';
+import read from '@/assets/projects/grammar-master/read.png';
+import structures from '@/assets/projects/grammar-master/structures.png';
+import write from '@/assets/projects/grammar-master/write.png';
+import phoneHome from '@/assets/projects/grammar-master/phone-home.png';
+import phoneSpeak from '@/assets/projects/grammar-master/phone-speak.png';
+import phoneWrite from '@/assets/projects/grammar-master/phone-write.png';
+import phoneTest from '@/assets/projects/grammar-master/phone-test.png';
+
 ## El problema
 
 Estudiaba inglés en una academia de Bogotá. En el nivel avanzado se analiza a fondo cada tema de gramática, y el examen era especialmente difícil. Necesitaba una forma de practicar cada estructura, entender para qué se usa y decirla en voz alta.
@@ -28,7 +38,21 @@ Construí una aplicación que convierte cada tema en práctica. Hoy tiene 21 tem
 - **Hablar:** escuchar una frase, repetirla y ver cuánto entendió el navegador.
 - **Escribir:** ordenar las palabras hasta armar la frase.
 
+<Shots items={[
+  { src: study, title: 'Estudiar', text: 'Para qué sirve cada estructura, con ejemplos.', alt: 'Notas de gramática sobre would: deseos, ofrecimientos, permiso y peticiones.' },
+  { src: read, title: 'Leer', text: 'Reconocer la intención de una frase.', alt: 'Pregunta de opción múltiple con la respuesta correcta marcada en verde.' },
+  { src: structures, title: 'Estructuras', text: 'Primero la forma, luego el propósito.', alt: 'Ejercicio que pregunta qué estructura gramatical usa la frase.' },
+  { src: write, title: 'Escribir', text: 'Ordenar palabras hasta armar la frase.', alt: 'Ejercicio con palabras sueltas y una frase a medio construir.' },
+]} />
+
 Al final hay una prueba que mezcla todo: 12 ejercicios al azar, y termina al tercer error. No dice de qué tema viene cada uno: hay que reconocerlo.
+
+<Shots kind="phone" items={[
+  { src: phoneHome, title: '21 temas en el celular', alt: 'Lista de temas de gramática en la pantalla de un celular.' },
+  { src: phoneSpeak, title: 'Escuchar y repetir', alt: 'Ejercicio para hablar en el celular, con botón de escuchar y micrófono.' },
+  { src: phoneWrite, title: 'Armar frases', alt: 'Ejercicio de ordenar palabras en el celular.' },
+  { src: phoneTest, title: 'Prueba con tres vidas', alt: 'Prueba en el celular, con tres corazones que indican los errores permitidos.' },
+]} />
 
 ## Decisiones y costos
 

@@ -7,11 +7,19 @@ topics: [web, cloud]
 year: 2026
 role: Proyecto para cliente
 stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
-image: ../../../assets/projects/clinic-video-landing.png
-imageAlt: "Evaluación de la página: pregunta qué es lo que más incomoda de la piel y ofrece cuatro respuestas para elegir."
+image: ../../../assets/projects/clinic/hero.jpg
+imageAlt: "Inicio de la página: el titular Tu piel, renovada con precisión clínica sobre un video grande con botón de reproducir."
 url: https://laser-co2-fractal.canvastetic.cloud/
 order: 2
 ---
+import Shots from '@/components/content/Shots.astro';
+import treatments from '@/assets/projects/clinic/treatments.jpg';
+import assessment from '@/assets/projects/clinic/assessment.jpg';
+import phoneVideo from '@/assets/projects/clinic/phone-video.jpg';
+import phoneTreatments from '@/assets/projects/clinic/phone-treatments.jpg';
+import phoneAssessment from '@/assets/projects/clinic/phone-assessment.jpg';
+import phoneForm from '@/assets/projects/clinic/phone-form.jpg';
+
 ## El problema
 
 Una clínica estética de Miami quería dar a conocer su tratamiento con láser CO₂ y recibir los datos de las personas interesadas. Un tratamiento así necesita explicación antes de pedirle a alguien que deje su teléfono. También busqué que mantener la página en línea costara poco.
@@ -24,6 +32,18 @@ Construí una página guiada por un video, un formato conocido como VSL (*video 
 2. **A los 45 segundos se abre el resto.** Aparecen los tratamientos, la evaluación y el contacto, para quien ya mostró interés.
 3. **Una evaluación de dos preguntas.** Qué le incomoda de su piel y qué ha intentado antes.
 4. **El formulario.** Los datos llegan junto con las respuestas, así el equipo de ventas sabe de qué hablar antes de llamar.
+
+<Shots items={[
+  { src: treatments, title: 'Los tratamientos', text: 'Se abren después de 45 segundos de video.', alt: 'Sección de la página con tres tarjetas de tratamientos y sus fotos.' },
+  { src: assessment, title: 'La evaluación', text: 'Dos preguntas que preparan la llamada de ventas.', alt: 'Pregunta qué es lo que más incomoda de la piel, con cuatro respuestas para elegir.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneVideo, title: 'Primero, el video', alt: 'Inicio de la página en el celular, con el titular y el video.' },
+  { src: phoneTreatments, title: 'Tratamientos', alt: 'Tratamientos de la clínica en el celular.' },
+  { src: phoneAssessment, title: 'Evaluación', alt: 'Primera pregunta de la evaluación en el celular.' },
+  { src: phoneForm, title: 'Formulario', alt: 'Formulario de contacto en el celular: nombre, teléfono y correo.' },
+]} />
 
 ## Decisiones y costos
 

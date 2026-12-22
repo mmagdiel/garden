@@ -1,0 +1,16 @@
+---
+// Screenshots of a real product, each with a short bold caption: a visitor who only scans still gets the story.
+// Always visible, never a carousel. In a project page it is wider than the text.
+import { Image } from 'astro:assets';
+interface Shot { src: ImageMetadata; alt: string; title: string; text?: string }
+interface Props { items: Shot[]; /** "phone" for portrait captures. */ kind?: 'screen' | 'phone' }
+const { items, kind = 'screen' } = Astro.props;
+const phone = kind === 'phone';
+---
+<div class:list={['shots grid', phone ? 'grid-cols-2 gap-4 md:grid-cols-4 md:gap-6' : 'gap-6 md:grid-cols-2']}>
+  {items.map(shot => <figure>
+    <Image src={shot.src} alt={shot.alt} class="w-full rounded-md border border-line" widths={phone ? [300, 600] : [600, 1100, 1600]}
+      sizes={phone ? '(max-width: 48rem) 50vw, 17rem' : '(max-width: 48rem) 100vw, 35rem'} />
+    <figcaption class="mt-3 text-base leading-normal"><strong class="text-heading">{shot.title}</strong>{shot.text && <span class="block text-sm">{shot.text}</span>}</figcaption>
+  </figure>)}
+</div>

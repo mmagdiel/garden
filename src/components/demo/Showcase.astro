@@ -4,7 +4,8 @@ import Button from '../ui/Button.astro'; import Card from '../ui/Card.astro'; im
 import Tag from '../ui/Tag.astro'; import Chip from '../ui/Chip.astro'; import Alert from '../ui/Alert.astro';
 import Field from '../ui/Field.astro'; import CodeBlock from '../ui/CodeBlock.astro'; import Tabs from '../ui/Tabs.astro';
 import Quote from '../ui/Quote.astro'; import Dialog from '../ui/Dialog.astro'; import Pagination from '../ui/Pagination.astro'; import Breadcrumbs from '../ui/Breadcrumbs.astro';
-import ArticleCard from '../content/ArticleCard.astro'; import FeaturedArticle from '../content/FeaturedArticle.astro'; import ListTools from '../content/ListTools.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro';
+import ArticleCard from '../content/ArticleCard.astro'; import FeaturedArticle from '../content/FeaturedArticle.astro'; import ListTools from '../content/ListTools.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro'; import Shots from '../content/Shots.astro';
+import studyShot from '@/assets/projects/grammar-master/study.png'; import writeShot from '@/assets/projects/grammar-master/write.png';
 import { getLang } from '@/i18n';
 interface Props { theme: 'light' | 'dark' }
 const { theme } = Astro.props;
@@ -16,6 +17,7 @@ const c = {
     cards: 'Tarjetas', signature: 'Firma', signatureText: 'El marco siempre está visible.', interactive: 'Interactiva', interactiveText: 'El borde se convierte en el marco al pasar el cursor.',
     project: 'Proyecto de ejemplo', projectText: 'Una línea que dice qué problema resuelve.', role: 'Rol', base: 'Base', baseText: 'Informa. No se puede pulsar.',
     article: 'Artículo de ejemplo', articleText: 'Una línea que dice qué vas a aprender.', videoTitle: 'Video de ejemplo', video: 'Video',
+    shots: 'Capturas', study: ['Estudiar', 'Para qué sirve cada estructura.', 'Notas de gramática con ejemplos.'], order: ['Escribir', 'Ordenar palabras.', 'Ejercicio de ordenar palabras.'],
     list: 'Lista de artículos', tag: 'Etiqueta de ejemplo', search: 'Buscar artículos', newer: 'Artículo más nuevo', older: 'Artículo más antiguo', sample: 'Texto de ejemplo.',
     pills: 'Píldoras', draft: 'borrador', published: 'publicado', new: 'nuevo', research: 'investigación', ready: 'listo', review: 'revisar', failed: 'falló', beta: 'beta', all: 'Todos', ai: 'IA',
     messages: 'Mensajes', success: ['Mensaje enviado.', 'Responderé en dos días.'], info: ['Nuevo experimento.', 'Los datos son abiertos.'], warning: ['Contenido antiguo.', 'Escrito para otra versión.'], error: ['No se pudo enviar.', 'Revisa tu conexión.'],
@@ -30,6 +32,7 @@ const c = {
     cards: 'Cards', signature: 'Signature', signatureText: 'The frame is always visible.', interactive: 'Interactive', interactiveText: 'The border becomes the frame on hover.',
     project: 'Sample project', projectText: 'One line that says which problem it solves.', role: 'Role', base: 'Base', baseText: 'Informs. Not clickable.',
     article: 'Sample article', articleText: 'One line that says what you will learn.', videoTitle: 'Sample video', video: 'Video',
+    shots: 'Screenshots', study: ['Study', 'What each structure is for.', 'Grammar notes with examples.'], order: ['Write', 'Put words in order.', 'Word ordering exercise.'],
     list: 'Article list', tag: 'Sample tag', search: 'Search articles', newer: 'Newer article', older: 'Older article', sample: 'Sample text.',
     pills: 'Pills', draft: 'draft', published: 'published', new: 'new', research: 'research', ready: 'ready', review: 'review', failed: 'failed', beta: 'beta', all: 'All', ai: 'AI',
     messages: 'Messages', success: ['Message sent.', 'I will reply within two days.'], info: ['New experiment.', 'The data is open.'], warning: ['Old content.', 'Written for another version.'], error: ['Could not send.', 'Check your connection.'],
@@ -62,6 +65,9 @@ const date = new Date('2026-01-15');
       <ArticleCard title={c.article} summary={c.articleText} href="#" date={date} minutes={8} topics={['ai', 'web']} />
       <MediaCard title={c.videoTitle} href="#" date={date} topics={['ai']} meta={[c.video, '12:40']} />
     </div>
+  </section>
+  <section class="grid gap-4"><h3>{c.shots}</h3>
+    <Shots items={[{ src: studyShot, title: c.study[0], text: c.study[1], alt: c.study[2] }, { src: writeShot, title: c.order[0], text: c.order[1], alt: c.order[2] }]} />
   </section>
   <section class="grid gap-5"><h3>{c.list}</h3>
     <FeaturedArticle title={c.article} summary={c.articleText} href="#" date={date} minutes={8} topics={['ai']} tags={[c.tag]} />
