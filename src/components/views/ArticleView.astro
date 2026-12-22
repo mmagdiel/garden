@@ -7,6 +7,7 @@ import Section from '../site/Section.astro';
 import Badge from '../ui/Badge.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
 import Cover from '../ui/Cover.astro';
 import Pre from '../ui/Pre.astro';
 import ArticleCard from '../content/ArticleCard.astro';
@@ -67,30 +68,32 @@ const { Content } = await render(entry);
     </Fragment>
   </PageHeader>
 
-  <div class="mx-auto grid max-w-page gap-12 px-4 pt-4 pb-16 md:px-6 lg:grid-cols-[minmax(0,42rem)_minmax(0,16rem)] lg:justify-between">
+  <div class="mx-auto grid max-w-page gap-6 px-4 pt-4 pb-16 md:px-6 lg:grid-cols-[minmax(0,42rem)_minmax(0,16rem)] lg:justify-between">
     <article class="min-w-0">
       <Cover title={data.coverTitle ?? data.title} topic={topic} color={color} class="mb-10" />
       <div class="prose"><Content components={{ pre: Pre }} /></div>
       <span class:list={['brand-stroke mt-10', tech && 'bg-tech-decor!']} aria-hidden="true"></span>
-      <div class="mt-10 border-t border-line pt-6 text-sm">
-        <p class="font-medium text-heading">{s.writtenBy} {site.author}</p>
-        <p class="mt-2">{site.bio[lang]}</p>
-      </div>
+      <Card class="mt-10">
+        <p class="font-semibold text-heading">{s.writtenBy} {site.author}</p>
+        <p class="text-sm">{site.bio[lang]}</p>
+      </Card>
     </article>
 
-    <aside class="grid content-start gap-5 border-t border-line pt-6 text-sm lg:sticky lg:top-24 lg:self-start lg:border-t-0 lg:pt-0" aria-label={own.inside}>
-      {(data.takeaway || data.concepts.length > 0) && <div class="grid gap-3">
-        <p class="font-semibold text-heading">{own.inside}</p>
-        {data.takeaway && <p>{data.takeaway}</p>}
-        {data.concepts.length > 0 && <ul class="grid gap-1 border-t border-line pt-3">{data.concepts.map(x => <li>{x}</li>)}</ul>}
-      </div>}
-      <div>
-        <p class="font-semibold text-heading">{s.share}</p>
-        <div class="mt-1 flex flex-wrap gap-x-5 lg:flex-col lg:items-start">
-          <Button variant="text" icon="link" class="js-only" data-copy-link data-done={s.linkCopied} data-failed={s.linkNotCopied}>{s.copyLink}</Button>
-          <Button variant="text" icon="brand-linkedin" href={shareUrl} target="_blank" rel="noopener">LinkedIn</Button>
+    <aside class="text-sm lg:sticky lg:top-24 lg:self-start" aria-label={own.inside}>
+      <Card>
+        {(data.takeaway || data.concepts.length > 0) && <div class="grid gap-3">
+          <p class="font-semibold text-heading">{own.inside}</p>
+          {data.takeaway && <p>{data.takeaway}</p>}
+          {data.concepts.length > 0 && <ul class="grid gap-1 border-t border-line pt-3">{data.concepts.map(x => <li>{x}</li>)}</ul>}
+        </div>}
+        <div class="mt-3">
+          <p class="font-semibold text-heading">{s.share}</p>
+          <div class="mt-1 flex flex-wrap gap-x-5 lg:flex-col lg:items-start">
+            <Button variant="text" icon="link" class="js-only" data-copy-link data-done={s.linkCopied} data-failed={s.linkNotCopied}>{s.copyLink}</Button>
+            <Button variant="text" icon="brand-linkedin" href={shareUrl} target="_blank" rel="noopener">LinkedIn</Button>
+          </div>
         </div>
-      </div>
+      </Card>
     </aside>
   </div>
 

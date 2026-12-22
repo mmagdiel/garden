@@ -290,7 +290,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 
 **Card, which one:**
 
-- `base`: informs, not clickable. Has a surface, a border and a shadow.
+- `base`: informs, not clickable. Has a surface, a border and a shadow. The author bio and the article sidebar use it.
 - `interactive`: leads to a **single** place. At rest, thin border and no background; on hover or focus the border becomes the frame. No links or buttons inside: the whole card is the link. Topics go as `Badge`, not `Tag`.
 - `signature`: the most important thing in the view, with the frame always on. One `solid` button is allowed here.
 
