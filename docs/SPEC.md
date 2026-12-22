@@ -1,4 +1,4 @@
-# SPEC · mmagdiel.dev design system
+# SPEC · mmagdiel.com design system
 
 Version 4 · Astro 7 + Tailwind CSS 4 · site in Spanish and English, code and docs in English.
 This document is for an agent starting with no context. Read it through section 12 before writing code. The appendices are reference code: if you have the repository, open the files there and skip them.
@@ -543,7 +543,7 @@ Exact copies of the repository code, in case you work without it. The remaining 
 
 ```ts
 /**
- * signature-frame.ts · mmagdiel.dev
+ * signature-frame.ts · mmagdiel.com
  * Draws the "signature frame": a rounded rectangle made in a single gesture.
  * It enters thick and round on the left, runs along the bottom, tapers on the
  * way up the right side and leaves thin along the top. The top left corner
@@ -893,7 +893,7 @@ html:not(.js) [data-frame] { box-shadow: inset 0 0 0 1.5px var(--frame-color); }
 
 ```css
 /* ==========================================================================
-   mmagdiel.dev · tokens.css
+   mmagdiel.com · tokens.css
    Layer 1 (primitives): raw values. NEVER used in components or pages.
    Layer 2 (roles): the only thing you use. Each role switches on its own with
    light-dark(light, dark), following the element's color-scheme.

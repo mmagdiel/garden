@@ -1,5 +1,5 @@
 /* ==========================================================================
-   mmagdiel.dev · components.css
+   mmagdiel.com · components.css
    Everything lives in @layer components, so a Tailwind utility can always
    adjust margins or widths. Colors come only from the roles in tokens.css.
    ========================================================================== */

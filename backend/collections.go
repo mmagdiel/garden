@@ -41,8 +41,8 @@ func createCollections(app core.App) error {
 	}
 
 	settings := app.Settings()
-	settings.Meta.AppName = "mmagdiel.dev"
-	settings.Meta.AppURL = "https://mmagdiel.dev"
+	settings.Meta.AppName = "mmagdiel.com"
+	settings.Meta.AppURL = "https://mmagdiel.com"
 	settings.RateLimits.Enabled = true
 	// The proxy in front (Traefik in Coolify) adds the visitor's IP last.
 	settings.TrustedProxy.Headers = []string{"X-Forwarded-For"}

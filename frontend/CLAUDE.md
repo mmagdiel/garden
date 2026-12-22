@@ -1,4 +1,4 @@
-# mmagdiel.dev
+# mmagdiel.com
 
 Read `../docs/SPEC.md` through section 12 before creating or changing a page. It is the source of truth for the design.
 

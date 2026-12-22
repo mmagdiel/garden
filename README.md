@@ -1,4 +1,4 @@
-# mmagdiel.dev
+# mmagdiel.com
 
 Personal site of Magdiel Márquez Hernández, in Spanish and English.
 
@@ -31,6 +31,6 @@ To create the local superuser, set `PB_SUPERUSER_EMAIL` and `PB_SUPERUSER_PASSWO
 1. New resource from this repository, build pack **Docker Compose**.
 2. Base directory `/deploy`, compose location `/docker-compose.yml`.
 3. Environment variables: those in `deploy/.env.example`. The first two are required.
-4. Domain of the `garden` service: `https://mmagdiel.dev:8090`. The port tells the proxy where to send visitors; it does not show in the URL.
+4. Domain of the `garden` service: `https://mmagdiel.com:8090`. The port tells the proxy where to send visitors; it does not show in the URL.
 
 The data lives in the `pb_data` volume. Turn on backups in the dashboard, under Settings.

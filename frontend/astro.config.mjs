@@ -6,7 +6,7 @@ import sitemap from '@astrojs/sitemap';
 import { codeTheme } from './src/lib/code-theme.mjs';
 
 export default defineConfig({
-  site: 'https://mmagdiel.dev',
+  site: 'https://mmagdiel.com',
   trailingSlash: 'always',
   i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: false } },
   // Projects live on the home page; there is no separate index.

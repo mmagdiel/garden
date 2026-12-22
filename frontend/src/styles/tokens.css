@@ -1,5 +1,5 @@
 /* ==========================================================================
-   mmagdiel.dev · tokens.css
+   mmagdiel.com · tokens.css
    Layer 1 (primitives): raw values. NEVER used in components or pages.
    Layer 2 (roles): the only thing you use. Each role switches on its own with
    light-dark(light, dark), following the element's color-scheme.

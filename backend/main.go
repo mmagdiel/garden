@@ -1,4 +1,4 @@
-// The backend of mmagdiel.dev: PocketBase as a library, with the built site inside the binary.
+// The backend of mmagdiel.com: PocketBase as a library, with the built site inside the binary.
 package main
 
 import (

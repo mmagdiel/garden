@@ -1,5 +1,5 @@
 /**
- * signature-frame.ts · mmagdiel.dev
+ * signature-frame.ts · mmagdiel.com
  * Draws the "signature frame": a rounded rectangle made in a single gesture.
  * It enters thick and round on the left, runs along the bottom, tapers on the
  * way up the right side and leaves thin along the top. The top left corner

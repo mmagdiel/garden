@@ -34,7 +34,7 @@ func applyMailSettings(app core.App) error {
 	settings.SMTP.TLS = port == 465 // 587 upgrades the connection with STARTTLS
 	settings.SMTP.Username = os.Getenv("SMTP_USERNAME")
 	settings.SMTP.Password = os.Getenv("SMTP_PASSWORD")
-	settings.Meta.SenderName = "mmagdiel.dev"
+	settings.Meta.SenderName = "mmagdiel.com"
 	if from := os.Getenv("SMTP_FROM"); from != "" {
 		settings.Meta.SenderAddress = from
 	}
@@ -58,9 +58,9 @@ func bindNotifications(app core.App) {
 }
 
 func notification(app core.App, record *core.Record, to string) *mailer.Message {
-	subject, fields := "Nuevo proyecto en mmagdiel.dev", []string{"name", "phone", "need", "stage", "when", "lang", "page"}
+	subject, fields := "Nuevo proyecto en mmagdiel.com", []string{"name", "phone", "need", "stage", "when", "lang", "page"}
 	if record.Collection().Name == messagesCollection {
-		subject, fields = "Nuevo mensaje en mmagdiel.dev", []string{"name", "email", "message", "lang", "page"}
+		subject, fields = "Nuevo mensaje en mmagdiel.com", []string{"name", "email", "message", "lang", "page"}
 	}
 	var body strings.Builder
 	for _, field := range fields {
