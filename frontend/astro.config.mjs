@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
-import { codeTheme } from './src/lib/code-theme.mjs';
+import { codeTheme } from 'src/lib/code-theme.mjs';
 
 export default defineConfig({
   site: 'https://mmagdiel.dev',
