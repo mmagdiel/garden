@@ -1,0 +1,5 @@
+---
+interface Props { author?: string; source?: string }
+const { author, source } = Astro.props;
+---
+<blockquote class="quote" cite={source}><slot />{author && <footer>{author}</footer>}</blockquote>

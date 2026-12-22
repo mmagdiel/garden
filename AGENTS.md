@@ -1,22 +1,12 @@
-## Development
+# mmagdiel.dev
 
-When starting the dev server, use background mode:
+Read `docs/SPEC.md` through section 12 before creating or changing a page. It is the source of truth for the design.
 
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- Code, names, comments, docs and commits in English. Only visitor-facing text and URLs follow the language of the page.
+- Compose with `src/components/`. The page `/en/styleguide/` shows them all.
+- Colors only by role (`text-brand`, `bg-subtle`). No hex, no `dark:` for color, no Tailwind palette.
+- `signature` buttons invite, `solid` buttons confirm.
+- Projects are the home page. Menu: Learn, Blog, Notes, Talks, About.
+- Everything in Spanish (`/`) and English (`/en/`), with URLs from `src/i18n/index.ts`.
+- Do not make up facts about Magdiel. Never publish his national ID, address or phone number.
+- When done: `npm run check`, `npm run build` and the checklist in section 12.

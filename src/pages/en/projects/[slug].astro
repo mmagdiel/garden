@@ -1,0 +1,7 @@
+---
+import ProjectView from '@/components/views/ProjectView.astro';
+import { listEntries, slug } from '@/lib/content';
+export const getStaticPaths = async () =>
+  (await listEntries('projects', 'en')).map(entry => ({ params: { slug: slug(entry.id) }, props: { entry } }));
+---
+<ProjectView entry={Astro.props.entry} />

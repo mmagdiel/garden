@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  id: string; label: string;
+  type?: 'text' | 'email' | 'url' | 'search' | 'textarea' | 'select';
+  hint?: string;
+  /** Says how to fix it: "Add a domain, like .com". Shown when leaving the field. */
+  error?: string;
+  options?: { value: string; label: string }[];
+  required?: boolean; [attr: string]: unknown;
+}
+const { id, label, type = 'text', hint, error, options = [], ...rest } = Astro.props;
+const shared = { id, name: id, class: 'field__control', 'aria-describedby': `${id}-hint ${id}-error`, ...rest };
+---
+<div class="field" data-field>
+  <label for={id}>{label}</label>
+  {type === 'textarea' ? <textarea {...shared} /> :
+   type === 'select' ? <select {...shared}>{options.map(o => <option value={o.value}>{o.label}</option>)}</select> :
+   <input type={type} {...shared} />}
+  <p class="field__hint" id={`${id}-hint`}>{hint}</p>
+  <p class="field__error" id={`${id}-error`}><Icon name="circle-x" /><span>{error}</span></p>
+</div>
+<script>
+  document.querySelectorAll('[data-field]').forEach(field => {
+    const c = field.querySelector<HTMLInputElement>('.field__control');
+    if (!c) return;
+    const validate = () => c.setAttribute('aria-invalid', String(!c.validity.valid));
+    c.addEventListener('blur', () => { if (c.value || c.hasAttribute('aria-invalid')) validate(); });
+    c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') validate(); });
+    c.addEventListener('invalid', e => { e.preventDefault(); validate(); c.form?.querySelector<HTMLElement>(':invalid')?.focus(); });
+  });
+</script>

@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+import type { HTMLAttributes } from 'astro/types';
+type Props = { active?: boolean } & HTMLAttributes<'button'>;
+const { active = false, ...rest } = Astro.props;
+---
+<button type="button" class="chip" aria-pressed={active ? 'true' : 'false'} {...rest}><Icon name="check" /><slot /></button>

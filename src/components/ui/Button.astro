@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Icon from './Icon.astro';
+type BaseProps = {
+  /** signature = invites (CTA). solid = confirms. text = tertiary. icon = icon only, requires aria-label. */
+  variant?: 'signature' | 'solid' | 'text' | 'icon';
+  color?: 'brand' | 'accent' | 'tech' | 'danger';
+  size?: 'sm' | 'md' | 'lg';
+  icon?: string;
+  /** The icon goes before the label unless this is set. In signature it always goes last. */
+  iconEnd?: boolean;
+  loading?: boolean;
+};
+type Props = BaseProps & (({ href: string } & Omit<HTMLAttributes<'a'>, 'href'>) | ({ href?: undefined } & HTMLAttributes<'button'>));
+const { variant = 'solid', color = 'brand', size = 'md', icon, iconEnd = false, loading = false, class: className, href, ...rest } = Astro.props as BaseProps & Record<string, any>;
+if (variant === 'signature' && color === 'danger') throw new Error('Button: a destructive action never uses the signature frame');
+if (variant === 'signature' && size === 'sm') throw new Error('Button: the signature frame needs 44px or more');
+if (variant === 'icon' && !rest['aria-label']) throw new Error('Button: an icon button needs an aria-label');
+const Tag = href ? 'a' : 'button';
+const iconLast = iconEnd || variant === 'signature';
+const attrs = href ? { href } : { type: rest.type ?? 'button' };
+---
+<Tag {...attrs} {...rest} data-frame={variant === 'signature' ? '' : undefined} aria-busy={loading ? 'true' : undefined}
+  class:list={['btn', `btn--${variant}`, color !== 'brand' && `btn--${color}`, size !== 'md' && `btn--${size}`, className]}>
+  {loading && variant === 'solid' && <span class="btn__spinner" aria-hidden="true" />}
+  {icon && !iconLast && <Icon name={icon} />}
+  <slot />
+  {icon && iconLast && <Icon name={icon} />}
+</Tag>

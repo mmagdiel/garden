@@ -1,0 +1,13 @@
+---
+// Takes the values of the "page" object from Astro's paginate().
+import Button from './Button.astro';
+import { getLang, t } from '@/i18n';
+interface Props { current: number; total: number; prevUrl?: string; nextUrl?: string }
+const { current, total, prevUrl, nextUrl } = Astro.props;
+const s = t(getLang(Astro.url));
+---
+{total > 1 && <nav aria-label={s.pagination} class="flex items-center justify-between gap-4">
+  <span>{prevUrl && <Button variant="text" href={prevUrl} icon="arrow-left" rel="prev">{s.previous}</Button>}</span>
+  <span class="font-mono text-sm">{current} / {total}</span>
+  <span>{nextUrl && <Button variant="text" href={nextUrl} icon="arrow-right" iconEnd rel="next">{s.next}</Button>}</span>
+</nav>}

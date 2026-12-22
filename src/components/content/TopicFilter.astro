@@ -1,0 +1,37 @@
+---
+// Chips that filter the <div id="…"> grid whose children carry data-topics="ai web".
+import Chip from '../ui/Chip.astro';
+import { getLang, t } from '@/i18n';
+import { topics, type Topic } from '@/lib/topics';
+interface Props { target: string; topics: Topic[] }
+const { target, topics: list } = Astro.props;
+const lang = getLang(Astro.url);
+const s = t(lang);
+---
+<div data-filter={target}>
+  <div class="flex flex-wrap gap-2" role="group" aria-label={s.filterByTopic}>
+    <Chip active data-topic="">{s.all}</Chip>
+    {list.map(topic => <Chip data-topic={topic}>{topics[topic][lang]}</Chip>)}
+  </div>
+  <p class="mt-6" role="status" data-empty hidden>{s.noResults}</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-filter]').forEach(root => {
+    const chips = root.querySelectorAll<HTMLElement>('.chip');
+    const items = [...document.getElementById(root.dataset.filter!)!.children] as HTMLElement[];
+    const apply = (topic: string) => {
+      chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.topic === topic)));
+      let visible = 0;
+      for (const item of items) {
+        const tagged = item.matches('[data-topics]') ? item : item.querySelector<HTMLElement>('[data-topics]');
+        item.hidden = !!topic && !tagged?.dataset.topics?.split(' ').includes(topic);
+        if (!item.hidden) visible++;
+      }
+      root.querySelector<HTMLElement>('[data-empty]')!.hidden = visible > 0;
+    };
+    root.addEventListener('click', e => {
+      const chip = (e.target as HTMLElement).closest<HTMLElement>('.chip');
+      if (chip) apply(chip.dataset.topic!);
+    });
+  });
+</script>

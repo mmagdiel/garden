@@ -1,0 +1,23 @@
+---
+// Opened by any <Button data-open="dialog-id">. Closes with Esc, a click outside or [data-close].
+// In a destructive action, the first button in "actions" is Cancel: it is the one that gets focus.
+interface Props { id: string; title: string }
+const { id, title } = Astro.props;
+---
+<dialog class="dialog" id={id} aria-labelledby={`${id}-title`}>
+  <h2 id={`${id}-title`} class="text-h3">{title}</h2>
+  <div class="mt-3"><slot /></div>
+  <div class="dialog__actions"><slot name="actions" /></div>
+</dialog>
+<script>
+  document.addEventListener('click', e => {
+    const el = e.target as HTMLElement;
+    const opener = el.closest<HTMLElement>('[data-open]');
+    if (opener) document.querySelector<HTMLDialogElement>(`dialog#${opener.dataset.open}`)?.showModal();
+    if (el.closest('[data-close]') || (el instanceof HTMLDialogElement && isOutside(el, e))) el.closest('dialog')?.close();
+  });
+  function isOutside(d: HTMLDialogElement, e: MouseEvent) {
+    const r = d.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  }
+</script>

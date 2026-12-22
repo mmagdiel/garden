@@ -1,0 +1,30 @@
+---
+// In MDX: <CodeBlock file="src/rag.ts"> with a ``` block inside.
+// From .astro: <CodeBlock file="rag.ts" lang="ts" code={text} />
+import { Code } from 'astro:components';
+import Icon from './Icon.astro';
+import { getLang, t } from '@/i18n';
+import { codeTheme } from '@/lib/code-theme.mjs';
+interface Props { file?: string; lang?: string; code?: string }
+const { file, lang = 'ts', code } = Astro.props;
+const s = t(getLang(Astro.url));
+---
+<figure class="code" data-code>
+  <figcaption class="code__bar">
+    <span>{file ?? lang}</span>
+    <button type="button" class="code__copy" data-done={s.copied}><Icon name="copy" /><span aria-live="polite">{s.copy}</span></button>
+  </figcaption>
+  {code ? <Code code={code} lang={lang as any} theme={codeTheme as any} /> : <slot />}
+</figure>
+<script>
+  document.querySelectorAll('[data-code]').forEach(block => {
+    const button = block.querySelector<HTMLButtonElement>('.code__copy')!;
+    const label = button.querySelector('span')!;
+    const original = label.textContent;
+    button.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(block.querySelector('pre')?.textContent ?? ''); } catch { return; }
+      label.textContent = button.dataset.done!;
+      setTimeout(() => { label.textContent = original; }, 2000);
+    });
+  });
+</script>

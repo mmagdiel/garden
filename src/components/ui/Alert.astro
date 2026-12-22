@@ -1,0 +1,10 @@
+---
+import Icon from './Icon.astro';
+interface Props { type?: 'success' | 'warning' | 'error' | 'info'; title?: string; class?: string }
+const { type = 'info', title, class: className } = Astro.props;
+const icon = { success: 'circle-check', warning: 'alert-triangle', error: 'circle-x', info: 'info-circle' }[type];
+---
+<div class:list={['alert', `alert--${type}`, className]} role={type === 'error' ? 'alert' : undefined}>
+  <Icon name={icon} />
+  <div>{title && <strong>{title} </strong>}<slot /></div>
+</div>

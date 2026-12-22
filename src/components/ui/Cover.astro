@@ -1,0 +1,13 @@
+---
+// Branded 16:9 image for articles, videos and social. Always on ink, never with the signature frame.
+import Signature from './Signature.astro';
+interface Props { title: string; topic: string; color?: 'brand' | 'tech' | 'accent'; class?: string }
+const { title, topic, color = 'brand', class: className } = Astro.props;
+---
+<div class:list={['cover', className]} data-color={color} aria-hidden="true">
+  <div class="cover__canvas">
+    <span class="cover__topic">{topic}</span>
+    <div class="cover__text"><div class="cover__title">{title}</div><div class="cover__stroke"></div></div>
+    <Signature class="cover__signature" />
+  </div>
+</div>

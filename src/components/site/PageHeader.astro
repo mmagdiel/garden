@@ -1,0 +1,13 @@
+---
+// Page heading. "large" is the home hero: the only place that uses the display size.
+interface Props { title: string; eyebrow?: string; lead?: string; large?: boolean; tech?: boolean }
+const { title, eyebrow, lead, large = false, tech = false } = Astro.props;
+---
+<div class:list={['mx-auto max-w-page px-4 md:px-6', large ? 'pt-12 pb-4 md:pt-20 md:pb-8' : 'pt-10 pb-8 md:pt-16']}>
+  <slot name="before" />
+  {eyebrow && <p class:list={['eyebrow mb-4', tech && 'eyebrow--tech']}>{eyebrow}</p>}
+  <h1 class:list={['max-w-[20ch]', large && 'text-display font-semibold!']}><slot name="title">{title}</slot></h1>
+  {large && <span class:list={['brand-stroke mt-6 w-40!', tech && 'bg-tech-decor!']} aria-hidden="true" />}
+  {lead && <p class="mt-5 max-w-reading text-lg">{lead}</p>}
+  {Astro.slots.has('actions') && <div class="mt-8 flex flex-wrap items-center gap-5"><slot name="actions" /></div>}
+</div>

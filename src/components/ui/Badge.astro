@@ -1,0 +1,7 @@
+---
+import Icon from './Icon.astro';
+interface Props { color?: 'neutral' | 'brand' | 'accent' | 'tech' | 'success' | 'warning' | 'danger' | 'info'; class?: string }
+const { color = 'neutral', class: className } = Astro.props;
+const icons: Record<string, string> = { success: 'circle-check', warning: 'alert-triangle', danger: 'circle-x', info: 'info-circle' };
+---
+<span class:list={['badge', color !== 'neutral' && `badge--${color}`, className]}>{icons[color] && <Icon name={icons[color]} />}<slot /></span>

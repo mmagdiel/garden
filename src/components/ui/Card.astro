@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** base = informs. interactive = a single link; the frame appears on hover. signature = featured, frame always on. */
+  variant?: 'base' | 'interactive' | 'signature';
+  color?: 'brand' | 'accent' | 'tech';
+  title?: string;
+  /** Required in interactive. */
+  href?: string;
+  level?: 'h2' | 'h3';
+  class?: string;
+  [attr: `data-${string}`]: unknown;
+}
+const { variant = 'base', color = 'brand', title, href, level: Heading = 'h3', class: className, ...rest } = Astro.props;
+if (variant === 'interactive' && !(href && title)) throw new Error('Interactive card: href and title are required');
+---
+<article {...rest} class:list={['card', `card--${variant}`, className]} data-color={color} data-frame={variant === 'base' ? undefined : '16'}>
+  <slot name="top" />
+  {title && <Heading class="card__title">{href ? <a href={href}>{title}</a> : title}</Heading>}
+  <slot />
+  {Astro.slots.has('footer') && <div class="card__footer"><slot name="footer" /></div>}
+</article>

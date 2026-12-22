@@ -1,0 +1,36 @@
+---
+title: Plantilla de artículo
+summary: Copia este archivo sin el guion bajo para publicar.
+lang: es
+pair: template
+topics: [ai, web]
+date: 2026-01-15
+minutes: 5
+---
+import Alert from '@/components/ui/Alert.astro';
+import CodeBlock from '@/components/ui/CodeBlock.astro';
+
+El primer párrafo dice qué problema resuelve el artículo, con un [enlace](https://docs.astro.build) si hace falta.
+
+## Un subtítulo que afirma algo
+
+- Punto uno, con `código en línea`.
+- Punto dos.
+
+<Alert type="warning" title="Ojo.">Esto cambia en la próxima versión.</Alert>
+
+```ts
+const total = [1, 2, 3].reduce((a, b) => a + b, 0);
+```
+
+<CodeBlock file="src/rag.ts">
+```ts
+export const k = 5; // neighbors
+```
+</CodeBlock>
+
+> Una cita corta.
+
+| Modelo | Costo |
+|---|---|
+| A | 1 |

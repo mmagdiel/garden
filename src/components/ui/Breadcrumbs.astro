@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { getLang, t } from '@/i18n';
+interface Props { items: { label: string; href?: string }[] }
+const { items } = Astro.props;
+---
+<nav aria-label={t(getLang(Astro.url)).breadcrumbs} class="text-sm">
+  <ol class="flex flex-wrap items-center gap-1">
+    {items.map((i, n) => <li class="flex items-center gap-1">
+      {n > 0 && <Icon name="chevron-right" class="size-4!" />}
+      {i.href ? <a class="link" href={i.href}>{i.label}</a> : <span aria-current="page">{i.label}</span>}
+    </li>)}
+  </ol>
+</nav>

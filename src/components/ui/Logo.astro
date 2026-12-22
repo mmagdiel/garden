@@ -1,0 +1,8 @@
+---
+// The logo mark: an M and a hexagon drawn in one open stroke. Inherits its color.
+// Decorative by default: the link or text around it gives the name.
+import svg from '@/assets/brand/logo.svg?raw';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['logo', className]} aria-hidden="true" set:html={svg.trim()} />

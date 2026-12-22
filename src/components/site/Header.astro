@@ -1,0 +1,39 @@
+---
+import Button from '../ui/Button.astro';
+import Logo from '../ui/Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { getLang, menu, routes, t, type SectionKey } from '@/i18n';
+import { site } from '@/lib/site';
+interface Props { section?: SectionKey; alternate: string }
+const { section, alternate } = Astro.props;
+const lang = getLang(Astro.url);
+const s = t(lang);
+const other = lang === 'es' ? 'en' : 'es';
+// page = you are exactly here; true = you are somewhere inside this section
+const current = (key: SectionKey) => key !== section ? undefined : Astro.url.pathname === routes[key][lang] ? 'page' : 'true';
+---
+<header class="site-header" data-header>
+  <div class="mx-auto max-w-page px-4 md:px-6">
+    <div class="site-header__row">
+      <a class="site-header__logo" href={routes.home[lang]} aria-label={`${site.name}, ${s.home}`} aria-current={current('home')}><Logo />{site.name}</a>
+      <nav class="site-header__nav" aria-label={s.mainNav}>
+        {menu.map(key => <a class="nav-link" href={routes[key][lang]} aria-current={current(key)}>{s[key]}</a>)}
+      </nav>
+      <a class="nav-link" href={alternate} hreflang={other} lang={other} aria-label={s.otherLang}>{s.otherLangShort}</a>
+      <ThemeToggle />
+      <Button variant="icon" class="site-header__menu" popovertarget="mobile-menu" aria-label={s.openMenu} icon="menu-2" />
+    </div>
+  </div>
+</header>
+<div class="menu-panel" id="mobile-menu" popover>
+  <div class="flex justify-end"><Button variant="icon" popovertarget="mobile-menu" popovertargetaction="hide" aria-label={s.closeMenu} icon="x" /></div>
+  <nav aria-label={s.mainNav}>
+    {menu.map(key => <a class="nav-link" href={routes[key][lang]} aria-current={current(key)}>{s[key]}</a>)}
+  </nav>
+</div>
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const update = () => header.toggleAttribute('data-scrolled', scrollY > 8);
+  addEventListener('scroll', update, { passive: true });
+  update();
+</script>

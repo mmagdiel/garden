@@ -1,0 +1,227 @@
+/* ==========================================================================
+   mmagdiel.dev · tokens.css
+   Layer 1 (primitives): raw values. NEVER used in components or pages.
+   Layer 2 (roles): the only thing you use. Each role switches on its own with
+   light-dark(light, dark), following the element's color-scheme.
+   Layer 3 (@theme): exposes the roles as Tailwind utilities and turns off
+   Tailwind's default palette, sizes, radii and shadows.
+   ========================================================================== */
+
+:root { color-scheme: light dark; }            /* no choice yet: follow the system */
+[data-theme="light"]  { color-scheme: light; }  /* explicit choice, or a single block */
+[data-theme="dark"] { color-scheme: dark; }
+
+:root {
+  /* ---- Layer 1 · Primitives ---- */
+
+  /* Emerald · brand */
+  --emerald-50: #E9FBF3; --emerald-100: #C9F5E0; --emerald-200: #95E9C3; --emerald-300: #5DD8A6;
+  --emerald-400: #2BC188; --emerald-500: #0EA672; --emerald-600: #0A8862; --emerald-700: #076B4E;
+  --emerald-800: #06543E; --emerald-900: #073E2F; --emerald-950: #04261D;
+
+  /* Copper · accent */
+  --copper-50: #FBEEE8; --copper-100: #F7D2C2; --copper-200: #F5C1AD; --copper-300: #FD9B79;
+  --copper-400: #E36C45; --copper-500: #C7522D; --copper-600: #A5411F; --copper-700: #83321A;
+  --copper-800: #632616; --copper-900: #461A0F; --copper-950: #310F07;
+
+  /* Cyan · AI, research and info */
+  --cyan-50: #E9F6FB; --cyan-100: #C5E9F4; --cyan-200: #93D6EC; --cyan-300: #57BFE0;
+  --cyan-400: #25A4CD; --cyan-500: #0E89B2; --cyan-600: #0B6F92; --cyan-700: #0A586F;
+  --cyan-800: #08455A; --cyan-900: #053140; --cyan-950: #02212D;
+
+  /* Red · errors and destructive actions */
+  --red-50: #FDECED; --red-100: #FCCED0; --red-200: #FCBCC6; --red-300: #FE94AE;
+  --red-400: #ED5F72; --red-500: #CF4259; --red-600: #A32940; --red-700: #7F1D30;
+  --red-800: #760234; --red-900: #500723; --red-950: #350917;
+
+  /* Honey · warnings */
+  --honey-50: #FDF6EC; --honey-100: #FCE8CA; --honey-200: #F6D199; --honey-300: #EFBA64;
+  --honey-400: #E1A01E; --honey-500: #BF8603; --honey-600: #8E6309; --honey-700: #6D4B03;
+  --honey-800: #523702; --honey-900: #382501; --honey-950: #261800;
+
+  /* Cocoa · neutrals */
+  --cocoa-50: #FAF7F4; --cocoa-100: #F1EBE4; --cocoa-200: #E2D8CD; --cocoa-300: #C9BAA9;
+  --cocoa-400: #A89684; --cocoa-500: #7E6D5B; --cocoa-600: #6A5A4A; --cocoa-700: #4F4136;
+  --cocoa-800: #382E26; --cocoa-900: #241C17; --cocoa-950: #150F0B;
+
+  /* Mulberry · charts only */
+  --mulberry-200: #EEA5DE; --mulberry-400: #C36BB1;
+
+  /* Ink · dark mode surfaces, and the code background in both modes */
+  --ink-base: #0C1512; --ink-surface: #14201B; --ink-subtle: #1B2A23;
+  --ink-line: #2A3A31; --ink-line-strong: #3A4D43;
+
+  /* ---- Layer 2 · General roles ---- */
+  --page:        light-dark(var(--cocoa-50), var(--ink-base));        /* the page */
+  --surface:   light-dark(#FFFFFF, var(--ink-surface));          /* base card, fields, dialogs */
+  --subtle:        light-dark(var(--cocoa-100), var(--ink-subtle));      /* secondary areas */
+  --scrim:         light-dark(rgb(12 21 18 / .55), rgb(0 0 0 / .65));     /* behind dialogs and the menu */
+  --heading:       light-dark(var(--cocoa-950), var(--cocoa-50));         /* headings and strong text */
+  --body:       light-dark(var(--cocoa-800), var(--cocoa-300));        /* all regular text */
+  --line:        light-dark(var(--cocoa-200), var(--ink-line));      /* dividers: decorative */
+  --line-strong: light-dark(var(--cocoa-300), var(--ink-line-strong));
+  --field-border:  light-dark(var(--cocoa-500), var(--cocoa-400));        /* the only visible edge of a field */
+  --focus:         light-dark(var(--emerald-600), var(--emerald-400));
+  --on-solid: light-dark(#FFFFFF, var(--cocoa-950));                 /* text on top of any -solid */
+  --selection:    light-dark(var(--emerald-100), var(--emerald-800));
+
+  /* ---- Layer 2 · Color roles ----
+     (none)    write: colored text at any size (≥ 7:1)
+     -strong   emphasize: titles inside an alert or badge
+     -heading  colored words at 24px or larger (≥ 4.5:1)
+     -decor    decorate: frames, icons, strokes, borders (≥ 3:1). Never text
+     -soft     background of badges and alerts
+     -solid    fill of buttons and active chips, with -hover and -active
+     -shine    highlight of solid buttons (internal) */
+  --brand: light-dark(var(--emerald-800), var(--emerald-300));
+  --brand-strong: light-dark(var(--emerald-950), var(--emerald-50));
+  --brand-heading: light-dark(var(--emerald-700), var(--emerald-400));
+  --brand-decor: light-dark(var(--emerald-700), var(--emerald-400));
+  --brand-soft: light-dark(var(--emerald-100), var(--emerald-950));
+  --brand-solid: light-dark(var(--emerald-800), var(--emerald-300));
+  --brand-solid-hover: light-dark(var(--emerald-900), var(--emerald-200));
+  --brand-solid-active: light-dark(var(--emerald-950), var(--emerald-100));
+  --brand-shine: light-dark(var(--emerald-400), var(--emerald-50));
+
+  --accent: light-dark(var(--copper-800), var(--copper-300));
+  --accent-strong: light-dark(var(--copper-950), var(--copper-50));
+  --accent-heading: light-dark(var(--copper-700), var(--copper-400));
+  --accent-decor: light-dark(var(--copper-600), var(--copper-400));
+  --accent-soft: light-dark(var(--copper-100), var(--copper-950));
+  --accent-solid: light-dark(var(--copper-800), var(--copper-300));
+  --accent-solid-hover: light-dark(var(--copper-900), var(--copper-200));
+  --accent-solid-active: light-dark(var(--copper-950), var(--copper-100));
+  --accent-shine: light-dark(var(--copper-400), var(--copper-50));
+
+  --tech: light-dark(var(--cyan-800), var(--cyan-300));
+  --tech-strong: light-dark(var(--cyan-950), var(--cyan-50));
+  --tech-heading: light-dark(var(--cyan-700), var(--cyan-400));
+  --tech-decor: light-dark(var(--cyan-600), var(--cyan-400));
+  --tech-soft: light-dark(var(--cyan-100), var(--cyan-950));
+  --tech-solid: light-dark(var(--cyan-800), var(--cyan-300));
+  --tech-solid-hover: light-dark(var(--cyan-900), var(--cyan-200));
+  --tech-solid-active: light-dark(var(--cyan-950), var(--cyan-100));
+  --tech-shine: light-dark(var(--cyan-400), var(--cyan-50));
+
+  --warning: light-dark(var(--honey-800), var(--honey-300));
+  --warning-strong: light-dark(var(--honey-950), var(--honey-50));
+  --warning-heading: light-dark(var(--honey-700), var(--honey-400));
+  --warning-decor: light-dark(var(--honey-600), var(--honey-400));
+  --warning-soft: light-dark(var(--honey-100), var(--honey-950));
+  --warning-solid: light-dark(var(--honey-800), var(--honey-300));
+  --warning-solid-hover: light-dark(var(--honey-900), var(--honey-200));
+  --warning-solid-active: light-dark(var(--honey-950), var(--honey-100));
+  --warning-shine: light-dark(var(--honey-400), var(--honey-50));
+
+  --danger: light-dark(var(--red-800), var(--red-300));
+  --danger-strong: light-dark(var(--red-950), var(--red-50));
+  --danger-heading: light-dark(var(--red-700), var(--red-400));
+  --danger-decor: light-dark(var(--red-600), var(--red-400));
+  --danger-soft: light-dark(var(--red-100), var(--red-950));
+  --danger-solid: light-dark(var(--red-800), var(--red-300));
+  --danger-solid-hover: light-dark(var(--red-900), var(--red-200));
+  --danger-solid-active: light-dark(var(--red-950), var(--red-100));
+  --danger-shine: light-dark(var(--red-400), var(--red-50));
+
+  --neutral: light-dark(var(--cocoa-800), var(--cocoa-300));
+  --neutral-strong: light-dark(var(--cocoa-950), var(--cocoa-50));
+  --neutral-heading: light-dark(var(--cocoa-700), var(--cocoa-400));
+  --neutral-decor: light-dark(var(--cocoa-600), var(--cocoa-400));
+  --neutral-soft: light-dark(var(--cocoa-100), var(--ink-subtle));
+  --neutral-solid: light-dark(var(--cocoa-800), var(--cocoa-300));
+  --neutral-solid-hover: light-dark(var(--cocoa-900), var(--cocoa-200));
+  --neutral-solid-active: light-dark(var(--cocoa-950), var(--cocoa-100));
+  --neutral-shine: light-dark(var(--cocoa-400), var(--cocoa-50));
+
+  /* ---- Code: always on ink, the same in both modes ---- */
+  --code-bg: var(--ink-surface); --code-line: var(--ink-line); --code-highlight: var(--ink-subtle);
+  --code-text: var(--cocoa-50); --code-comment: var(--cocoa-300);
+
+  /* ---- Charts: 5 series at most, in this order; red is never a series ---- */
+  --series-1: light-dark(var(--emerald-600), var(--emerald-400));
+  --series-2: var(--copper-500);
+  --series-3: light-dark(var(--cyan-800), var(--cyan-500));
+  --series-4: light-dark(var(--honey-700), var(--honey-400));
+  --series-5: light-dark(var(--mulberry-400), var(--mulberry-200));
+  --series-other: light-dark(var(--cocoa-500), var(--cocoa-400));
+
+  /* ---- Elevation ---- */
+  --elevation-1: 0 1px 2px light-dark(rgb(21 15 11 / .06), rgb(0 0 0 / .35));
+  --elevation-2: 0 2px 8px light-dark(rgb(21 15 11 / .08), rgb(0 0 0 / .45)), 0 1px 2px light-dark(rgb(21 15 11 / .05), rgb(0 0 0 / .3));
+  --elevation-3: 0 8px 24px light-dark(rgb(21 15 11 / .12), rgb(0 0 0 / .55)), 0 2px 6px light-dark(rgb(21 15 11 / .06), rgb(0 0 0 / .35));
+
+  /* ---- Motion ---- */
+  --duration-fast: 120ms;  /* press, toggle chips */
+  --duration-base: 200ms;    /* hover, field focus, shadows */
+  --duration-slow: 280ms;   /* panels, dialogs, stroke */
+
+  /* ---- Stacking ---- */
+  --z-header: 100; --z-toast: 400;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --duration-fast: 0ms; --duration-base: 0ms; --duration-slow: 0ms; }
+}
+
+/* ---- Layer 3 · Tailwind ---- */
+@theme inline {
+  --color-*: initial;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-field-border: var(--field-border);
+  --color-focus: var(--focus);
+  --color-on-solid: var(--on-solid);
+  --color-brand: var(--brand); --color-brand-strong: var(--brand-strong); --color-brand-heading: var(--brand-heading); --color-brand-decor: var(--brand-decor); --color-brand-soft: var(--brand-soft); --color-brand-solid: var(--brand-solid);
+  --color-accent: var(--accent); --color-accent-strong: var(--accent-strong); --color-accent-heading: var(--accent-heading); --color-accent-decor: var(--accent-decor); --color-accent-soft: var(--accent-soft); --color-accent-solid: var(--accent-solid);
+  --color-tech: var(--tech); --color-tech-strong: var(--tech-strong); --color-tech-heading: var(--tech-heading); --color-tech-decor: var(--tech-decor); --color-tech-soft: var(--tech-soft); --color-tech-solid: var(--tech-solid);
+  --color-warning: var(--warning); --color-warning-strong: var(--warning-strong); --color-warning-heading: var(--warning-heading); --color-warning-decor: var(--warning-decor); --color-warning-soft: var(--warning-soft); --color-warning-solid: var(--warning-solid);
+  --color-danger: var(--danger); --color-danger-strong: var(--danger-strong); --color-danger-heading: var(--danger-heading); --color-danger-decor: var(--danger-decor); --color-danger-soft: var(--danger-soft); --color-danger-solid: var(--danger-solid);
+  --color-neutral: var(--neutral); --color-neutral-strong: var(--neutral-strong); --color-neutral-heading: var(--neutral-heading); --color-neutral-decor: var(--neutral-decor); --color-neutral-soft: var(--neutral-soft); --color-neutral-solid: var(--neutral-solid);
+  --color-series-1: var(--series-1); --color-series-2: var(--series-2); --color-series-3: var(--series-3); --color-series-4: var(--series-4); --color-series-5: var(--series-5); --color-series-other: var(--series-other);
+
+  --shadow-*: initial;
+  --shadow-1: var(--elevation-1); --shadow-2: var(--elevation-2); --shadow-3: var(--elevation-3);
+}
+
+@theme static {
+  --font-*: initial;
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  --font-weight-*: initial;
+  --font-weight-normal: 400; --font-weight-medium: 500; --font-weight-semibold: 600;
+
+  --text-*: initial;
+  --text-display: clamp(2.5rem, 5vw + 1rem, 4rem);      --text-display--line-height: 1.1;
+  --text-h1: clamp(2rem, 3.5vw + .75rem, 3rem);         --text-h1--line-height: 1.15;
+  --text-h2: clamp(1.5rem, 2vw + .75rem, 2rem);         --text-h2--line-height: 1.25;
+  --text-h3: 1.375rem;                                  --text-h3--line-height: 1.25;
+  --text-lg: 1.125rem;                                  --text-lg--line-height: 1.6;
+  --text-base: 1rem;                                    --text-base--line-height: 1.65;
+  --text-sm: .875rem;                                   --text-sm--line-height: 1.5;
+  --text-xs: .75rem;                                    --text-xs--line-height: 1.4;
+
+  --radius-*: initial;
+  --radius-sm: 6px; --radius-md: 10px; --radius-lg: 16px; --radius-xl: 24px; --radius-full: 9999px;
+
+  --ease-*: initial;
+  --ease-out: cubic-bezier(.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
+  --ease-stroke: cubic-bezier(.34, 1.2, .64, 1);
+  --animate-*: initial;
+
+  --container-page: 72rem;   /* max-w-page    · 1152px */
+  --container-reading: 42rem;  /* max-w-reading · 672px, about 65 characters */
+  --spacing-section: clamp(4rem, 8vw, 7rem);  /* py-section */
+}
+
+/* dark: is only for things that are not color (swapping an image or an icon). */
+@custom-variant dark {
+  &:where([data-theme="dark"], [data-theme="dark"] *) { @slot; }
+  @media (prefers-color-scheme: dark) { &:where(:root:not([data-theme]) *) { @slot; } }
+}

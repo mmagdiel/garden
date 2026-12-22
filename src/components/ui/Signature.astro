@@ -1,0 +1,7 @@
+---
+// The handwritten signature. Inherits its color: <Signature class="w-40 text-brand-decor" />
+import svg from '@/assets/brand/signature.svg?raw';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['block [&>svg]:h-auto [&>svg]:w-full', className]} set:html={svg.trim()} />

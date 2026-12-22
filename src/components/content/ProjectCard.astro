@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import Card from '../ui/Card.astro';
+import Badge from '../ui/Badge.astro';
+import { getLang, t } from '@/i18n';
+import type { Topic } from '@/lib/topics';
+interface Props { title: string; summary: string; href: string; year: number; role: string; stack: string[]; topics: Topic[]; image?: ImageMetadata; featured?: boolean }
+const p = Astro.props;
+---
+<Card variant="interactive" color={p.topics.includes('ai') ? 'tech' : 'brand'} title={p.title} href={p.href} data-topics={p.topics.join(' ')}>
+  <Fragment slot="top">
+    {p.image && <Image src={p.image} alt="" class="mb-3 aspect-video w-full rounded-sm object-cover" widths={[400, 800]} sizes="(max-width: 48rem) 100vw, 33vw" />}
+    <p class="text-sm">{p.year} · {p.role}</p>
+  </Fragment>
+  <p>{p.summary}</p>
+  <Fragment slot="footer">{p.featured && <Badge color="accent">{t(getLang(Astro.url)).featured}</Badge>}{p.stack.slice(0, 4).map(x => <Badge>{x}</Badge>)}</Fragment>
+</Card>

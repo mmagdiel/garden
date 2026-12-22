@@ -1,0 +1,15 @@
+---
+// Learn and talks: a cover, a title and one line of data ("Video · 12:40", "DevFest · Bogotá").
+import Card from '../ui/Card.astro';
+import Cover from '../ui/Cover.astro';
+import { formatDate, getLang } from '@/i18n';
+import { topics, type Topic } from '@/lib/topics';
+interface Props { title: string; href: string; date: Date; topics: Topic[]; meta?: (string | undefined)[] }
+const p = Astro.props;
+const lang = getLang(Astro.url);
+const color = topics[p.topics[0]].color;
+---
+<Card variant="interactive" color={color} title={p.title} href={p.href} data-topics={p.topics.join(' ')}>
+  <Cover slot="top" title={p.title} topic={topics[p.topics[0]][lang]} color={color} class="mb-2" />
+  <p class="text-sm">{[...(p.meta ?? []), formatDate(p.date, lang)].filter(Boolean).join(' · ')}</p>
+</Card>

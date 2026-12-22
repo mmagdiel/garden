@@ -1,0 +1,10 @@
+---
+interface Props { title?: string; id?: string; background?: 'page' | 'subtle'; class?: string }
+const { title, id, background = 'page', class: className } = Astro.props;
+---
+<section id={id} class:list={['py-section', background === 'subtle' && 'bg-subtle', className]} aria-labelledby={title && id ? `${id}-title` : undefined}>
+  <div class="mx-auto max-w-page px-4 md:px-6">
+    {title && <div class="mb-8 flex flex-wrap items-baseline justify-between gap-4"><h2 id={id && `${id}-title`}>{title}</h2><slot name="link" /></div>}
+    <slot />
+  </div>
+</section>

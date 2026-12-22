@@ -1,0 +1,40 @@
+---
+// <Tabs id="install" label="Package manager" items={[{ id: 'npm', label: 'npm' }, { id: 'pnpm', label: 'pnpm' }]}>
+//   <div slot="npm">…</div><div slot="pnpm">…</div></Tabs>
+interface Props { id: string; label: string; items: { id: string; label: string }[] }
+const { id, label, items } = Astro.props;
+const panels = await Promise.all(items.map(i => Astro.slots.render(i.id)));
+---
+<div data-tabs>
+  <div class="tabs__list" role="tablist" aria-label={label}>
+    {items.map((i, n) => <button type="button" role="tab" id={`${id}-${i.id}`} aria-controls={`${id}-${i.id}-panel`} aria-selected={n === 0 ? 'true' : 'false'} tabindex={n === 0 ? 0 : -1}>{i.label}</button>)}
+    <span class="tabs__indicator" aria-hidden="true"></span>
+  </div>
+  {items.map((i, n) => <div class="tabs__panel" role="tabpanel" id={`${id}-${i.id}-panel`} aria-labelledby={`${id}-${i.id}`} hidden={n !== 0} set:html={panels[n]} />)}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-tabs]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const indicator = root.querySelector<HTMLElement>('.tabs__indicator')!;
+    const moveTo = (b: HTMLElement) => { indicator.style.transform = `translateX(${b.offsetLeft + 14}px) scaleX(${(b.offsetWidth - 28) / 100})`; };
+    const select = (b: HTMLButtonElement) => {
+      for (const tab of tabs) {
+        const on = tab === b;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !on;
+      }
+      moveTo(b);
+    };
+    tabs.forEach((b, i) => {
+      b.addEventListener('click', () => select(b));
+      b.addEventListener('keydown', e => {
+        const n = tabs.length;
+        const target = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
+        if (target === undefined) return;
+        e.preventDefault(); tabs[target].focus(); select(tabs[target]);
+      });
+    });
+    new ResizeObserver(() => moveTo(tabs.find(b => b.getAttribute('aria-selected') === 'true')!)).observe(root);
+  });
+</script>

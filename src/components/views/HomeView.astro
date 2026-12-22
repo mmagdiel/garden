@@ -1,0 +1,50 @@
+---
+// Home page in both languages: who Magdiel is, then his projects.
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Section from '../site/Section.astro';
+import Button from '../ui/Button.astro';
+import FeaturedProject from '../content/FeaturedProject.astro';
+import ProjectCard from '../content/ProjectCard.astro';
+import TopicFilter from '../content/TopicFilter.astro';
+import { getLang, routes } from '@/i18n';
+import { entryUrl, listEntries } from '@/lib/content';
+import { site } from '@/lib/site';
+import { topicKeys } from '@/lib/topics';
+
+const lang = getLang(Astro.url);
+const copy = {
+  es: {
+    title: ['Llevo ideas técnicas a la', 'realidad'],
+    lead: 'Soy matemático y desarrollador. Construyo productos, los pongo en producción y explico cómo funcionan.',
+    cta: 'Ver proyectos', about: 'Sobre mí', projects: 'Proyectos en producción',
+  },
+  en: {
+    title: ['I turn technical ideas into', 'real products'],
+    lead: 'Mathematician and developer. I build products, ship them to production and explain how they work.',
+    cta: 'See projects', about: 'About me', projects: 'Projects in production',
+  },
+}[lang];
+
+const projects = await listEntries('projects', lang);
+const featured = projects.find(p => p.data.featured);
+const rest = projects.filter(p => p !== featured);
+const used = topicKeys.filter(k => rest.some(p => p.data.topics.includes(k)));
+const showFilter = rest.length >= 6 && used.length > 1;
+---
+<Base title={site.name} section="home">
+  <PageHeader large eyebrow="Forward Deployed Engineer" title={copy.title.join(' ')} lead={copy.lead}>
+    <span slot="title">{copy.title[0]} <span class="text-brand-heading">{copy.title[1]}</span></span>
+    <Fragment slot="actions">
+      {projects.length > 0 && <Button variant="signature" size="lg" href="#projects" icon="arrow-down">{copy.cta}</Button>}
+      <Button variant="text" href={routes.about[lang]}>{copy.about}</Button>
+    </Fragment>
+  </PageHeader>
+  {projects.length > 0 && <Section title={copy.projects} id="projects">
+    {featured && <FeaturedProject {...featured.data} href={entryUrl('projects', featured.id, lang)} />}
+    {showFilter && <div class="mt-8"><TopicFilter target="project-grid" topics={used} /></div>}
+    <div id="project-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {rest.map(p => <ProjectCard {...p.data} href={entryUrl('projects', p.id, lang)} />)}
+    </div>
+  </Section>}
+</Base>

@@ -1,5 +1,12 @@
 # Astro Starter Kit: Minimal
 
+Astro 7, Tailwind CSS 4 and the full design system.
+
+1. `npm install`
+2. `npm run dev`, then open http://localhost:4321/ and http://localhost:4321/en/styleguide/
+
+The system is documented in `docs/SPEC.md`. The sample projects are drafts: they show in dev and never in a build. Before publishing, fill in the social links in `src/lib/site.ts`.
+
 ```sh
 npm create astro@latest -- --template minimal
 ```

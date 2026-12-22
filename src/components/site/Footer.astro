@@ -1,0 +1,24 @@
+---
+import Signature from '../ui/Signature.astro';
+import Icon from '../ui/Icon.astro';
+import { getLang, menu, routes, t } from '@/i18n';
+import { site } from '@/lib/site';
+const lang = getLang(Astro.url);
+const s = t(lang);
+const social = Object.entries(site.social).filter(([, url]) => url);
+---
+<footer class="site-footer">
+  <div class="mx-auto flex max-w-page flex-wrap items-end justify-between gap-8 px-4 md:px-6">
+    <div>
+      <Signature class="w-44 text-brand-decor" />
+      <p class="mt-4">© {new Date().getFullYear()} {site.author}</p>
+    </div>
+    <nav aria-label={s.mainNav} class="flex flex-wrap gap-x-6">
+      <a href={routes.home[lang]}>{s.projects}</a>
+      {menu.map(key => <a href={routes[key][lang]}>{s[key]}</a>)}
+    </nav>
+    {social.length > 0 && <ul class="flex gap-2">
+      {social.map(([name, url]) => <li><a class="btn btn--icon" href={url} aria-label={name} rel="me"><Icon name={`brand-${name}`} /></a></li>)}
+    </ul>}
+  </div>
+</footer>

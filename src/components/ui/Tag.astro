@@ -1,0 +1,5 @@
+---
+interface Props { href: string; tech?: boolean }
+const { href, tech = false } = Astro.props;
+---
+<a href={href} class:list={['tag', tech && 'tag--tech']}><slot /></a>
