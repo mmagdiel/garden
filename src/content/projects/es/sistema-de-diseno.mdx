@@ -1,0 +1,74 @@
+---
+title: "Un sistema de diseño con reglas claras y colores que siempre se leen"
+summary: "Más de 20 componentes, modo claro y oscuro, dos idiomas y contraste AAA en los textos. Todo este sitio está hecho con él."
+lang: es
+pair: design-system
+topics: [design, web]
+year: 2026
+role: Proyecto personal
+stack: [Astro, Tailwind CSS, TypeScript, MDX, Fontsource, Tabler Icons]
+image: ../../../assets/projects/design-system/es-hero.jpg
+imageAlt: "Logo, firma, botones y tarjetas del sistema, en modo claro a la izquierda y oscuro a la derecha."
+url: /guia-de-estilos/
+repo: https://github.com/mmagdiel/garden
+order: 4
+---
+import Shots from '@/components/content/Shots.astro';
+import cards from '@/assets/projects/design-system/es-cards.jpg';
+import messages from '@/assets/projects/design-system/es-messages.jpg';
+import phoneButtons from '@/assets/projects/design-system/es-phone-buttons.jpg';
+import phoneButtonsDark from '@/assets/projects/design-system/es-phone-buttons-dark.jpg';
+import phoneFields from '@/assets/projects/design-system/es-phone-fields.jpg';
+import phoneCode from '@/assets/projects/design-system/es-phone-code-dark.jpg';
+
+## El problema
+
+Un sitio crece página por página. Sin reglas compartidas, cada una resuelve de nuevo los mismos botones, colores y formularios, y el resultado se vuelve inconsistente y costoso de cambiar.
+
+Quería que mi contenido se reconociera a primera vista y que agregar una página fuera cuestión de combinar piezas ya probadas.
+
+## Qué hice
+
+Construí un sistema de diseño completo, desde los colores hasta las páginas:
+
+1. **Las decisiones.** Colores, letras, espacios y movimiento, cada uno con un nombre según su función.
+2. **Los componentes.** Botones, tarjetas, campos, mensajes, código y más, todos en modo claro y oscuro.
+3. **La guía.** Una página pública que los muestra todos, y un documento que explica cuándo usar cada uno.
+
+<Shots items={[
+  { src: cards, title: 'Tarjetas', text: 'Cada tipo tiene un solo trabajo.', alt: 'Tarjetas del sistema en modo claro y oscuro, lado a lado.' },
+  { src: messages, title: 'Mensajes y campos', text: 'El color nunca va solo: siempre hay un icono.', alt: 'Mensajes de éxito, información, advertencia y error, y campos de formulario.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneButtons, title: 'Botones', alt: 'Botones en modo claro, desde el celular.' },
+  { src: phoneButtonsDark, title: 'En modo oscuro', alt: 'Los mismos botones en modo oscuro.' },
+  { src: phoneFields, title: 'Formularios', alt: 'Campos de formulario con ayuda y mensaje de error.' },
+  { src: phoneCode, title: 'Código', alt: 'Bloque de código con botón para copiar y pestañas.' },
+]} />
+
+## Por qué importa
+
+Un sistema de diseño no es solo estética. Es una forma de tomar cada decisión una vez y usarla en todas partes:
+
+- **Para quien visita:** todo se ve y se comporta igual, y se puede leer y usar con el teclado.
+- **Para el equipo:** se discute menos sobre detalles y se construye con piezas ya probadas.
+- **Para el negocio:** un cambio se hace en un solo lugar y llega a todas las páginas.
+
+## Dónde he aplicado este conocimiento
+
+- **Quick, logística.** Como líder de frontend, impulsé una librería de componentes compartida por más de 5 aplicaciones.
+- **Mercado Libre, comercio electrónico.** Co-desarrollé Polycard, una solución para web, Java, Jetpack Compose y SwiftUI que se usa en toda la empresa: más de 2 millones de renders por segundo y más del 95 % de cobertura de pruebas. También apoyé su adopción.
+
+Este sistema es personal e independiente: no usa código ni diseños de esas empresas. El resto de mi recorrido está en [Sobre mí](/sobre-mi/).
+
+## Decisiones y costos
+
+- **Colores por función, no por valor.** Se pide "texto de marca" y no un verde exacto, así el modo oscuro funciona solo. A cambio, no se puede usar un color suelto.
+- **El contraste viene resuelto.** Los textos de color alcanzan al menos 7:1, el nivel AAA. A cambio, los colores de los textos son más oscuros o más claros que los decorativos.
+- **El marco se dibuja con código.** Una imagen estirada deforma el trazo, así que se calcula para cada tamaño. Es más trabajo, pero siempre se ve bien.
+- **Escrito también para agentes de IA.** El documento de reglas permite que un agente construya una página nueva sin inventar estilos. A cambio, hay que mantenerlo al día.
+
+## Resultado
+
+Todas las páginas de este sitio usan el sistema, en español y en inglés. La guía es pública y el código se puede ver en GitHub.

@@ -43,7 +43,7 @@ export const collections = {
       image: image().optional(),
       /** What the image shows. Read aloud on the project page. */
       imageAlt: z.string().optional(),
-      url: z.url().optional(), repo: z.url().optional(), featured: z.boolean().default(false),
+      url: z.union([z.url(), z.string().regex(/^\/[a-z0-9\/-]*\/$/)]).optional(), repo: z.url().optional(), featured: z.boolean().default(false),
       /** Lower goes first. */
       order: z.number().default(100),
     }),

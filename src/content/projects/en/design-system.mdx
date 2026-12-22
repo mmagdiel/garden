@@ -1,0 +1,74 @@
+---
+title: "A design system with clear rules and colors you can always read"
+summary: "More than 20 components, light and dark mode, two languages and AAA contrast in its text. This whole site is made with it."
+lang: en
+pair: design-system
+topics: [design, web]
+year: 2026
+role: Personal project
+stack: [Astro, Tailwind CSS, TypeScript, MDX, Fontsource, Tabler Icons]
+image: ../../../assets/projects/design-system/en-hero.jpg
+imageAlt: "Logo, signature, buttons and cards of the system, in light mode on the left and dark mode on the right."
+url: /en/styleguide/
+repo: https://github.com/mmagdiel/garden
+order: 4
+---
+import Shots from '@/components/content/Shots.astro';
+import cards from '@/assets/projects/design-system/en-cards.jpg';
+import messages from '@/assets/projects/design-system/en-messages.jpg';
+import phoneButtons from '@/assets/projects/design-system/en-phone-buttons.jpg';
+import phoneButtonsDark from '@/assets/projects/design-system/en-phone-buttons-dark.jpg';
+import phoneFields from '@/assets/projects/design-system/en-phone-fields.jpg';
+import phoneCode from '@/assets/projects/design-system/en-phone-code-dark.jpg';
+
+## The problem
+
+A site grows page by page. Without shared rules, each page solves the same buttons, colors and forms again, and the result becomes inconsistent and expensive to change.
+
+I wanted my content to be recognized at a glance, and adding a page to be a matter of combining proven pieces.
+
+## What I did
+
+I built a complete design system, from the colors to the pages:
+
+1. **The decisions.** Colors, type, spacing and motion, each one named after its job.
+2. **The components.** Buttons, cards, fields, messages, code and more, all in light and dark mode.
+3. **The guide.** A public page that shows them all, and a document that explains when to use each one.
+
+<Shots items={[
+  { src: cards, title: 'Cards', text: 'Each type has a single job.', alt: 'Cards of the system in light and dark mode, side by side.' },
+  { src: messages, title: 'Messages and fields', text: 'Color never goes alone: there is always an icon.', alt: 'Success, information, warning and error messages, and form fields.' },
+]} />
+
+<Shots kind="phone" items={[
+  { src: phoneButtons, title: 'Buttons', alt: 'Buttons in light mode, on a phone.' },
+  { src: phoneButtonsDark, title: 'In dark mode', alt: 'The same buttons in dark mode.' },
+  { src: phoneFields, title: 'Forms', alt: 'Form fields with a hint and an error message.' },
+  { src: phoneCode, title: 'Code', alt: 'Code block with a copy button and tabs.' },
+]} />
+
+## Why it matters
+
+A design system is not only about looks. It is a way to make each decision once and use it everywhere:
+
+- **For visitors:** everything looks and behaves the same, and it can be read and used with the keyboard.
+- **For the team:** there is less debate about details, and people build with proven pieces.
+- **For the business:** a change is made in one place and reaches every page.
+
+## Where I have applied this knowledge
+
+- **Quick, logistics.** As frontend team lead, I drove a component library shared by more than 5 apps.
+- **Mercado Libre, e-commerce.** I co-developed Polycard, a solution for web, Java, Jetpack Compose and SwiftUI used across the company: more than 2 million renders per second and over 95% test coverage. I also supported its adoption.
+
+This system is personal and independent: it uses no code or designs from those companies. The rest of my career is in [About](/en/about/).
+
+## Decisions and trade-offs
+
+- **Colors by job, not by value.** You ask for "brand text" and not for an exact green, so dark mode works on its own. In exchange, you cannot use a loose color.
+- **Contrast is already solved.** Colored text reaches at least 7:1, the AAA level. In exchange, text colors are darker or lighter than the decorative ones.
+- **The frame is drawn with code.** A stretched image distorts the stroke, so it is computed for each size. It is more work, but it always looks right.
+- **Written for AI agents too.** The rules document lets an agent build a new page without making up styles. In exchange, it has to be kept up to date.
+
+## Outcome
+
+Every page of this site uses the system, in Spanish and English. The guide is public and you can see the code on GitHub.
