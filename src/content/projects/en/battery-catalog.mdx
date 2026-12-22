@@ -9,6 +9,7 @@ role: Client project
 stack: [Astro, React, TypeScript, Tailwind CSS, SWR, PHP, Leaf, MySQL]
 image: ../../../assets/projects/batteries/hero.jpg
 imageAlt: "Search tool, in Spanish, with Mazda and a model selected, and below it the first matching battery with its photo and size."
+url: https://baterias.colsaisa.com/
 order: 3
 ---
 import Shots from '@/components/content/Shots.astro';
@@ -18,6 +19,8 @@ import phoneStart from '@/assets/projects/batteries/phone-start.jpg';
 import phoneChoose from '@/assets/projects/batteries/phone-choose.jpg';
 import phoneResults from '@/assets/projects/batteries/phone-results.jpg';
 import phoneTruck from '@/assets/projects/batteries/phone-truck.jpg';
+import adminSummary from '@/assets/projects/batteries/admin-summary.jpg';
+import adminProducts from '@/assets/projects/batteries/admin-products.jpg';
 
 ## The problem
 
@@ -44,6 +47,11 @@ I built an online catalog that answers that question in three steps:
 ]} />
 
 I also built an **admin panel** with private access, to manage the products, the vehicles and the photos.
+
+<Shots items={[
+  { src: adminSummary, title: 'The summary', text: 'Totals and most searched products.', alt: 'Panel with 94 products, 1,753 vehicles, and lists of the most searched and recent products.' },
+  { src: adminProducts, title: 'The products', text: 'A table to add and edit.', alt: 'Table of products with part number, size, warranty and action buttons.' },
+]} />
 
 ## Decisions and trade-offs
 

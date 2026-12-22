@@ -9,6 +9,7 @@ role: Proyecto para cliente
 stack: [Astro, React, TypeScript, Tailwind CSS, SWR, PHP, Leaf, MySQL]
 image: ../../../assets/projects/batteries/hero.jpg
 imageAlt: "Buscador con la marca Mazda y un modelo elegidos, y debajo la primera batería compatible con su foto y sus medidas."
+url: https://baterias.colsaisa.com/
 order: 3
 ---
 import Shots from '@/components/content/Shots.astro';
@@ -18,6 +19,8 @@ import phoneStart from '@/assets/projects/batteries/phone-start.jpg';
 import phoneChoose from '@/assets/projects/batteries/phone-choose.jpg';
 import phoneResults from '@/assets/projects/batteries/phone-results.jpg';
 import phoneTruck from '@/assets/projects/batteries/phone-truck.jpg';
+import adminSummary from '@/assets/projects/batteries/admin-summary.jpg';
+import adminProducts from '@/assets/projects/batteries/admin-products.jpg';
 
 ## El problema
 
@@ -44,6 +47,11 @@ Construí un catálogo virtual que responde esa pregunta en tres pasos:
 ]} />
 
 También construí un **panel de administración** con acceso privado, para gestionar los productos, los vehículos y las fotos.
+
+<Shots items={[
+  { src: adminSummary, title: 'El resumen', text: 'Totales y productos más buscados.', alt: 'Panel con 94 productos, 1.753 vehículos y listas de productos más buscados y recientes.' },
+  { src: adminProducts, title: 'Los productos', text: 'Una tabla para agregar y editar.', alt: 'Tabla de productos con referencia, medidas, garantía y botones de acción.' },
+]} />
 
 ## Decisiones y costos
 
