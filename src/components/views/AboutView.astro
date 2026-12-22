@@ -1,0 +1,72 @@
+---
+// About page in both languages: who Magdiel is, his experience, education, and an invitation to talk.
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Section from '../site/Section.astro';
+import Badge from '../ui/Badge.astro';
+import Button from '../ui/Button.astro';
+import Card from '../ui/Card.astro';
+import { getLang } from '@/i18n';
+import { education, jobs, skills, spoken } from '@/data/career';
+import { site } from '@/lib/site';
+
+const lang = getLang(Astro.url);
+const copy = {
+  es: {
+    title: 'Matemático de formación, tech lead de profesión',
+    lead: 'Traduzco problemas complejos en soluciones simples y escalables. Lidero equipos, tomo decisiones de arquitectura y uso la IA como parte natural del desarrollo, para entregar más rápido sin sacrificar calidad.',
+    place: 'Vivo en Bogotá · más de 10 años de experiencia', linkedin: 'Ver mi LinkedIn',
+    experience: 'De la lógica difusa a los agentes de IA', education: 'Formación', languages: 'Idiomas', skills: 'Con lo que trabajo',
+    talk: '¿Tienes un problema difícil?', talkLead: 'Cuéntamelo y lo pensamos juntos.', cta: 'Escríbeme',
+    duration: (y: number, m: number) => [y && `${y} ${y === 1 ? 'año' : 'años'}`, m && `${m} ${m === 1 ? 'mes' : 'meses'}`].filter(Boolean).join(' y '),
+  },
+  en: {
+    title: 'Mathematician by training, tech lead by trade',
+    lead: 'I turn complex problems into simple, scalable solutions. I lead teams, make architecture decisions and use AI as a natural part of development, to deliver faster without giving up quality.',
+    place: 'Based in Bogotá · more than 10 years of experience', linkedin: 'See my LinkedIn',
+    experience: 'From fuzzy logic to AI agents', education: 'Education', languages: 'Languages', skills: 'What I work with',
+    talk: 'Do you have a hard problem?', talkLead: 'Tell me about it and we will think it through together.', cta: 'Write to me',
+    duration: (y: number, m: number) => [y && `${y} ${y === 1 ? 'year' : 'years'}`, m && `${m} ${m === 1 ? 'month' : 'months'}`].filter(Boolean).join(' and '),
+  },
+}[lang];
+const years = (from: number, to: number) => (from === to ? `${from}` : `${from} – ${to}`);
+---
+<Base title={lang === 'es' ? 'Sobre mí' : 'About'} description={copy.lead} section="about">
+  <PageHeader eyebrow="Forward Deployed Engineer" title={copy.title} lead={copy.lead}>
+    <Fragment slot="actions">
+      <Button size="lg" href={site.social.linkedin} icon="brand-linkedin">{copy.linkedin}</Button>
+      <p class="text-sm">{copy.place}</p>
+    </Fragment>
+  </PageHeader>
+
+  <Section title={copy.experience} id="experience">
+    <ol class="divide-y divide-line border-y border-line">
+      {jobs.map(job => <li class="grid gap-x-8 gap-y-3 py-8 md:grid-cols-[11rem_minmax(0,1fr)]">
+        <div class="text-sm">
+          <p class="font-mono text-heading">{years(job.from, job.to)}</p>
+          <p class="mt-1">{copy.duration(Math.floor(job.months / 12), job.months % 12)}</p>
+        </div>
+        <div class="max-w-reading">
+          <h3>{job.role[lang]}</h3>
+          <p class="mt-1 font-medium text-brand">{job.company}</p>
+          <p class="mt-3">{job.summary[lang]}</p>
+          <div class="mt-4 flex flex-wrap gap-2">{job.stack.map(x => <Badge>{x}</Badge>)}</div>
+        </div>
+      </li>)}
+    </ol>
+  </Section>
+
+  <Section title={copy.education} id="education" background="subtle">
+    <div class="grid gap-5 md:grid-cols-3">
+      {education.map(e => <Card title={e.degree[lang]}><p>{e.school}</p><p class="font-mono text-sm">{e.year}</p></Card>)}
+      <Card title={copy.languages}>{spoken.map(l => <p>{l.name[lang]}: {l.level[lang]}</p>)}</Card>
+    </div>
+    <h3 class="mt-12 mb-4">{copy.skills}</h3>
+    <ul class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-sm">{skills.map(x => <li>{x}</li>)}</ul>
+  </Section>
+
+  <Section title={copy.talk} id="contact">
+    <p class="-mt-4 mb-8 text-lg">{copy.talkLead}</p>
+    <Button variant="signature" size="lg" href={`mailto:${site.email}`} icon="arrow-up-right">{copy.cta}</Button>
+  </Section>
+</Base>

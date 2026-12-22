@@ -47,9 +47,9 @@ The site must achieve two things:
 
 Tone: expert, warm and direct. First person. He explains, he does not show off.
 
-Public facts you may use: Bachelor of Mathematics (Universidad de Carabobo, 2013), master's degree in Clean Technologies (Universidad Santo Tomás, 2025), and work at Solvo, MercadoLibre, Habi, Quick Help, ST&T and Premiere. Confirm dates, job titles and figures with him before publishing them.
+Public facts you may use: Bachelor of Mathematics (Universidad de Carabobo, 2013), master's degree in Clean Technologies (Universidad Santo Tomás, 2025), and the jobs, dates and figures in `src/data/career.ts`, taken from his résumé. Confirm anything else with him before publishing it. Describe the clients of his employers, do not name them.
 
-**Never publish** his national ID number, address or phone number, even if they appear in his résumé. Ask which email he wants to show. Do not use Google Developer Experts logos or badges until he is one.
+**Never publish** his national ID number, address or phone number, even if they appear in his résumé. The email to show is in `src/lib/site.ts`. His résumé PDFs stay out of git: the repository is public. Do not use Google Developer Experts logos or badges until he is one.
 
 ### The brand signs
 
@@ -343,7 +343,7 @@ They take collection data directly. With the `ai` topic they turn tech on their 
 
 ### views/ · whole pages
 
-A view is one page in both languages: it reads the language from the URL, and each route file only renders it. `HomeView`, `ProjectView`, `BlogView`, `NotesView` and `ArticleView` (posts and notes) are done; follow them for the rest.
+A view is one page in both languages: it reads the language from the URL, and each route file only renders it. `HomeView`, `ProjectView`, `BlogView`, `NotesView`, `ArticleView` (posts and notes), `AboutView` and `NotFoundView` are done; follow them for the rest.
 
 ## 7. How to build a page
 
@@ -406,7 +406,7 @@ Composition:
 | Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built** |
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built** |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
-| About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
+| About | `/sobre-mi/` · `/en/about/` | Trust him | Who he is, with his LinkedIn · experience by date · education, languages and skills · contact. Data in `src/data/career.ts` | signature: Write to me | **Built** |
 | 404 | `/404/` · `/en/404/` | Get back | Moly, the puppy that ate the page · one sentence and two links | solid: Go home | **Built** |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
