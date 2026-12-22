@@ -1,0 +1,13 @@
+---
+// A clarification at the end of an article: <Footnote mark="*">…</Footnote>
+import Icon from './Icon.astro';
+import { getLang, t } from '@/i18n';
+interface Props { mark: string }
+const { mark } = Astro.props;
+const id = mark.length;
+---
+<aside class="footnote" id={`note-${id}`} aria-label={`${t(getLang(Astro.url)).footnote} ${id}`}>
+  <span aria-hidden="true">{mark}</span>
+  <div><slot /></div>
+  <a class="footnote__back" href={`#ref-${id}`} aria-label={t(getLang(Astro.url)).backToText}><Icon name="arrow-up" /></a>
+</aside>

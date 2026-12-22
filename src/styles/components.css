@@ -376,6 +376,15 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .prose > pre { border: 1px solid var(--code-line); border-radius: var(--radius-md); }
 .prose blockquote:not(.quote) { padding-left: 1.25em; border-left: 3px solid var(--brand-decor); color: var(--heading); }
 .prose img { border-radius: var(--radius-lg); }
+.prose .footnote-ref { font-size: 1em; top: -.2em; }
+.prose .footnote-ref a { padding: 8px 4px; margin-inline: -2px; color: var(--brand); font-weight: 600; text-decoration: none; scroll-margin-top: 8rem; }
+.prose .footnote-ref a:hover { text-decoration: underline; }
+.footnote { display: grid; grid-template-columns: 1.25rem 1fr auto; font-size: var(--text-sm); line-height: 1.6; scroll-margin-top: 8rem; }
+.prose .footnote { margin-top: .75rem; }
+.prose > :not(.footnote) + .footnote { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.prose .footnote__back { display: grid; place-items: center; width: 44px; height: 44px; margin-top: -10px; color: var(--brand); }
+.footnote__back .icon { width: 16px; height: 16px; }
+.footnote:target { color: var(--heading); }
 .prose hr { margin-block: 3em; border: 0; border-top: 1px solid var(--line); }
 .prose table { width: 100%; border-collapse: collapse; font-size: var(--text-base); }
 .prose :is(th, td) { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

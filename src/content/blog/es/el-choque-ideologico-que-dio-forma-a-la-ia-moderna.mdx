@@ -12,11 +12,17 @@ tags: ["Cadenas de Markov", "IA", "Historia"]
 concepts: ["Matemáticas", "Probabilidad", "Historia de la IA"]
 coverTitle: "Cadenas de Markov"
 ---
+import Footnote from '@/components/ui/Footnote.astro';
+import FootnoteRef from '@/components/ui/FootnoteRef.astro';
 
 A principios del siglo XX, Rusia vivía intensos debates políticos y filosóficos. Mientras el régimen zarista intentaba mantener el control, la tensión crecía entre académicos e intelectuales. En el centro de ese ambiente había una acalorada disputa entre Pavel Nekrasov, un matemático conservador que defendía el libre albedrío, y Andréi Markov, un matemático ateo que se oponía a los dogmas religiosos.
 
 Nekrasov creía que la ley de los grandes números solo funcionaba con eventos independientes, y argumentaba que las decisiones humanas debían ser libres e independientes para que la estadística pudiera predecir el comportamiento social. Markov, en cambio, se propuso demostrar que estaba equivocado. En un momento concreto de 1906, Markov buscaba un modelo matemático que mostrara que los eventos dependientes también podían llegar a ser predecibles.
 
-El momento decisivo llegó a través de la literatura. Mientras analizaba la secuencia de letras de Eugenio Oneguin, la novela de Alexander Pushkin, Markov descubrió un patrón fascinante: la probabilidad de encontrar una vocal depende directamente de si la letra anterior era una consonante o una vocal. Mientras contaba a mano miles de vocales y consonantes, creó el concepto de «cadenas de Markov».
+El momento decisivo llegó a través de la literatura. Mientras analizaba la secuencia de letras de Eugenio Oneguin, la novela de Alexander Pushkin, Markov descubrió un patrón fascinante: la probabilidad de encontrar una vocal depende directamente de si la letra anterior era una consonante o una vocal. Mientras contaba a mano miles de vocales y consonantes, creó el concepto de «cadenas de Markov».<FootnoteRef mark="*" />
 
-Finalmente, Markov publicó su demostración, derrotó el argumento ideológico de Nekrasov y estableció una teoría revolucionaria. Este avance matemático mostró que los resultados futuros dependen solo del estado presente, no de toda la historia. Hoy, ese mismo principio impulsa la tecnología moderna: los grandes modelos de lenguaje (LLM) usan probabilidad markoviana para predecir la siguiente palabra más probable de una frase, lo que demuestra cómo un debate político y científico en la Rusia zarista sentó las bases de la inteligencia artificial moderna.
+Finalmente, Markov publicó su demostración, derrotó el argumento ideológico de Nekrasov y estableció una teoría revolucionaria. Este avance matemático mostró que los resultados futuros dependen solo del estado presente, no de toda la historia. Hoy, ese mismo principio impulsa la tecnología moderna: los grandes modelos de lenguaje (LLM) usan probabilidad markoviana para predecir la siguiente palabra más probable de una frase<FootnoteRef mark="**" />, lo que demuestra cómo un debate político y científico en la Rusia zarista sentó las bases de la inteligencia artificial moderna.
+
+<Footnote mark="*">Este artículo se centra en la discusión con Nekrasov, no en la cronología exacta. Markov publicó su primer trabajo sobre eventos dependientes en 1906 y presentó el conteo de letras de Eugenio Oneguin en 1913.</Footnote>
+
+<Footnote mark="**">Los LLM no son simples cadenas de Markov: son mucho más que eso. Lo que comparten es la idea central de predecir el siguiente paso a partir del estado actual. En un LLM, ese estado es todo el contexto que ha leído, no solo la última palabra.</Footnote>

@@ -1,0 +1,8 @@
+---
+// The mark inside the text: …the last word.<FootnoteRef mark="*" />  Its note is a <Footnote> with the same mark.
+import { getLang, t } from '@/i18n';
+interface Props { mark: string }
+const { mark } = Astro.props;
+const id = mark.length;
+---
+<sup class="footnote-ref"><a id={`ref-${id}`} href={`#note-${id}`} aria-label={`${t(getLang(Astro.url)).footnote} ${id}`}>{mark}</a></sup>

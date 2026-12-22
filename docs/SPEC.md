@@ -276,6 +276,7 @@ All in `src/components/`. Import them with `@/components/...`.
 | `Field` | `id`, `label`, `type`, `hint`, `error`, `options`, `required` | Every form field |
 | `CodeBlock` | `file`, `lang`, `code` or a ``` block inside | Code with a file name and a copy button |
 | `Pre` | — | Turns the plain ``` blocks of an MDX body into `CodeBlock`: `<Content components={{ pre: Pre }} />` |
+| `FootnoteRef`, `Footnote` | `mark`: `*`, `**`, `***` | A clarification that does not interrupt the text. The mark goes in the sentence, the note at the end of the MDX file |
 | `Tabs` | `id`, `label`, `items`, one slot per item | Equivalent alternatives (npm / pnpm) |
 | `Dialog` | `id`, `title`, slot `actions` | Confirm. Opens with `data-open="id"`; closes with `data-close`, Esc or a click outside |
 | `Quote` | `author`, `source` | One highlighted sentence. One per page |

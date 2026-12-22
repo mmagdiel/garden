@@ -36,7 +36,7 @@ const strings = {
     tutorial: 'Tutorial', guide: 'Guía', course: 'Curso', video: 'Video',
     note: 'nota', snippet: 'snippet', experiment: 'experimento', paper: 'paper',
     newestFirst: 'Más recientes primero', oldestFirst: 'Más antiguos primero', showing: 'Mostrando {n} de {total}', readArticle: 'Leer el artículo',
-    updated: 'Actualizado', writtenBy: 'Escrito por', share: 'Compartir', copyLink: 'Copiar enlace', linkCopied: 'Enlace copiado', linkNotCopied: 'No se pudo copiar. Copia la dirección desde el navegador.',
+    updated: 'Actualizado', writtenBy: 'Escrito por', footnote: 'Nota al pie', backToText: 'Volver al texto', share: 'Compartir', copyLink: 'Copiar enlace', linkCopied: 'Enlace copiado', linkNotCopied: 'No se pudo copiar. Copia la dirección desde el navegador.',
     email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
   },
   en: {
@@ -49,7 +49,7 @@ const strings = {
     tutorial: 'Tutorial', guide: 'Guide', course: 'Course', video: 'Video',
     note: 'note', snippet: 'snippet', experiment: 'experiment', paper: 'paper',
     newestFirst: 'Newest first', oldestFirst: 'Oldest first', showing: 'Showing {n} of {total}', readArticle: 'Read the article',
-    updated: 'Updated', writtenBy: 'Written by', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied', linkNotCopied: 'Could not copy. Copy the address from your browser.',
+    updated: 'Updated', writtenBy: 'Written by', footnote: 'Footnote', backToText: 'Back to the text', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied', linkNotCopied: 'Could not copy. Copy the address from your browser.',
     email: 'Email', footerNav: 'Footer', closing: 'Built with intention. Written with curiosity.',
   },
 } as const;
