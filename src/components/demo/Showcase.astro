@@ -2,7 +2,7 @@
 // The whole system in one mode. Only used in the styleguide, in the language of the page.
 import Button from '../ui/Button.astro'; import Card from '../ui/Card.astro'; import Badge from '../ui/Badge.astro'; import Logo from '../ui/Logo.astro'; import Signature from '../ui/Signature.astro';
 import Tag from '../ui/Tag.astro'; import Chip from '../ui/Chip.astro'; import Alert from '../ui/Alert.astro';
-import Field from '../ui/Field.astro'; import Choice from '../ui/Choice.astro'; import CodeBlock from '../ui/CodeBlock.astro'; import Tabs from '../ui/Tabs.astro';
+import Field from '../ui/Field.astro'; import Choice from '../ui/Choice.astro'; import CodeBlock from '../ui/CodeBlock.astro'; import Tabs from '../ui/Tabs.astro'; import Steps from '../ui/Steps.astro';
 import Quote from '../ui/Quote.astro'; import Dialog from '../ui/Dialog.astro'; import Pagination from '../ui/Pagination.astro'; import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import ArticleCard from '../content/ArticleCard.astro'; import FeaturedArticle from '../content/FeaturedArticle.astro'; import ListTools from '../content/ListTools.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro'; import Shots from '../content/Shots.astro';
 import studyShot from '@/assets/projects/grammar-master/study.png'; import writeShot from '@/assets/projects/grammar-master/write.png';
@@ -21,7 +21,7 @@ const c = {
     list: 'Lista de artículos', tag: 'Etiqueta de ejemplo', search: 'Buscar artículos', newer: 'Artículo más nuevo', older: 'Artículo más antiguo', sample: 'Texto de ejemplo.',
     pills: 'Píldoras', draft: 'borrador', published: 'publicado', new: 'nuevo', research: 'investigación', ready: 'listo', review: 'revisar', failed: 'falló', beta: 'beta', all: 'Todos', ai: 'IA',
     messages: 'Mensajes', success: ['Mensaje enviado.', 'Responderé en dos días.'], info: ['Nuevo experimento.', 'Los datos son abiertos.'], warning: ['Contenido antiguo.', 'Escrito para otra versión.'], error: ['No se pudo enviar.', 'Revisa tu conexión.'],
-    fields: 'Campos', name: 'Nombre', nameHint: 'Cómo quieres que te llame.', email: 'Correo', emailValue: 'nombre@correo', emailError: 'Agrega un dominio, como .com', need: '¿Qué necesitas?', needs: ['Una página web', 'Una aplicación', 'Todavía no lo sé'], message: 'Mensaje', messageExample: 'Cuéntame del proyecto',
+    fields: 'Campos', name: 'Nombre', nameHint: 'Cómo quieres que te llame.', email: 'Correo', emailValue: 'nombre@correo', emailError: 'Agrega un dominio, como .com', steps: 'Pasos', stepTabs: ['Idea', 'Etapa'], back: 'Atrás', next: 'Siguiente', stage: '¿En qué punto está?', stages: ['Es una idea', 'Ya funciona'], need: '¿Qué necesitas?', needs: ['Una página web', 'Una aplicación', 'Todavía no lo sé'], message: 'Mensaje', messageExample: 'Cuéntame del proyecto',
     code: 'Código y pestañas', manager: 'Gestor de paquetes', text: 'Texto', crumb: 'Artículo', headline: ['Llevo ideas técnicas a la', 'realidad'],
     paragraph: ['Párrafo normal con un', 'enlace dentro del texto', 'y una palabra', 'importante', ''], quote: 'Una cita corta que vale la pena recordar.', author: 'Autor de ejemplo',
     openDialog: 'Abrir diálogo', dialogTitle: '¿Eliminar el borrador?', dialogText: 'Esto no se puede deshacer.', cancel: 'Cancelar', deleteDraft: 'Eliminar borrador',
@@ -36,7 +36,7 @@ const c = {
     list: 'Article list', tag: 'Sample tag', search: 'Search articles', newer: 'Newer article', older: 'Older article', sample: 'Sample text.',
     pills: 'Pills', draft: 'draft', published: 'published', new: 'new', research: 'research', ready: 'ready', review: 'review', failed: 'failed', beta: 'beta', all: 'All', ai: 'AI',
     messages: 'Messages', success: ['Message sent.', 'I will reply within two days.'], info: ['New experiment.', 'The data is open.'], warning: ['Old content.', 'Written for another version.'], error: ['Could not send.', 'Check your connection.'],
-    fields: 'Fields', name: 'Name', nameHint: 'What you want me to call you.', email: 'Email', emailValue: 'name@mail', emailError: 'Add a domain, like .com', need: 'What do you need?', needs: ['A website', 'An application', 'I am not sure yet'], message: 'Message', messageExample: 'Tell me about the project',
+    fields: 'Fields', name: 'Name', nameHint: 'What you want me to call you.', email: 'Email', emailValue: 'name@mail', emailError: 'Add a domain, like .com', steps: 'Steps', stepTabs: ['Idea', 'Stage'], back: 'Back', next: 'Next', stage: 'Where does it stand?', stages: ['It is an idea', 'It is running'], need: 'What do you need?', needs: ['A website', 'An application', 'I am not sure yet'], message: 'Message', messageExample: 'Tell me about the project',
     code: 'Code and tabs', manager: 'Package manager', text: 'Text', crumb: 'Article', headline: ['I turn technical ideas into', 'real products'],
     paragraph: ['Regular paragraph with a', 'link inside the text', 'and an', 'important', ' word'], quote: 'A short quote worth remembering.', author: 'Sample author',
     openDialog: 'Open dialog', dialogTitle: 'Delete the draft?', dialogText: 'This cannot be undone.', cancel: 'Cancel', deleteDraft: 'Delete draft',
@@ -90,6 +90,13 @@ const date = new Date('2026-01-15');
     <Choice id={`need-${theme}`} label={c.need} options={c.needs.map(x => ({ value: x, label: x }))} error="" />
     <Field id={`message-${theme}`} label={c.message} type="textarea" placeholder={c.messageExample} />
   </form>
+  <section class="grid gap-4"><h3>{c.steps}</h3>
+    <Steps label={c.steps} back={c.back} next={c.next} items={c.stepTabs.map((label, n) => ({ id: ['one', 'two'][n], label }))}>
+      <Choice slot="one" id={`step-need-${theme}`} label={c.need} options={c.needs.map((x, n) => ({ value: x, label: x, icon: ['browser', 'device-mobile', 'help-circle'][n] }))} error="" />
+      <Choice slot="two" id={`step-stage-${theme}`} label={c.stage} options={c.stages.map((x, n) => ({ value: x, label: x, icon: ['bulb', 'rocket'][n] }))} error="" />
+      <Button slot="submit" icon="send">{c.send}</Button>
+    </Steps>
+  </section>
   <section class="grid gap-4"><h3>{c.code}</h3>
     <CodeBlock file="src/rag.ts" code={code} />
     <Tabs id={`tabs-${theme}`} label={c.manager} items={[{ id: 'npm', label: 'npm' }, { id: 'pnpm', label: 'pnpm' }, { id: 'bun', label: 'bun' }]}><p slot="npm">npm install</p><p slot="pnpm">pnpm add</p><p slot="bun">bun add</p></Tabs>

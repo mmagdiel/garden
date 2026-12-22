@@ -1,0 +1,36 @@
+---
+// The invitation that closes the main content of every page. Base.astro adds it: never place it by hand.
+// One compact card with a tab per form; the project assessment always goes first.
+import Section from '../site/Section.astro';
+import WhatsAppButton from '../site/WhatsAppButton.astro';
+import Card from '../ui/Card.astro';
+import Tabs from '../ui/Tabs.astro';
+import ContactForm from './ContactForm.astro';
+import NeedsForm from './NeedsForm.astro';
+import NewsletterForm from './NewsletterForm.astro';
+import { getLang } from '@/i18n';
+/** newsletter: turn it off where the page already shows the newsletter band. */
+interface Props { newsletter?: boolean }
+const { newsletter = true } = Astro.props;
+const copy = {
+  es: { title: '¿Tienes un proyecto en mente?', lead: 'Responde tres preguntas y te contacto para charlar.', tabs: 'Formas de contacto', project: 'Proyecto', message: 'Mensaje', newsletter: 'Newsletter' },
+  en: { title: 'Do you have a project in mind?', lead: 'Answer three questions and I will contact you to talk.', tabs: 'Ways to get in touch', project: 'Project', message: 'Message', newsletter: 'Newsletter' },
+}[getLang(Astro.url)];
+const items = [{ id: 'project', label: copy.project }, { id: 'message', label: copy.message }, ...(newsletter ? [{ id: 'news', label: copy.newsletter }] : [])];
+---
+<Section id="talk" class="border-t border-line py-10! lg:py-20!">
+  <div class="grid items-center gap-x-12 gap-y-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,34rem)]">
+    <div>
+      <h2 id="talk-title">{copy.title}</h2>
+      <p class="mt-3 text-lg">{copy.lead}</p>
+      <div class="mt-3 -ml-1 empty:hidden"><WhatsAppButton /></div>
+    </div>
+    <Card class="lead-card">
+      <Tabs id="lead" label={copy.tabs} items={items}>
+        <NeedsForm slot="project" />
+        <ContactForm slot="message" />
+        {newsletter && <NewsletterForm slot="news" />}
+      </Tabs>
+    </Card>
+  </div>
+</Section>

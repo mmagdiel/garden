@@ -2,6 +2,8 @@
 import '@/styles/global.css';
 import Header from '@/components/site/Header.astro';
 import Footer from '@/components/site/Footer.astro';
+import LeadBand from '@/components/forms/LeadBand.astro';
+import Newsletter from '@/components/forms/Newsletter.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { getLang, routes, t, type SectionKey } from '@/i18n';
 import { site } from '@/lib/site';
@@ -19,6 +21,8 @@ const s = t(lang);
 const { title, section, description = site.description[lang], alternate, image, index = true } = Astro.props;
 const isSectionIndex = !!section && Astro.url.pathname === routes[section][lang];
 const otherUrl = alternate ?? routes[section ?? 'home'][other];
+/** Reading sections get the newsletter as its own band. */
+const reading = section === 'blog' || section === 'notes';
 const absolute = (path: string) => new URL(path, Astro.site).href;
 const canonical = absolute(Astro.url.pathname);
 const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
@@ -55,7 +59,13 @@ const toastTypes = [['success', 'circle-check'], ['warning', 'alert-triangle'], 
   <body class="flex min-h-dvh flex-col">
     <a class="btn btn--solid skip-link" href="#content">{s.skip}</a>
     <Header section={section} alternate={otherUrl} />
-    <main id="content" class="flex-1" tabindex="-1" style="outline:none"><slot /></main>
+    <main id="content" class="flex-1" tabindex="-1" style="outline:none">
+      <slot />
+      <LeadBand newsletter={!reading} />
+      {/* What comes after the invitation: next project, related articles. */}
+      <slot name="after" />
+      {reading && <Newsletter />}
+    </main>
     <Footer />
     <div class="toasts" data-toasts role="status" aria-live="polite">
       {toastTypes.map(([type, icon]) => <template data-type={type}><div class={`alert alert--${type}`}><Icon name={icon} /><span data-message /><button type="button" aria-label={s.close} class="-m-3 cursor-pointer p-3"><Icon name="x" class="size-4!" /></button></div></template>)}

@@ -2,10 +2,8 @@
 // One post or one note, in either language. The body comes from the MDX file.
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import Newsletter from '../forms/Newsletter.astro';
 import PageHeader from '../site/PageHeader.astro';
 import Section from '../site/Section.astro';
-import TalkBand from '../site/TalkBand.astro';
 import Badge from '../ui/Badge.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import Button from '../ui/Button.astro';
@@ -99,14 +97,10 @@ const { Content } = await render(entry);
     </aside>
   </div>
 
-  {related.length > 0 && <Section title={copy.related} id="related" class="border-t border-line">
+  {related.length > 0 && <Section title={copy.related} id="related" slot="after" class="border-t border-line">
     <a slot="link" class="link py-2.5" href={routes[collection][lang]}>{own.all}</a>
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(e => <ArticleCard {...articleCard(e, lang)} />)}</div>
   </Section>}
-
-  <Newsletter />
-
-  <TalkBand />
 </Base>
 <script>
   import { toast } from '@/lib/toast';

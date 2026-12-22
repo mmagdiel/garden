@@ -1,7 +1,6 @@
 ---
 // Notes index in both languages: a simple list by date.
 import Base from '@/layouts/Base.astro';
-import Newsletter from '../forms/Newsletter.astro';
 import PageHeader from '../site/PageHeader.astro';
 import Section from '../site/Section.astro';
 import Badge from '../ui/Badge.astro';
@@ -29,5 +28,4 @@ const notes = (await listEntries('notes', lang)).map(note => ({ ...articleCard(n
       </li>)}
     </ul> : <p class="text-center text-lg">{copy.empty}</p>}
   </Section>
-  <Newsletter />
 </Base>

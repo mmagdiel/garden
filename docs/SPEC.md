@@ -40,8 +40,9 @@ Visible text never lives loose in a component: shared strings go in `src/i18n/in
 
 Magdiel Márquez Hernández is a mathematician and developer with more than ten years of experience. He presents himself as a **Forward Deployed Engineer** with a creative side: he takes technical solutions into the real world. He lives in Bogotá. He wants to do a PhD in AI and become a Google Developer Expert, so he will publish a lot: articles, tutorials, videos and talks.
 
-The site must achieve two things:
+The site must achieve three things. The first one decides when they compete:
 
+- **It gets leads:** people who want to develop a project leave their phone number. Every page carries the forms, right after its main content.
 - A visitor understands within seconds what he does, and sees real projects. **That is why projects are the home page.**
 - His content **is recognized at a glance**, on the site and outside it.
 
@@ -190,14 +191,14 @@ How to choose: **solid leads, signature invites to talk.** The main action of a 
 
 | Variant | What for | Where | Sizes |
 |---|---|---|---|
-| `signature` | Invite to talk: "Let's talk", "Invite me", "Write to me" | End of page, call-to-action band. Never inside a `signature` card | md 44px, lg 52px |
+| `signature` | Invite to talk: "Let's talk", "Invite me", "Write to me" | Header of a page, leading to `#talk`. Never inside a `signature` card | md 44px, lg 52px |
 | `solid` | The main action: "See projects", "Read the article", send, save, delete | Hero, `signature` cards, forms, dialogs, tools | sm 32, md 40, lg 48 |
 | `text` | Tertiary: "Read the blog", "Cancel" | Next to the other two | any |
 | `icon` | Copy, close, open menu | Bars; requires `aria-label` | 44px |
 
 ```astro
 <Button size="lg" href="#projects" icon="arrow-down" iconEnd>See projects</Button>
-<Button variant="signature" size="lg" href={routes.contact[lang]} icon="arrow-up-right">Let's talk</Button>
+<Button variant="signature" size="lg" href="#talk" icon="arrow-down">Let's talk</Button>
 <Button type="submit" icon="send">Send message</Button>
 <Button color="danger" data-open="delete-draft">Delete draft</Button>
 <Button loading>Sending</Button>
@@ -274,11 +275,12 @@ All in `src/components/`. Import them with `@/components/...`.
 | `Chip` | `active` + button attributes | A filter you toggle. Uses `aria-pressed` |
 | `Alert` | `type`: success, warning, error, info · `title` | A message inside the page |
 | `Field` | `id`, `label`, `type`, `hint`, `error`, `options`, `required` | Every form field |
-| `Choice` | `id`, `label`, `options`, `error`, `required` | One answer out of a few, as radio pills. More than six: `Field` with `select` |
+| `Choice` | `id`, `label`, `options`, `error`, `required` | One answer out of a few, as radio pills. With an `icon` in every option they become tiles. More than six: `Field` with `select` |
 | `CodeBlock` | `file`, `lang`, `code` or a ``` block inside | Code with a file name and a copy button |
 | `Pre` | — | Turns the plain ``` blocks of an MDX body into `CodeBlock`: `<Content components={{ pre: Pre }} />` |
 | `FootnoteRef`, `Footnote` | `mark`: `*`, `**`, `***` | A clarification that does not interrupt the text. The mark goes in the sentence, the note at the end of the MDX file |
-| `Tabs` | `id`, `label`, `items`, one slot per item | Equivalent alternatives (npm / pnpm) |
+| `Tabs` | `id`, `label`, `items`, one slot per item | Equivalent alternatives (npm / pnpm, the forms of `LeadBand`) |
+| `Steps` | `label`, `back`, `next`, `items`, one slot per item, slot `submit` | A short form, one question at a time. A tap on a `Choice` moves on; the keyboard uses Next. Sending with something missing goes back to that step. Two to four steps |
 | `Dialog` | `id`, `title`, slot `actions` | Confirm. Opens with `data-open="id"`; closes with `data-close`, Esc or a click outside |
 | `Quote` | `author`, `source` | One highlighted sentence. One per page |
 | `Breadcrumbs` | `items`: `label`, `href` | Second level pages |
@@ -310,16 +312,17 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 | `PageHeader` | `title`, `eyebrow`, `lead`, `large`, `tech`, slots `title`, `before`, `actions`. First thing on every page |
 | `Section` | `title`, `id`, `background`: page or subtle, slot `link`. Everything else on the page goes inside one |
 | `ThemeToggle` | Lives in the header |
-| `TalkBand` | Closing invitation that leads to the contact page. End of the home page, of each project and of each article |
 | `WhatsAppButton` | Needs `whatsapp` in `src/lib/site.ts`. Empty: hidden in a build, demo link in development |
 
 ### forms/
 
 | Component | Notes |
 |---|---|
-| `NeedsForm` | Three questions, name and phone. The promise: Magdiel contacts them to talk about the project |
+| `LeadBand` | **On every page**, right after the main content: `Base.astro` adds it. A card with tabs for the project assessment, a message and the newsletter. Its anchor is `#talk`. What must go below it uses `slot="after"` |
+| `NeedsForm` | Three questions in `Steps`, then name and phone. The promise: Magdiel contacts them to talk about the project |
 | `ContactForm` | Name, email and message |
-| `Newsletter` | Full band. Blog, notes and the end of each article. One per page |
+| `Newsletter` | Full band in blog and notes, also added by `Base.astro`. There `LeadBand` drops its newsletter tab |
+| `NewsletterForm` | The email field that both share |
 | `FormShell` | What they share. **Layout only for now**: nothing is sent. In development it shows the final message; in a build it says the form is not active and gives the email. Connect it in `src/lib/forms.ts` |
 
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
@@ -419,8 +422,7 @@ Composition:
 | Article | `/blog/x/` · `/en/blog/x/` | Read without distractions | Breadcrumbs · header with date and minutes · `prose`, always dominant · sidebar with summary, topics and share buttons (below the text on mobile) · author bio · related articles · closing invitation | signature: Let's talk | **Built** |
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built** |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
-| About | `/sobre-mi/` · `/en/about/` | Trust him | Who he is, with his LinkedIn · experience by date · education, languages and skills · contact. Data in `src/data/career.ts` | signature: Write to me | **Built** |
-| Contact | `/contacto/` · `/en/contact/` | Get a call about a project | Assessment of three questions with phone · what happens next · plain message · WhatsApp, email and LinkedIn. Not in the menu | solid: Start | **Layout built**, forms not connected |
+| About | `/sobre-mi/` · `/en/about/` | Trust him | Who he is, with his LinkedIn · experience by date · education, languages and skills · Data in `src/data/career.ts` | solid: LinkedIn, signature: Let's talk | **Built** |
 | 404 | `/404/` · `/en/404/` | Get back | Moly, the puppy that ate the page · one sentence and two links | solid: Go home | **Built** |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
@@ -485,6 +487,7 @@ Do not reopen them unless Magdiel asks:
 | Decision | Reason |
 |---|---|
 | Projects are the home page and are not in the menu | They are the strongest proof of what he does |
+| No contact page: the forms are on every page | The main goal is to get leads, and each extra click loses some |
 | Learn, Blog, Notes, Talks, About | Clearer than "Lab" and "Videos and talks" |
 | Code and docs in English | It is how Magdiel works |
 | Green `#076B4E` on light and `#2BC188` on dark as the brand color | The fixed point of the palette |
@@ -496,7 +499,7 @@ Do not reopen them unless Magdiel asks:
 | Frame with no background; not on avatars or thumbnails | A gap was visible |
 | Topics and free-form tags are `Badge`, not `Tag`, until topic pages exist | A `Tag` must lead somewhere |
 | Main actions are `solid`; the framed button is only for the invitation to talk | With every CTA framed, no page showed a solid button, and featured cards had a frame inside a frame |
-| "Let's talk" is a `signature` button at the end of the article page | The header carries no CTA |
+| "Let's talk" is a `signature` button in the heading of Home and About, and leads to `#talk` | The forms already close every page, so a button there would repeat them |
 | Pills without the signature gesture | They repeat a lot |
 | Code always on ink | A brand sign |
 | The system's theme at first, with a toggle | Respects the visitor |

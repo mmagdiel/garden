@@ -1,19 +1,16 @@
 ---
-// Newsletter band for the blog, the notes and the end of each article. One per page.
+// Newsletter band for the blog and the notes. Base.astro adds it.
 import Section from '../site/Section.astro';
-import Field from '../ui/Field.astro';
-import FormShell from './FormShell.astro';
+import NewsletterForm from './NewsletterForm.astro';
 import { getLang } from '@/i18n';
 const copy = {
-  es: { title: 'Ideas en tu correo', lead: 'Recibe los nuevos artículos y notas sobre matemáticas, IA y desarrollo.', email: 'Correo', emailError: 'Revisa el correo. Debe verse como nombre@correo.com', submit: 'Suscribirme', note: 'Puedes darte de baja cuando quieras.', success: ['¡Listo!', 'Te avisaré cuando publique algo nuevo.'] },
-  en: { title: 'Ideas in your inbox', lead: 'Get the new articles and notes about mathematics, AI and software.', email: 'Email', emailError: 'Check the email. It should look like name@mail.com', submit: 'Subscribe', note: 'You can unsubscribe at any time.', success: ['Done!', 'I will let you know when I publish something new.'] },
+  es: { title: 'Ideas en tu correo', lead: 'Recibe los nuevos artículos y notas sobre matemáticas, IA y desarrollo.' },
+  en: { title: 'Ideas in your inbox', lead: 'Get the new articles and notes about mathematics, AI and software.' },
 }[getLang(Astro.url)];
 ---
 <Section background="subtle" id="newsletter">
   <div class="grid items-center gap-x-12 gap-y-6 md:grid-cols-2">
     <div><h2 id="newsletter-title">{copy.title}</h2><p class="mt-3 max-w-reading text-lg">{copy.lead}</p></div>
-    <FormShell id="newsletter-form" submit={copy.submit} icon="mail" success={copy.success as [string, string]} note={copy.note} inline>
-      <Field id="newsletter-email" name="email" type="email" label={copy.email} error={copy.emailError} autocomplete="email" required />
-    </FormShell>
+    <NewsletterForm />
   </div>
 </Section>

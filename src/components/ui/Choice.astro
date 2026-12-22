@@ -2,7 +2,8 @@
 // One answer out of a few, always visible. For long lists use Field with type="select".
 import Icon from './Icon.astro';
 interface Props {
-  id: string; label: string; options: { value: string; label: string }[];
+  id: string; label: string; /** With an icon in every option, they show as tiles. */
+  options: { value: string; label: string; icon?: string }[];
   /** Says what to do: "Choose one option". Shown when sending without an answer. */
   error?: string;
   required?: boolean;
@@ -11,8 +12,8 @@ const { id, label, options, error, required = false } = Astro.props;
 ---
 <div class="choice" role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-error`} aria-required={required ? 'true' : undefined} data-choice>
   <p class="choice__label" id={`${id}-label`}>{label}</p>
-  <div class="choice__options">
-    {options.map(o => <label><input type="radio" name={id} value={o.value} required={required} /><Icon name="check" /><span>{o.label}</span></label>)}
+  <div class:list={['choice__options', options.every(o => o.icon) && 'choice__options--tiles']}>
+    {options.map(o => <label><input type="radio" name={id} value={o.value} required={required} /><Icon name={o.icon ?? 'check'} /><span>{o.label}</span></label>)}
   </div>
   <p class="field__error" id={`${id}-error`}><Icon name="circle-x" /><span>{error}</span></p>
 </div>

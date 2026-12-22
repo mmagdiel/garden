@@ -1,0 +1,78 @@
+---
+// A short form, one question at a time. Tapping an answer brings the next step; the tabs go to any of them.
+// <Steps label="Your project" back="Back" next="Next" items={[{ id: 'need', label: 'Need' }, { id: 'you', label: 'Contact' }]}>
+//   <Choice slot="need" … /><div slot="you">…</div><Button slot="submit" type="submit">Send</Button></Steps>
+import Button from './Button.astro';
+import Icon from './Icon.astro';
+interface Props { label: string; back: string; next: string; items: { id: string; label: string }[] }
+const { label, back, next, items } = Astro.props;
+const panels = await Promise.all(items.map(i => Astro.slots.render(i.id)));
+---
+<div class="steps" data-steps>
+  <div class="steps__nav js-only" role="group" aria-label={label}>
+    {items.map((i, n) => <button type="button" aria-current={n === 0 ? 'step' : undefined}><span><Icon name="check" />{i.label}</span></button>)}
+  </div>
+  <div class="steps__panels">
+    {items.map((i, n) => <div class="steps__panel" role="group" aria-label={i.label} tabindex="-1" data-active={n === 0 ? '' : undefined} set:html={panels[n]} />)}
+  </div>
+  <div class="steps__actions js-only">
+    <Button variant="text" icon="arrow-left" data-steps-back>{back}</Button>
+    <Button icon="arrow-right" iconEnd data-steps-next>{next}</Button>
+    <div data-steps-submit><slot name="submit" /></div>
+  </div>
+</div>
+<script>
+  type Control = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach(root => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('.steps__nav button')];
+    const panels = [...root.querySelectorAll<HTMLElement>('.steps__panel')];
+    const back = root.querySelector<HTMLElement>('[data-steps-back]')!;
+    const next = root.querySelector<HTMLElement>('[data-steps-next]')!;
+    const submit = root.querySelector<HTMLElement>('[data-steps-submit]')!;
+    const last = panels.length - 1;
+    let current = 0;
+
+    const update = () => {
+      tabs.forEach((tab, i) => {
+        if (i === current) tab.setAttribute('aria-current', 'step'); else tab.removeAttribute('aria-current');
+        const controls = [...panels[i].querySelectorAll<Control>('input, textarea, select')];
+        const answered = controls.some(c => (c instanceof HTMLInputElement && c.type === 'radio' ? c.checked : c.value));
+        tab.toggleAttribute('data-done', answered && controls.every(c => c.validity.valid));
+      });
+      back.style.visibility = current === 0 ? 'hidden' : '';
+      next.hidden = current === last;
+      submit.hidden = current !== last;
+    };
+    const show = (i: number, focus = true) => {
+      if (i === current || !panels[i]) return;
+      root.dataset.moved = i > current ? 'next' : 'back';
+      panels[current].removeAttribute('data-active');
+      panels[i].setAttribute('data-active', '');
+      current = i;
+      update();
+      // The new question is read aloud, and no phone keyboard pops up.
+      if (focus) panels[i].focus({ preventScroll: true });
+    };
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i, false)));
+    back.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+    root.addEventListener('input', update);
+    // Only a tap or a click moves on by itself. With the keyboard, arrows choose and "Next" advances.
+    root.addEventListener('click', e => {
+      const input = e.target as HTMLInputElement;
+      if (input.type !== 'radio' || e.detail === 0) return;
+      const from = current;
+      setTimeout(() => { if (current === from) show(from + 1); }, 220);
+    });
+    // Sending with something missing leads to the first step that needs it.
+    let handled = false;
+    root.addEventListener('invalid', e => {
+      if (handled) return;
+      handled = true;
+      setTimeout(() => { handled = false; });
+      show(panels.findIndex(p => p.contains(e.target as Node)), false);
+    }, true);
+    update();
+  });
+</script>

@@ -9,8 +9,6 @@ export const routes = {
   notes: { es: '/notas/',    en: '/en/notes/' },
   talks: { es: '/charlas/',  en: '/en/talks/' },
   about: { es: '/sobre-mi/', en: '/en/about/' },
-  /** Not in the menu: every invitation to talk leads here. */
-  contact: { es: '/contacto/', en: '/en/contact/' },
 } as const;
 export type SectionKey = keyof typeof routes;
 
@@ -39,7 +37,7 @@ const strings = {
     note: 'nota', snippet: 'snippet', experiment: 'experimento', paper: 'paper',
     newestFirst: 'Más recientes primero', oldestFirst: 'Más antiguos primero', showing: 'Mostrando {n} de {total}', readArticle: 'Leer el artículo',
     updated: 'Actualizado', writtenBy: 'Escrito por', footnote: 'Nota al pie', backToText: 'Volver al texto', share: 'Compartir', copyLink: 'Copiar enlace', linkCopied: 'Enlace copiado', linkNotCopied: 'No se pudo copiar. Copia la dirección desde el navegador.',
-    whatsapp: 'WhatsApp', contact: 'Contacto', email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
+    whatsapp: 'WhatsApp', email: 'Correo', footerNav: 'Pie de página', closing: 'Hecho con intención. Escrito con curiosidad.',
   },
   en: {
     home: 'Home', learn: 'Learn', blog: 'Blog', notes: 'Notes', talks: 'Talks', about: 'About', projects: 'Projects', styleguide: 'Style guide',
@@ -52,7 +50,7 @@ const strings = {
     note: 'note', snippet: 'snippet', experiment: 'experiment', paper: 'paper',
     newestFirst: 'Newest first', oldestFirst: 'Oldest first', showing: 'Showing {n} of {total}', readArticle: 'Read the article',
     updated: 'Updated', writtenBy: 'Written by', footnote: 'Footnote', backToText: 'Back to the text', share: 'Share', copyLink: 'Copy link', linkCopied: 'Link copied', linkNotCopied: 'Could not copy. Copy the address from your browser.',
-    whatsapp: 'WhatsApp', contact: 'Contact', email: 'Email', footerNav: 'Footer', closing: 'Built with intention. Written with curiosity.',
+    whatsapp: 'WhatsApp', email: 'Email', footerNav: 'Footer', closing: 'Built with intention. Written with curiosity.',
   },
 } as const;
 

@@ -1,38 +1,49 @@
 ---
-// Three questions about the project and a phone number: Magdiel calls back to talk about it.
+// The main way to get a lead: three questions, one at a time, and a phone number to call back.
+import Button from '../ui/Button.astro';
 import Choice from '../ui/Choice.astro';
 import Field from '../ui/Field.astro';
+import Steps from '../ui/Steps.astro';
 import FormShell from './FormShell.astro';
 import { getLang } from '@/i18n';
+const icons = {
+  need: { landing: 'browser', app: 'device-mobile', ai: 'sparkles', improve: 'tool', unsure: 'help-circle' },
+  stage: { idea: 'bulb', defined: 'list-check', live: 'rocket' },
+  when: { now: 'bolt', months: 'calendar', open: 'infinity' },
+};
 const copy = {
   es: {
-    need: '1. ¿Qué necesitas?', needs: { landing: 'Una página web', app: 'Una aplicación', ai: 'Automatizar con IA', improve: 'Mejorar algo que ya tengo', unsure: 'Todavía no lo sé' },
-    stage: '2. ¿En qué punto está?', stages: { idea: 'Es una idea', defined: 'Sé lo que quiero', live: 'Ya está funcionando' },
-    when: '3. ¿Para cuándo lo necesitas?', whens: { now: 'Lo antes posible', months: 'En 1 a 3 meses', open: 'Sin fecha' },
-    choose: 'Elige una opción.', about: 'Cuéntame un poco más (opcional)', aboutHint: 'Qué problema quieres resolver y para quién.',
-    name: 'Nombre', nameError: 'Escribe tu nombre.', phone: 'Teléfono', phoneHint: 'Con el indicativo del país, como +57.', phoneError: 'Escribe un número con al menos 7 dígitos.',
-    submit: 'Quiero que me contactes', note: 'Usaré tus datos solo para contactarte sobre tu proyecto.',
-    success: ['¡Gracias!', 'Te contactaré para charlar sobre tu proyecto.'],
+    steps: 'Preguntas sobre tu proyecto', tabs: ['Idea', 'Etapa', 'Fecha', 'Contacto'], back: 'Atrás', next: 'Siguiente', choose: 'Elige una opción.',
+    need: '¿Qué necesitas?', needs: { landing: 'Una página web', app: 'Una aplicación', ai: 'Automatizar con IA', improve: 'Mejorar lo que tengo', unsure: 'Todavía no lo sé' },
+    stage: '¿En qué punto está?', stages: { idea: 'Es una idea', defined: 'Sé lo que quiero', live: 'Ya está funcionando' },
+    when: '¿Para cuándo lo necesitas?', whens: { now: 'Lo antes posible', months: 'En 1 a 3 meses', open: 'Sin fecha' },
+    you: '¿Cómo te contacto?', name: 'Nombre', nameError: 'Escribe tu nombre.', phone: 'Teléfono', phoneHint: 'Con el indicativo, como +57.', phoneError: 'Escribe al menos 7 dígitos.',
+    submit: 'Quiero charlar', success: ['¡Gracias!', 'Te contactaré para charlar sobre tu proyecto.'],
   },
   en: {
-    need: '1. What do you need?', needs: { landing: 'A website', app: 'An application', ai: 'Automation with AI', improve: 'To improve something I have', unsure: 'I am not sure yet' },
-    stage: '2. Where does it stand?', stages: { idea: 'It is an idea', defined: 'I know what I want', live: 'It is already running' },
-    when: '3. When do you need it?', whens: { now: 'As soon as possible', months: 'In 1 to 3 months', open: 'No set date' },
-    choose: 'Choose an option.', about: 'Tell me a bit more (optional)', aboutHint: 'Which problem you want to solve and for whom.',
-    name: 'Name', nameError: 'Write your name.', phone: 'Phone', phoneHint: 'With the country code, like +1.', phoneError: 'Write a number with at least 7 digits.',
-    submit: 'Contact me', note: 'I will use your details only to contact you about your project.',
-    success: ['Thank you!', 'I will contact you to talk about your project.'],
+    steps: 'Questions about your project', tabs: ['Idea', 'Stage', 'Date', 'Contact'], back: 'Back', next: 'Next', choose: 'Choose an option.',
+    need: 'What do you need?', needs: { landing: 'A website', app: 'An application', ai: 'Automation with AI', improve: 'To improve what I have', unsure: 'I am not sure yet' },
+    stage: 'Where does it stand?', stages: { idea: 'It is an idea', defined: 'I know what I want', live: 'It is already running' },
+    when: 'When do you need it?', whens: { now: 'As soon as possible', months: 'In 1 to 3 months', open: 'No set date' },
+    you: 'How can I reach you?', name: 'Name', nameError: 'Write your name.', phone: 'Phone', phoneHint: 'With the country code, like +1.', phoneError: 'Write at least 7 digits.',
+    submit: 'Contact me', success: ['Thank you!', 'I will contact you to talk about your project.'],
   },
 }[getLang(Astro.url)];
-const options = (list: Record<string, string>) => Object.entries(list).map(([value, label]) => ({ value, label }));
+const options = (labels: Record<string, string>, set: Record<string, string>) => Object.entries(labels).map(([value, label]) => ({ value, label, icon: set[value] }));
+const items = ['need', 'stage', 'when', 'you'].map((id, n) => ({ id, label: copy.tabs[n] }));
 ---
-<FormShell id="needs-form" submit={copy.submit} icon="phone" success={copy.success as [string, string]} note={copy.note}>
-  <Choice id="need" label={copy.need} options={options(copy.needs)} error={copy.choose} required />
-  <Choice id="stage" label={copy.stage} options={options(copy.stages)} error={copy.choose} required />
-  <Choice id="when" label={copy.when} options={options(copy.whens)} error={copy.choose} required />
-  <Field id="needs-about" name="about" type="textarea" label={copy.about} hint={copy.aboutHint} maxlength="2000" />
-  <div class="grid gap-4 sm:grid-cols-2">
-    <Field id="needs-name" name="name" label={copy.name} error={copy.nameError} autocomplete="name" maxlength="120" required />
-    <Field id="needs-phone" name="phone" type="tel" label={copy.phone} hint={copy.phoneHint} error={copy.phoneError} autocomplete="tel" pattern="[+]?[0-9 \(\)\-]{7,30}" required />
-  </div>
+<FormShell id="needs-form" success={copy.success as [string, string]}>
+  <Steps label={copy.steps} back={copy.back} next={copy.next} items={items}>
+    <Choice slot="need" id="need" label={copy.need} options={options(copy.needs, icons.need)} error={copy.choose} required />
+    <Choice slot="stage" id="stage" label={copy.stage} options={options(copy.stages, icons.stage)} error={copy.choose} required />
+    <Choice slot="when" id="when" label={copy.when} options={options(copy.whens, icons.when)} error={copy.choose} required />
+    <div slot="you" class="grid gap-3">
+      <p class="choice__label">{copy.you}</p>
+      <div class="grid gap-x-4 gap-y-1 sm:grid-cols-2">
+        <Field id="needs-name" name="name" label={copy.name} error={copy.nameError} autocomplete="name" maxlength="120" required />
+        <Field id="needs-phone" name="phone" type="tel" label={copy.phone} hint={copy.phoneHint} error={copy.phoneError} autocomplete="tel" pattern="[+]?[0-9 \(\)\-]{7,30}" required />
+      </div>
+    </div>
+    <Button slot="submit" type="submit" icon="phone">{copy.submit}</Button>
+  </Steps>
 </FormShell>

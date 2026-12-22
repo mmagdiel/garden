@@ -2,13 +2,12 @@
 // Home page in both languages: who Magdiel is, then his projects.
 import Base from '@/layouts/Base.astro';
 import PageHeader from '../site/PageHeader.astro';
-import TalkBand from '../site/TalkBand.astro';
 import Section from '../site/Section.astro';
 import Button from '../ui/Button.astro';
 import FeaturedProject from '../content/FeaturedProject.astro';
 import ProjectCard from '../content/ProjectCard.astro';
 import TopicFilter from '../content/TopicFilter.astro';
-import { getLang, routes } from '@/i18n';
+import { getLang } from '@/i18n';
 import { entryUrl, listEntries } from '@/lib/content';
 import { site } from '@/lib/site';
 import { topicKeys } from '@/lib/topics';
@@ -18,12 +17,12 @@ const copy = {
   es: {
     title: ['Llevo ideas técnicas a la', 'realidad'],
     lead: 'Soy matemático y desarrollador. Construyo productos, los pongo en producción y explico cómo funcionan.',
-    cta: 'Ver proyectos', about: 'Sobre mí', projects: 'Proyectos en producción',
+    cta: 'Ver proyectos', talk: 'Hablemos', projects: 'Proyectos en producción',
   },
   en: {
     title: ['I turn technical ideas into', 'real products'],
     lead: 'Mathematician and developer. I build products, ship them to production and explain how they work.',
-    cta: 'See projects', about: 'About me', projects: 'Projects in production',
+    cta: 'See projects', talk: 'Let’s talk', projects: 'Projects in production',
   },
 }[lang];
 
@@ -38,7 +37,7 @@ const showFilter = rest.length >= 6 && used.length > 1;
     <span slot="title">{copy.title[0]} <span class="text-brand-heading">{copy.title[1]}</span></span>
     <Fragment slot="actions">
       {projects.length > 0 && <Button size="lg" href="#projects" icon="arrow-down" iconEnd>{copy.cta}</Button>}
-      <Button variant="text" href={routes.about[lang]}>{copy.about}</Button>
+      <Button variant="signature" size="lg" href="#talk" icon="arrow-down">{copy.talk}</Button>
     </Fragment>
   </PageHeader>
   {projects.length > 0 && <Section title={copy.projects} id="projects">
@@ -48,5 +47,4 @@ const showFilter = rest.length >= 6 && used.length > 1;
       {rest.map(p => <ProjectCard {...p.data} href={entryUrl('projects', p.id, lang)} />)}
     </div>}
   </Section>}
-  <TalkBand />
 </Base>

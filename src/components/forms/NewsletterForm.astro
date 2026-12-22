@@ -1,0 +1,13 @@
+---
+// Only an email. Used in the lead band and in the newsletter band.
+import Field from '../ui/Field.astro';
+import FormShell from './FormShell.astro';
+import { getLang } from '@/i18n';
+const copy = {
+  es: { email: 'Correo', emailError: 'Revisa el correo. Debe verse como nombre@correo.com', submit: 'Suscribirme', note: 'Puedes darte de baja cuando quieras.', success: ['¡Listo!', 'Te avisaré cuando publique algo nuevo.'] },
+  en: { email: 'Email', emailError: 'Check the email. It should look like name@mail.com', submit: 'Subscribe', note: 'You can unsubscribe at any time.', success: ['Done!', 'I will let you know when I publish something new.'] },
+}[getLang(Astro.url)];
+---
+<FormShell id="newsletter-form" submit={copy.submit} icon="mail" success={copy.success as [string, string]} note={copy.note} inline>
+  <Field id="newsletter-email" name="email" type="email" label={copy.email} error={copy.emailError} autocomplete="email" required />
+</FormShell>

@@ -295,6 +295,11 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .choice label:has(:checked) { background: var(--brand-solid); border-color: var(--brand-solid); color: var(--on-solid); }
 .choice label:has(:checked) .icon { display: block; }
 .choice label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice__options--tiles { display: grid; grid-template-columns: 1fr 1fr; }
+.choice__options--tiles label { min-height: 52px; padding: 6px 12px; gap: 10px; border-radius: var(--radius-md); }
+.choice__options--tiles label:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.choice .choice__options--tiles .icon { display: block; flex: none; width: 20px; height: 20px; color: var(--brand-decor); }
+.choice .choice__options--tiles label:has(:checked) .icon { color: inherit; }
 .choice[aria-invalid="true"] label { border-color: var(--danger-decor); }
 .choice[aria-invalid="true"] .field__error { display: flex; }
 .field__control:disabled { background: var(--subtle); opacity: .45; cursor: not-allowed; }
@@ -317,6 +322,39 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .tabs__list button:focus-visible { outline-offset: -3px; }
 .tabs__indicator { position: absolute; left: 0; bottom: 0; width: 100px; height: 4px; border-radius: 4px; background: var(--brand-decor); clip-path: polygon(0 0, 100% 40%, 100% 60%, 0 100%); transform-origin: left; transition: transform var(--duration-slow) var(--ease-stroke); }
 .tabs__panel { padding-top: 20px; }
+
+/* ---------- Steps ----------------------------------------------------------- */
+.steps { display: grid; gap: 12px; }
+.steps__nav { display: flex; gap: 8px; }
+.steps__nav button { position: relative; flex: 1 0 auto; min-height: 44px; padding: 0 0 6px; border: 0; background: none; color: var(--body); text-align: left; font: 500 var(--text-xs) / 1 var(--font-sans); cursor: pointer; }
+.steps__nav button:hover, .steps__nav [aria-current] { color: var(--heading); }
+.steps__nav button::before, .steps__nav button::after { content: ''; position: absolute; inset: auto 0 6px; height: 4px; border-radius: 4px; background: var(--line-strong); }
+.steps__nav button::after { background: var(--brand-decor); transform: scaleX(0); transform-origin: left; transition: transform var(--duration-slow) var(--ease-out); }
+.steps__nav [data-done]::after { transform: none; }
+.steps__nav [aria-current]::after { transform: scaleX(.5); }
+.steps__nav [aria-current][data-done]::after { transform: none; }
+.steps__nav span { display: inline-flex; align-items: center; gap: 3px; }
+.steps__nav .icon { display: none; width: 12px; height: 12px; stroke-width: 2.5; color: var(--brand); }
+.steps__nav [data-done] .icon { display: block; }
+/* Every step shares one cell, so the card keeps its height. */
+.js .steps__panels { display: grid; overflow-x: clip; overflow-clip-margin: 6px; }
+.js .steps__panel { grid-area: 1 / 1; min-width: 0; outline: none; }
+.js .steps__panel:not([data-active]) { visibility: hidden; }
+html:not(.js) .steps__panel { margin-bottom: 24px; }
+.steps .choice__label { font-size: var(--text-lg); }
+.steps__actions { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.steps[data-moved="next"] { --from: 28px; }
+.steps[data-moved="back"] { --from: -28px; }
+.steps[data-moved] .steps__panel[data-active] { animation: step-in var(--duration-slow) var(--ease-out); }
+.steps[data-moved] .steps__panel[data-active] .choice label { animation: step-in var(--duration-slow) var(--ease-out) backwards; }
+.steps[data-moved] .steps__panel[data-active] .choice label:nth-child(2) { animation-delay: 40ms; }
+.steps[data-moved] .steps__panel[data-active] .choice label:nth-child(n+3) { animation-delay: 80ms; }
+@keyframes step-in { from { opacity: 0; transform: translateX(var(--from)); } }
+
+/* The card of LeadBand, tight enough for one phone screen. */
+.lead-card { padding: 8px 16px 16px; }
+.lead-card .tabs__panel { padding-top: 12px; }
+@media (min-width: 40rem) { .lead-card { padding: 12px 24px 24px; } }
 
 /* ---------- Dialog ---------------------------------------------------------- */
 .dialog { width: min(480px, calc(100vw - 32px)); margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: var(--surface); color: var(--body); box-shadow: var(--elevation-3); }
