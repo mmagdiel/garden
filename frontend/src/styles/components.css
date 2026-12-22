@@ -140,6 +140,7 @@ html:not(.js) .js-only { display: none !important; }
 }
 .btn:is(:disabled, [aria-disabled="true"]) { opacity: .45; cursor: not-allowed; box-shadow: none; transition: none; }
 .btn[aria-busy="true"] { cursor: progress; }
+form .btn[aria-busy="true"] .icon { animation: spin 700ms linear infinite; }
 .btn__spinner { width: 16px; height: 16px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin 700ms linear infinite; }
 @media (forced-colors: active) { .btn--solid { border: 1px solid ButtonText; } }
 
@@ -302,6 +303,8 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .choice .choice__options--tiles label:has(:checked) .icon { color: inherit; }
 .choice[aria-invalid="true"] label { border-color: var(--danger-decor); }
 .choice[aria-invalid="true"] .field__error { display: flex; }
+.form-status { outline: none; }
+form:not([hidden]) + .form-status:not(:empty) { margin-top: 16px; }
 .field__control:disabled { background: var(--subtle); opacity: .45; cursor: not-allowed; }
 
 /* ---------- Code ------------------------------------------------------------ */

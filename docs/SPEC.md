@@ -18,7 +18,7 @@ The repository already contains the whole system, running. Your job is to build 
 ```bash
 cd frontend
 npm install
-npm run dev      # http://localhost:4321  ·  styleguide at /en/styleguide/
+npm run dev      # http://localhost:4321  ·  styleguide at /en/styleguide/  ·  `make api` for the forms
 npm run check    # types: must report 0 errors
 npm run build
 ```
@@ -324,7 +324,7 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 | `ContactForm` | Name, email and message |
 | `Newsletter` | Full band in blog and notes, also added by `Base.astro`. There `LeadBand` drops its newsletter tab |
 | `NewsletterForm` | The email field that both share |
-| `FormShell` | What they share. **Layout only for now**: nothing is sent. In development it shows the final message; in a build it says the form is not active and gives the email. Connect it in `src/lib/forms.ts` |
+| `FormShell` | What they share: sending, answers and the bot trap. `collection` says where the data goes; `src/lib/forms.ts` sends it to the backend. It thanks only when the server confirms. If it fails, the form keeps the data and shows the email |
 
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
 

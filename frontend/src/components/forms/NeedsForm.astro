@@ -32,7 +32,7 @@ const copy = {
 const options = (labels: Record<string, string>, set: Record<string, string>) => Object.entries(labels).map(([value, label]) => ({ value, label, icon: set[value] }));
 const items = ['need', 'stage', 'when', 'you'].map((id, n) => ({ id, label: copy.tabs[n] }));
 ---
-<FormShell id="needs-form" success={copy.success as [string, string]}>
+<FormShell id="needs-form" collection="leads" success={copy.success as [string, string]}>
   <Steps label={copy.steps} back={copy.back} next={copy.next} items={items}>
     <Choice slot="need" id="need" label={copy.need} options={options(copy.needs, icons.need)} error={copy.choose} required />
     <Choice slot="stage" id="stage" label={copy.stage} options={options(copy.stages, icons.stage)} error={copy.choose} required />

@@ -8,7 +8,7 @@ const copy = {
   en: { name: 'Name', nameError: 'Write your name.', email: 'Email', emailError: 'Check the email. It should look like name@mail.com', message: 'Message', messageError: 'Write your message.', submit: 'Send message', success: ['Message sent.', 'I will reply to your email.'] },
 }[getLang(Astro.url)];
 ---
-<FormShell id="contact-form" submit={copy.submit} success={copy.success as [string, string]}>
+<FormShell id="contact-form" collection="messages" submit={copy.submit} success={copy.success as [string, string]}>
   <div class="grid gap-4 sm:grid-cols-2">
     <Field id="contact-name" name="name" label={copy.name} error={copy.nameError} autocomplete="name" maxlength="120" required />
     <Field id="contact-email" name="email" type="email" label={copy.email} error={copy.emailError} autocomplete="email" required />

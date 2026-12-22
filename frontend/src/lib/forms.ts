@@ -1,18 +1,44 @@
-/** Shows the answer of each form once its fields are valid.
-    LAYOUT ONLY: no data leaves the page. To connect it, send `new FormData(form)` where marked
-    and show the message only if the server confirms, so no contact is ever lost. */
+/** Sends each form to its PocketBase collection. The thank you message shows only when the server
+    confirms; if anything fails, the form keeps what the visitor wrote and says how to reach Magdiel. */
 export function mountForms() {
   document.querySelectorAll<HTMLElement>('[data-form]').forEach(shell => {
     const form = shell.querySelector('form')!;
     const status = shell.querySelector<HTMLElement>('[data-form-status]')!;
     if (form.dataset.mounted) return;
     form.dataset.mounted = '';
-    form.addEventListener('submit', event => {
+
+    const say = (result: 'success' | 'error') => {
+      const template = shell.querySelector<HTMLTemplateElement>(`template[data-result="${result}"]`)!;
+      status.replaceChildren(template.content.cloneNode(true));
+    };
+    form.addEventListener('submit', async event => {
       event.preventDefault();
-      // TODO: send the data here.
-      status.append(status.querySelector('template')!.content.cloneNode(true));
-      form.hidden = true;
-      status.focus();
+      const button = form.querySelector<HTMLElement>('[type="submit"]')!;
+      if (button.getAttribute('aria-busy') === 'true') return;
+      button.setAttribute('aria-busy', 'true');
+      status.replaceChildren();
+      const sent = await send(shell.dataset.form!, form);
+      button.removeAttribute('aria-busy');
+      say(sent ? 'success' : 'error');
+      if (sent) {
+        form.hidden = true;
+        status.focus();
+      }
     });
   });
+}
+
+async function send(collection: string, form: HTMLFormElement) {
+  const data = { ...Object.fromEntries(new FormData(form)), lang: document.documentElement.lang, page: location.pathname };
+  try {
+    const response = await fetch(`/api/collections/${collection}/records`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data),
+      signal: AbortSignal.timeout(15_000),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
 }

@@ -8,6 +8,6 @@ const copy = {
   en: { email: 'Email', emailError: 'Check the email. It should look like name@mail.com', submit: 'Subscribe', note: 'You can unsubscribe at any time.', success: ['Done!', 'I will let you know when I publish something new.'] },
 }[getLang(Astro.url)];
 ---
-<FormShell id="newsletter-form" submit={copy.submit} icon="mail" success={copy.success as [string, string]} note={copy.note} inline>
+<FormShell id="newsletter-form" collection="subscribers" submit={copy.submit} icon="mail" success={copy.success as [string, string]} note={copy.note} inline>
   <Field id="newsletter-email" name="email" type="email" label={copy.email} error={copy.emailError} autocomplete="email" required />
 </FormShell>

@@ -13,5 +13,9 @@ export default defineConfig({
   redirects: { '/proyectos': '/', '/en/projects': '/en/' },
   integrations: [mdx(), sitemap({ filter: page => !page.includes('/404/') })],
   markdown: { shikiConfig: { theme: codeTheme } },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // In production the backend serves this site, so /api/ is always the same origin. In dev: `make api`.
+    server: { proxy: { '/api': 'http://127.0.0.1:8090' } },
+  },
 });
