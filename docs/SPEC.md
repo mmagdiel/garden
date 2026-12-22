@@ -7,7 +7,7 @@ This document is for an agent starting with no context. Read it through section 
 
 The repository already contains the whole system, running. Your job is to build pages with these pieces.
 
-1. **Use the components that exist.** Before writing markup, look in section 6. `/en/styleguide/` shows all of them in both modes.
+1. **Use the components that exist.** Before writing markup, look in section 6. `/en/styleguide/` (`/guia-de-estilos/` in Spanish) shows all of them in both modes.
 2. **Use roles, never values.** No hex, no `rgb()`, no loose px sizes, no arbitrary color values. Tailwind's default palette is off: `bg-red-500`, `text-gray-600`, `shadow-lg` or `rounded-2xl` generate nothing, on purpose.
 3. **Do not use `dark:` for color.** Roles switch on their own. `dark:` is only for swapping an image or an icon.
 4. **If a piece is missing,** compose it from what is there. If that is not enough, create it in `src/components/ui/` with the same roles, then add it to the styleguide and to section 6.

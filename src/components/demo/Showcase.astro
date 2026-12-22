@@ -1,68 +1,99 @@
 ---
-// The whole system in one mode. Only used in /en/styleguide/.
+// The whole system in one mode. Only used in the styleguide, in the language of the page.
 import Button from '../ui/Button.astro'; import Card from '../ui/Card.astro'; import Badge from '../ui/Badge.astro'; import Logo from '../ui/Logo.astro'; import Signature from '../ui/Signature.astro';
 import Tag from '../ui/Tag.astro'; import Chip from '../ui/Chip.astro'; import Alert from '../ui/Alert.astro';
 import Field from '../ui/Field.astro'; import CodeBlock from '../ui/CodeBlock.astro'; import Tabs from '../ui/Tabs.astro';
 import Quote from '../ui/Quote.astro'; import Dialog from '../ui/Dialog.astro'; import Pagination from '../ui/Pagination.astro'; import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import ArticleCard from '../content/ArticleCard.astro'; import FeaturedArticle from '../content/FeaturedArticle.astro'; import ListTools from '../content/ListTools.astro'; import MediaCard from '../content/MediaCard.astro'; import ProjectCard from '../content/ProjectCard.astro';
+import { getLang } from '@/i18n';
 interface Props { theme: 'light' | 'dark' }
 const { theme } = Astro.props;
 const code = `// embed the corpus\nimport { embed } from './rag';\n\nexport async function search(text: string) {\n  const v = await embed(text, 1536);\n  return { v, source: "docs", ready: true };\n}`;
-const labels = { brand: 'Send', accent: 'Book', tech: 'Run', danger: 'Delete' } as const;
+const c = {
+  es: {
+    buttons: 'Botones', send: 'Enviar', book: 'Reservar', run: 'Ejecutar', delete: 'Eliminar', talk: 'Hablemos', hire: 'Contrátame', write: 'Escríbeme',
+    seeProjects: 'Ver proyectos', sendMessage: 'Enviar mensaje', apply: 'Aplicar', sending: 'Enviando', opening: 'Abriendo', readBlog: 'Leer el blog', discard: 'Descartar', copy: 'Copiar',
+    cards: 'Tarjetas', signature: 'Firma', signatureText: 'El marco siempre está visible.', interactive: 'Interactiva', interactiveText: 'El borde se convierte en el marco al pasar el cursor.',
+    project: 'Proyecto de ejemplo', projectText: 'Una línea que dice qué problema resuelve.', role: 'Rol', base: 'Base', baseText: 'Informa. No se puede pulsar.',
+    article: 'Artículo de ejemplo', articleText: 'Una línea que dice qué vas a aprender.', videoTitle: 'Video de ejemplo', video: 'Video',
+    list: 'Lista de artículos', tag: 'Etiqueta de ejemplo', search: 'Buscar artículos', newer: 'Artículo más nuevo', older: 'Artículo más antiguo', sample: 'Texto de ejemplo.',
+    pills: 'Píldoras', draft: 'borrador', published: 'publicado', new: 'nuevo', research: 'investigación', ready: 'listo', review: 'revisar', failed: 'falló', beta: 'beta', all: 'Todos', ai: 'IA',
+    messages: 'Mensajes', success: ['Mensaje enviado.', 'Responderé en dos días.'], info: ['Nuevo experimento.', 'Los datos son abiertos.'], warning: ['Contenido antiguo.', 'Escrito para otra versión.'], error: ['No se pudo enviar.', 'Revisa tu conexión.'],
+    fields: 'Campos', name: 'Nombre', nameHint: 'Cómo quieres que te llame.', email: 'Correo', emailValue: 'nombre@correo', emailError: 'Agrega un dominio, como .com', message: 'Mensaje', messageExample: 'Cuéntame del proyecto',
+    code: 'Código y pestañas', manager: 'Gestor de paquetes', text: 'Texto', crumb: 'Artículo', headline: ['Llevo ideas técnicas a la', 'realidad'],
+    paragraph: ['Párrafo normal con un', 'enlace dentro del texto', 'y una palabra', 'importante', ''], quote: 'Una cita corta que vale la pena recordar.', author: 'Autor de ejemplo',
+    openDialog: 'Abrir diálogo', dialogTitle: '¿Eliminar el borrador?', dialogText: 'Esto no se puede deshacer.', cancel: 'Cancelar', deleteDraft: 'Eliminar borrador',
+  },
+  en: {
+    buttons: 'Buttons', send: 'Send', book: 'Book', run: 'Run', delete: 'Delete', talk: 'Let’s talk', hire: 'Hire me', write: 'Write to me',
+    seeProjects: 'See projects', sendMessage: 'Send message', apply: 'Apply', sending: 'Sending', opening: 'Opening', readBlog: 'Read the blog', discard: 'Discard', copy: 'Copy',
+    cards: 'Cards', signature: 'Signature', signatureText: 'The frame is always visible.', interactive: 'Interactive', interactiveText: 'The border becomes the frame on hover.',
+    project: 'Sample project', projectText: 'One line that says which problem it solves.', role: 'Role', base: 'Base', baseText: 'Informs. Not clickable.',
+    article: 'Sample article', articleText: 'One line that says what you will learn.', videoTitle: 'Sample video', video: 'Video',
+    list: 'Article list', tag: 'Sample tag', search: 'Search articles', newer: 'Newer article', older: 'Older article', sample: 'Sample text.',
+    pills: 'Pills', draft: 'draft', published: 'published', new: 'new', research: 'research', ready: 'ready', review: 'review', failed: 'failed', beta: 'beta', all: 'All', ai: 'AI',
+    messages: 'Messages', success: ['Message sent.', 'I will reply within two days.'], info: ['New experiment.', 'The data is open.'], warning: ['Old content.', 'Written for another version.'], error: ['Could not send.', 'Check your connection.'],
+    fields: 'Fields', name: 'Name', nameHint: 'What you want me to call you.', email: 'Email', emailValue: 'name@mail', emailError: 'Add a domain, like .com', message: 'Message', messageExample: 'Tell me about the project',
+    code: 'Code and tabs', manager: 'Package manager', text: 'Text', crumb: 'Article', headline: ['I turn technical ideas into', 'real products'],
+    paragraph: ['Regular paragraph with a', 'link inside the text', 'and an', 'important', ' word'], quote: 'A short quote worth remembering.', author: 'Sample author',
+    openDialog: 'Open dialog', dialogTitle: 'Delete the draft?', dialogText: 'This cannot be undone.', cancel: 'Cancel', deleteDraft: 'Delete draft',
+  },
+}[getLang(Astro.url)];
+const labels = { brand: c.send, accent: c.book, tech: c.run, danger: c.delete };
 const colors = Object.keys(labels) as (keyof typeof labels)[];
 const date = new Date('2026-01-15');
 ---
 <div data-theme={theme} class="grid content-start gap-10 rounded-lg border border-line p-5 md:p-7" data-showcase>
   <section class="flex flex-wrap items-center gap-8"><Logo class="w-16!" /><Signature class="w-40 text-brand-decor" /></section>
-  <section class="grid gap-4"><h3>Buttons</h3>
+  <section class="grid gap-4"><h3>{c.buttons}</h3>
     <div class="flex flex-wrap items-center gap-4">
-      <Button variant="signature" size="lg" href="#" icon="arrow-up-right">Let’s talk</Button><Button variant="signature" color="accent">Hire me</Button><Button variant="signature" color="tech">Write to me</Button>
+      <Button variant="signature" size="lg" href="#" icon="arrow-up-right">{c.talk}</Button><Button variant="signature" color="accent">{c.hire}</Button><Button variant="signature" color="tech">{c.write}</Button>
     </div>
-    <div class="flex flex-wrap items-center gap-4">{colors.map(c => <Button color={c}>{labels[c]}</Button>)}</div>
-    <div class="flex flex-wrap items-center gap-4"><Button size="lg" href="#" icon="arrow-right" iconEnd>See projects</Button><Button size="lg" icon="send">Send message</Button><Button size="sm">Apply</Button><Button loading>Sending</Button><Button disabled>Send</Button></div>
-    <div class="flex flex-wrap items-center gap-4"><Button variant="signature" loading>Opening</Button><Button variant="text" href="#">Read the blog</Button><Button variant="text" color="danger">Discard</Button><Button variant="icon" aria-label="Copy" icon="copy" /></div>
+    <div class="flex flex-wrap items-center gap-4">{colors.map(color => <Button color={color}>{labels[color]}</Button>)}</div>
+    <div class="flex flex-wrap items-center gap-4"><Button size="lg" href="#" icon="arrow-right" iconEnd>{c.seeProjects}</Button><Button size="lg" icon="send">{c.sendMessage}</Button><Button size="sm">{c.apply}</Button><Button loading>{c.sending}</Button><Button disabled>{c.send}</Button></div>
+    <div class="flex flex-wrap items-center gap-4"><Button variant="signature" loading>{c.opening}</Button><Button variant="text" href="#">{c.readBlog}</Button><Button variant="text" color="danger">{c.discard}</Button><Button variant="icon" aria-label={c.copy} icon="copy" /></div>
   </section>
-  <section class="grid gap-4"><h3>Cards</h3>
+  <section class="grid gap-4"><h3>{c.cards}</h3>
     <div class="grid gap-5 sm:grid-cols-2">
-      <Card variant="signature" color="accent" title="Signature"><p>The frame is always visible.</p></Card>
-      <Card variant="interactive" title="Interactive" href="#"><p>The border becomes the frame on hover.</p></Card>
-      <ProjectCard title="Sample project" summary="One line that says which problem it solves." href="#" year={2026} role="Role" stack={['Astro', 'Python']} topics={['web']} featured />
-      <Card title="Base"><p>Informs. Not clickable.</p></Card>
-      <ArticleCard title="Sample article" summary="One line that says what you will learn." href="#" date={date} minutes={8} topics={['ai', 'web']} />
-      <MediaCard title="Sample video" href="#" date={date} topics={['ai']} meta={['Video', '12:40']} />
+      <Card variant="signature" color="accent" title={c.signature}><p>{c.signatureText}</p></Card>
+      <Card variant="interactive" title={c.interactive} href="#"><p>{c.interactiveText}</p></Card>
+      <ProjectCard title={c.project} summary={c.projectText} href="#" year={2026} role={c.role} stack={['Astro', 'Python']} topics={['web']} featured />
+      <Card title={c.base}><p>{c.baseText}</p></Card>
+      <ArticleCard title={c.article} summary={c.articleText} href="#" date={date} minutes={8} topics={['ai', 'web']} />
+      <MediaCard title={c.videoTitle} href="#" date={date} topics={['ai']} meta={[c.video, '12:40']} />
     </div>
   </section>
-  <section class="grid gap-5"><h3>Article list</h3>
-    <FeaturedArticle title="Sample article" summary="One line that says what you will learn." href="#" date={date} minutes={8} topics={['ai']} tags={['Sample tag']} />
-    <ListTools target={`articles-${theme}`} label="Search articles" topics={[{ key: 'web', count: 1 }, { key: 'math', count: 1 }]} total={2} />
+  <section class="grid gap-5"><h3>{c.list}</h3>
+    <FeaturedArticle title={c.article} summary={c.articleText} href="#" date={date} minutes={8} topics={['ai']} tags={[c.tag]} />
+    <ListTools target={`articles-${theme}`} label={c.search} topics={[{ key: 'web', count: 1 }, { key: 'math', count: 1 }]} total={2} />
     <div id={`articles-${theme}`} class="grid gap-5 sm:grid-cols-2">
-      <ArticleCard title="Newer article" summary="Sample text." href="#" date={date} minutes={3} topics={['web']} data-search="newer" data-date="2026-01-15" />
-      <ArticleCard title="Older article" summary="Sample text." href="#" date={new Date('2026-01-01')} minutes={5} topics={['math']} data-search="older" data-date="2026-01-01" />
+      <ArticleCard title={c.newer} summary={c.sample} href="#" date={date} minutes={3} topics={['web']} data-search={c.newer} data-date="2026-01-15" />
+      <ArticleCard title={c.older} summary={c.sample} href="#" date={new Date('2026-01-01')} minutes={5} topics={['math']} data-search={c.older} data-date="2026-01-01" />
     </div>
   </section>
-  <section class="grid gap-4"><h3>Pills</h3>
-    <div class="flex flex-wrap items-center gap-2"><Badge>draft</Badge><Badge color="brand">published</Badge><Badge color="accent">new</Badge><Badge color="tech">research</Badge><Badge color="success">ready</Badge><Badge color="warning">review</Badge><Badge color="danger">failed</Badge><Badge color="info">beta</Badge></div>
-    <div class="flex flex-wrap items-center gap-2"><Tag href="#">rag</Tag><Tag href="#" tech>llm</Tag><Chip>All</Chip><Chip active>AI</Chip><span class="count">12</span></div>
+  <section class="grid gap-4"><h3>{c.pills}</h3>
+    <div class="flex flex-wrap items-center gap-2"><Badge>{c.draft}</Badge><Badge color="brand">{c.published}</Badge><Badge color="accent">{c.new}</Badge><Badge color="tech">{c.research}</Badge><Badge color="success">{c.ready}</Badge><Badge color="warning">{c.review}</Badge><Badge color="danger">{c.failed}</Badge><Badge color="info">{c.beta}</Badge></div>
+    <div class="flex flex-wrap items-center gap-2"><Tag href="#">rag</Tag><Tag href="#" tech>llm</Tag><Chip>{c.all}</Chip><Chip active>{c.ai}</Chip><span class="count">12</span></div>
   </section>
-  <section class="grid gap-3"><h3>Messages</h3>
-    <Alert type="success" title="Message sent.">I will reply within two days.</Alert><Alert type="info" title="New experiment.">The data is open.</Alert><Alert type="warning" title="Old content.">Written for another version.</Alert><Alert type="error" title="Could not send.">Check your connection.</Alert>
+  <section class="grid gap-3"><h3>{c.messages}</h3>
+    <Alert type="success" title={c.success[0]}>{c.success[1]}</Alert><Alert type="info" title={c.info[0]}>{c.info[1]}</Alert><Alert type="warning" title={c.warning[0]}>{c.warning[1]}</Alert><Alert type="error" title={c.error[0]}>{c.error[1]}</Alert>
   </section>
-  <form class="grid gap-3"><h3>Fields</h3>
-    <Field id={`name-${theme}`} label="Name" hint="What you want me to call you." required />
-    <Field id={`email-${theme}`} label="Email" type="email" value="name@mail" aria-invalid="true" error="Add a domain, like .com" required />
-    <Field id={`message-${theme}`} label="Message" type="textarea" placeholder="Tell me about the project" />
+  <form class="grid gap-3"><h3>{c.fields}</h3>
+    <Field id={`name-${theme}`} label={c.name} hint={c.nameHint} required />
+    <Field id={`email-${theme}`} label={c.email} type="email" value={c.emailValue} aria-invalid="true" error={c.emailError} required />
+    <Field id={`message-${theme}`} label={c.message} type="textarea" placeholder={c.messageExample} />
   </form>
-  <section class="grid gap-4"><h3>Code and tabs</h3>
+  <section class="grid gap-4"><h3>{c.code}</h3>
     <CodeBlock file="src/rag.ts" code={code} />
-    <Tabs id={`tabs-${theme}`} label="Package manager" items={[{ id: 'npm', label: 'npm' }, { id: 'pnpm', label: 'pnpm' }, { id: 'bun', label: 'bun' }]}><p slot="npm">npm install</p><p slot="pnpm">pnpm add</p><p slot="bun">bun add</p></Tabs>
+    <Tabs id={`tabs-${theme}`} label={c.manager} items={[{ id: 'npm', label: 'npm' }, { id: 'pnpm', label: 'pnpm' }, { id: 'bun', label: 'bun' }]}><p slot="npm">npm install</p><p slot="pnpm">pnpm add</p><p slot="bun">bun add</p></Tabs>
   </section>
-  <section class="grid gap-4"><h3>Text</h3>
-    <Breadcrumbs items={[{ label: 'Blog', href: '#' }, { label: 'Article' }]} />
-    <p class="eyebrow">Forward Deployed Engineer</p><p class="font-display text-h2 font-medium text-heading">I turn technical ideas into <span class="text-brand-heading">real products</span></p><span class="brand-stroke"></span>
-    <p>Regular paragraph with a <a class="link" href="#">link inside the text</a> and an <strong>important</strong> word.</p>
-    <Quote author="Sample author">A short quote worth remembering.</Quote>
+  <section class="grid gap-4"><h3>{c.text}</h3>
+    <Breadcrumbs items={[{ label: 'Blog', href: '#' }, { label: c.crumb }]} />
+    <p class="eyebrow">Forward Deployed Engineer</p><p class="font-display text-h2 font-medium text-heading">{c.headline[0]} <span class="text-brand-heading">{c.headline[1]}</span></p><span class="brand-stroke"></span>
+    <p>{c.paragraph[0]} <a class="link" href="#">{c.paragraph[1]}</a> {c.paragraph[2]} <strong>{c.paragraph[3]}</strong>{c.paragraph[4]}.</p>
+    <Quote author={c.author}>{c.quote}</Quote>
     <Pagination current={2} total={5} prevUrl="#" nextUrl="#" />
   </section>
-  <section><Button color="danger" data-open={`dialog-${theme}`}>Open dialog</Button>
-    <Dialog id={`dialog-${theme}`} title="Delete the draft?"><p>This cannot be undone.</p><Fragment slot="actions"><Button variant="text" data-close>Cancel</Button><Button color="danger" data-close>Delete draft</Button></Fragment></Dialog></section>
+  <section><Button color="danger" data-open={`dialog-${theme}`}>{c.openDialog}</Button>
+    <Dialog id={`dialog-${theme}`} title={c.dialogTitle}><p>{c.dialogText}</p><Fragment slot="actions"><Button variant="text" data-close>{c.cancel}</Button><Button color="danger" data-close>{c.deleteDraft}</Button></Fragment></Dialog></section>
 </div>

@@ -1,0 +1,19 @@
+---
+// The styleguide in both languages: every component, in light and dark.
+import Base from '@/layouts/Base.astro';
+import PageHeader from '../site/PageHeader.astro';
+import Showcase from '../demo/Showcase.astro';
+import { getLang, styleguidePath } from '@/i18n';
+const lang = getLang(Astro.url);
+const copy = {
+  es: { tab: 'Guía de estilos', title: 'Sistema de diseño', lead: 'Todos los componentes en ambos modos. Todo el texto aquí es de ejemplo.' },
+  en: { tab: 'Styleguide', title: 'Design system', lead: 'Every component in both modes. All text here is sample text.' },
+}[lang];
+---
+<Base title={copy.tab} alternate={styleguidePath[lang === 'es' ? 'en' : 'es']} index={false}>
+  <PageHeader title={copy.title} lead={copy.lead} />
+  <div class="mx-auto grid max-w-page gap-6 px-4 pb-20 md:px-6 lg:grid-cols-2 *:min-w-0">
+    <Showcase theme="light" />
+    <Showcase theme="dark" />
+  </div>
+</Base>
