@@ -1,3 +1,5 @@
+import type { Lang } from '@/i18n';
+
 /** Site data. An empty link or email is not rendered. Never make up a URL: ask for it. */
 export const site = {
   name: 'mmagdiel',
@@ -13,6 +15,8 @@ export const site = {
   },
   /** Public contact email, shown in the footer. */
   email: 'magdielmarquezhernandez@gmail.com',
+  /** WhatsApp number with country code, digits only. It is public once written here: use a business number, never the personal one. */
+  whatsapp: '',
   /** Key = Tabler icon "brand-{key}"; the label comes from the key. */
   social: {
     github: 'https://github.com/mmagdiel',
@@ -20,3 +24,10 @@ export const site = {
     youtube: '',
   } as Record<string, string>,
 };
+
+/** Link that opens a chat with a first message. Without a number: empty in a build, a demo link in development. */
+export function whatsappUrl(lang: Lang) {
+  if (!site.whatsapp && !import.meta.env.DEV) return '';
+  const text = { es: 'Hola, Magdiel. Quiero contarte sobre un proyecto.', en: 'Hi, Magdiel. I want to tell you about a project.' }[lang];
+  return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+}

@@ -1,0 +1,17 @@
+---
+// A short message, for anything that is not a project.
+import Field from '../ui/Field.astro';
+import FormShell from './FormShell.astro';
+import { getLang } from '@/i18n';
+const copy = {
+  es: { name: 'Nombre', nameError: 'Escribe tu nombre.', email: 'Correo', emailError: 'Revisa el correo. Debe verse como nombre@correo.com', message: 'Mensaje', messageError: 'Escribe tu mensaje.', submit: 'Enviar mensaje', success: ['Mensaje enviado.', 'Te responderé a tu correo.'] },
+  en: { name: 'Name', nameError: 'Write your name.', email: 'Email', emailError: 'Check the email. It should look like name@mail.com', message: 'Message', messageError: 'Write your message.', submit: 'Send message', success: ['Message sent.', 'I will reply to your email.'] },
+}[getLang(Astro.url)];
+---
+<FormShell id="contact-form" submit={copy.submit} success={copy.success as [string, string]}>
+  <div class="grid gap-4 sm:grid-cols-2">
+    <Field id="contact-name" name="name" label={copy.name} error={copy.nameError} autocomplete="name" maxlength="120" required />
+    <Field id="contact-email" name="email" type="email" label={copy.email} error={copy.emailError} autocomplete="email" required />
+  </div>
+  <Field id="contact-message" name="message" type="textarea" label={copy.message} error={copy.messageError} maxlength="5000" required />
+</FormShell>

@@ -260,7 +260,7 @@ html:not(.js) .card--interactive { box-shadow: none; }
 .toasts .alert { box-shadow: var(--elevation-3); animation: rise var(--duration-slow) var(--ease-in-out) both; }
 
 /* ---------- Field ----------------------------------------------------------- */
-.field { display: grid; gap: 6px; }
+.field { display: grid; align-content: start; gap: 6px; }
 .field label { font: 500 var(--text-sm) / 1.4 var(--font-sans); color: var(--heading); }
 .field__control {
   width: 100%; min-height: 44px; padding: 10px 12px;
@@ -279,6 +279,24 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .field:has([aria-invalid="true"]) .field__error { display: flex; }
 .field:has([aria-invalid="true"]) .field__hint { display: none; }
 .field__control[aria-invalid="true"] { border-color: var(--danger-decor); }
+/* Choice: radio pills. The native control stays in the page for keyboard and screen readers. */
+.choice { display: grid; gap: 10px; }
+.choice__label { font: 500 var(--text-base) / 1.4 var(--font-sans); color: var(--heading); }
+.choice__options { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice label {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px;
+  border: 1px solid var(--field-border); border-radius: var(--radius-full); color: var(--body);
+  font: 500 var(--text-sm) / 1.3 var(--font-sans); cursor: pointer;
+  transition: background-color var(--duration-fast), border-color var(--duration-fast), color var(--duration-fast);
+}
+.choice label:hover { border-color: var(--heading); color: var(--heading); }
+.choice input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.choice label .icon { display: none; width: 16px; height: 16px; }
+.choice label:has(:checked) { background: var(--brand-solid); border-color: var(--brand-solid); color: var(--on-solid); }
+.choice label:has(:checked) .icon { display: block; }
+.choice label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.choice[aria-invalid="true"] label { border-color: var(--danger-decor); }
+.choice[aria-invalid="true"] .field__error { display: flex; }
 .field__control:disabled { background: var(--subtle); opacity: .45; cursor: not-allowed; }
 
 /* ---------- Code ------------------------------------------------------------ */

@@ -1,6 +1,7 @@
 ---
 // Blog index in both languages: the newest post, then all of them with search, filter and sort.
 import Base from '@/layouts/Base.astro';
+import Newsletter from '../forms/Newsletter.astro';
 import PageHeader from '../site/PageHeader.astro';
 import Section from '../site/Section.astro';
 import ArticleCard from '../content/ArticleCard.astro';
@@ -48,4 +49,5 @@ const columns = (posts.length - 1) % 3 === 1 ? 'sm:grid-cols-2' : 'sm:grid-cols-
       </div>
     </Fragment>}
   </Section> : <Section><p class="text-center text-lg">{copy.empty}</p></Section>}
+  <Newsletter />
 </Base>

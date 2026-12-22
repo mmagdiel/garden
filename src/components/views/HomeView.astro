@@ -2,6 +2,7 @@
 // Home page in both languages: who Magdiel is, then his projects.
 import Base from '@/layouts/Base.astro';
 import PageHeader from '../site/PageHeader.astro';
+import TalkBand from '../site/TalkBand.astro';
 import Section from '../site/Section.astro';
 import Button from '../ui/Button.astro';
 import FeaturedProject from '../content/FeaturedProject.astro';
@@ -47,4 +48,5 @@ const showFilter = rest.length >= 6 && used.length > 1;
       {rest.map(p => <ProjectCard {...p.data} href={entryUrl('projects', p.id, lang)} />)}
     </div>}
   </Section>}
+  <TalkBand />
 </Base>

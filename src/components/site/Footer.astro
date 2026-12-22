@@ -3,7 +3,7 @@
 import Signature from '../ui/Signature.astro';
 import Icon from '../ui/Icon.astro';
 import { getLang, menu, routes, styleguidePath, t } from '@/i18n';
-import { site } from '@/lib/site';
+import { site, whatsappUrl } from '@/lib/site';
 const lang = getLang(Astro.url);
 const s = t(lang);
 const labels: Record<string, string> = { github: 'GitHub', linkedin: 'LinkedIn', youtube: 'YouTube' };
@@ -11,6 +11,7 @@ const contact = [
   ...Object.entries(site.social).filter(([, url]) => url)
     .map(([key, url]) => ({ label: labels[key] ?? key, href: url, icon: `brand-${key}`, rel: 'me' })),
   ...(site.email ? [{ label: s.email, href: `mailto:${site.email}`, icon: 'mail', rel: undefined }] : []),
+  ...(whatsappUrl(lang) ? [{ label: s.whatsapp, href: whatsappUrl(lang), icon: 'brand-whatsapp', rel: undefined }] : []),
 ];
 ---
 <footer class="site-footer">

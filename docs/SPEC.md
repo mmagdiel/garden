@@ -197,7 +197,7 @@ How to choose: **solid leads, signature invites to talk.** The main action of a 
 
 ```astro
 <Button size="lg" href="#projects" icon="arrow-down" iconEnd>See projects</Button>
-<Button variant="signature" size="lg" href="mailto:…" icon="arrow-up-right">Let's talk</Button>
+<Button variant="signature" size="lg" href={routes.contact[lang]} icon="arrow-up-right">Let's talk</Button>
 <Button type="submit" icon="send">Send message</Button>
 <Button color="danger" data-open="delete-draft">Delete draft</Button>
 <Button loading>Sending</Button>
@@ -274,6 +274,7 @@ All in `src/components/`. Import them with `@/components/...`.
 | `Chip` | `active` + button attributes | A filter you toggle. Uses `aria-pressed` |
 | `Alert` | `type`: success, warning, error, info · `title` | A message inside the page |
 | `Field` | `id`, `label`, `type`, `hint`, `error`, `options`, `required` | Every form field |
+| `Choice` | `id`, `label`, `options`, `error`, `required` | One answer out of a few, as radio pills. More than six: `Field` with `select` |
 | `CodeBlock` | `file`, `lang`, `code` or a ``` block inside | Code with a file name and a copy button |
 | `Pre` | — | Turns the plain ``` blocks of an MDX body into `CodeBlock`: `<Content components={{ pre: Pre }} />` |
 | `FootnoteRef`, `Footnote` | `mark`: `*`, `**`, `***` | A clarification that does not interrupt the text. The mark goes in the sentence, the note at the end of the MDX file |
@@ -309,6 +310,17 @@ Standalone classes: `brand-stroke`, `eyebrow`, `link`, `count`, `prose`. Toasts:
 | `PageHeader` | `title`, `eyebrow`, `lead`, `large`, `tech`, slots `title`, `before`, `actions`. First thing on every page |
 | `Section` | `title`, `id`, `background`: page or subtle, slot `link`. Everything else on the page goes inside one |
 | `ThemeToggle` | Lives in the header |
+| `TalkBand` | Closing invitation that leads to the contact page. End of the home page, of each project and of each article |
+| `WhatsAppButton` | Needs `whatsapp` in `src/lib/site.ts`. Empty: hidden in a build, demo link in development |
+
+### forms/
+
+| Component | Notes |
+|---|---|
+| `NeedsForm` | Three questions, name and phone. The promise: Magdiel contacts them to talk about the project |
+| `ContactForm` | Name, email and message |
+| `Newsletter` | Full band. Blog, notes and the end of each article. One per page |
+| `FormShell` | What they share. **Layout only for now**: nothing is sent. In development it shows the final message; in a build it says the form is not active and gives the email. Connect it in `src/lib/forms.ts` |
 
 **Header.** 64px (56 on mobile), sticky. Transparent at the top; after scrolling 8px it takes the page background and a line. Order: logo and name on the left, then menu, language, theme on the right.
 
@@ -408,6 +420,7 @@ Composition:
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built** |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Who he is, with his LinkedIn · experience by date · education, languages and skills · contact. Data in `src/data/career.ts` | signature: Write to me | **Built** |
+| Contact | `/contacto/` · `/en/contact/` | Get a call about a project | Assessment of three questions with phone · what happens next · plain message · WhatsApp, email and LinkedIn. Not in the menu | solid: Start | **Layout built**, forms not connected |
 | 404 | `/404/` · `/en/404/` | Get back | Moly, the puppy that ate the page · one sentence and two links | solid: Go home | **Built** |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.

@@ -1,0 +1,37 @@
+---
+// What every form shares: sending, the answer and the case without JavaScript.
+// LAYOUT ONLY: nothing is sent yet. When the endpoint exists, send the data in src/lib/forms.ts.
+import Alert from '../ui/Alert.astro';
+import Button from '../ui/Button.astro';
+import { getLang } from '@/i18n';
+import { site } from '@/lib/site';
+interface Props { id: string; submit: string; icon?: string; success: [title: string, text: string]; note?: string; inline?: boolean }
+const { id, submit, icon = 'send', success, note, inline = false } = Astro.props;
+const copy = {
+  es: { preview: 'Vista previa: no se envió ningún dato.', pending: ['Este formulario todavía no está activo.', 'Tus datos no se enviaron. Escríbeme a'], noscript: 'Para usar este formulario activa JavaScript, o escríbeme a' },
+  en: { preview: 'Preview: no data was sent.', pending: ['This form is not active yet.', 'Your details were not sent. Write to me at'], noscript: 'To use this form turn on JavaScript, or write to me at' },
+}[getLang(Astro.url)];
+const preview = import.meta.env.DEV;
+---
+<div data-form>
+  {/* "post" keeps personal data out of the URL if the script ever fails. */}
+  <form id={id} method="post" class:list={[inline ? 'grid gap-x-3 gap-y-3 sm:gap-y-0 sm:grid-cols-[minmax(0,1fr)_auto]' : 'grid gap-4']}>
+    <slot />
+    <div class:list={['js-only', inline && 'sm:pt-[1.65rem]']}>
+      <Button type="submit" size={inline ? 'md' : 'lg'} icon={icon} class={inline ? 'h-11!' : undefined}>{submit}</Button>
+    </div>
+    {note && <p class:list={['text-sm', inline && 'sm:col-span-2']}>{note}</p>}
+    <noscript><p>{copy.noscript}{' '}<a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</p></noscript>
+  </form>
+  <div role="status" tabindex="-1" data-form-status>
+    <template>
+      {preview
+        ? <Alert type="success" title={success[0]}>{success[1]}{' '}<em>{copy.preview}</em></Alert>
+        : <Alert type="warning" title={copy.pending[0]}>{copy.pending[1]}{' '}<a class="link" href={`mailto:${site.email}`}>{site.email}</a>.</Alert>}
+    </template>
+  </div>
+</div>
+<script>
+  import { mountForms } from '@/lib/forms';
+  mountForms();
+</script>

@@ -1,0 +1,29 @@
+---
+// One answer out of a few, always visible. For long lists use Field with type="select".
+import Icon from './Icon.astro';
+interface Props {
+  id: string; label: string; options: { value: string; label: string }[];
+  /** Says what to do: "Choose one option". Shown when sending without an answer. */
+  error?: string;
+  required?: boolean;
+}
+const { id, label, options, error, required = false } = Astro.props;
+---
+<div class="choice" role="radiogroup" aria-labelledby={`${id}-label`} aria-describedby={`${id}-error`} aria-required={required ? 'true' : undefined} data-choice>
+  <p class="choice__label" id={`${id}-label`}>{label}</p>
+  <div class="choice__options">
+    {options.map(o => <label><input type="radio" name={id} value={o.value} required={required} /><Icon name="check" /><span>{o.label}</span></label>)}
+  </div>
+  <p class="field__error" id={`${id}-error`}><Icon name="circle-x" /><span>{error}</span></p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-choice]').forEach(group => {
+    group.addEventListener('change', () => group.removeAttribute('aria-invalid'));
+    // "invalid" does not bubble, so it is caught on the way down.
+    group.addEventListener('invalid', e => {
+      e.preventDefault();
+      group.setAttribute('aria-invalid', 'true');
+      (e.target as HTMLInputElement).form?.querySelector<HTMLElement>('input:invalid, textarea:invalid, select:invalid')?.focus();
+    }, true);
+  });
+</script>

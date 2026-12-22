@@ -2,8 +2,10 @@
 // One post or one note, in either language. The body comes from the MDX file.
 import { render, type CollectionEntry } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import Newsletter from '../forms/Newsletter.astro';
 import PageHeader from '../site/PageHeader.astro';
 import Section from '../site/Section.astro';
+import TalkBand from '../site/TalkBand.astro';
 import Badge from '../ui/Badge.astro';
 import Breadcrumbs from '../ui/Breadcrumbs.astro';
 import Button from '../ui/Button.astro';
@@ -24,12 +26,12 @@ const copy = {
   es: {
     blog: { one: 'Artículo', inside: 'En este artículo', all: 'Todos los artículos' },
     notes: { one: 'Nota', inside: 'En esta nota', all: 'Todas las notas' },
-    related: 'Sigue el hilo', talk: 'Hablemos',
+    related: 'Sigue el hilo',
   },
   en: {
     blog: { one: 'Article', inside: 'In this article', all: 'All articles' },
     notes: { one: 'Note', inside: 'In this note', all: 'All notes' },
-    related: 'Keep following the thread', talk: 'Let’s talk',
+    related: 'Keep following the thread',
   },
 }[lang];
 const own = copy[collection];
@@ -102,9 +104,9 @@ const { Content } = await render(entry);
     <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{related.map(e => <ArticleCard {...articleCard(e, lang)} />)}</div>
   </Section>}
 
-  <div class="mx-auto max-w-page px-4 pb-section md:px-6">
-    <Button variant="signature" size="lg" href={`mailto:${site.email}`} icon="arrow-up-right">{copy.talk}</Button>
-  </div>
+  <Newsletter />
+
+  <TalkBand />
 </Base>
 <script>
   import { toast } from '@/lib/toast';

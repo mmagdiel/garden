@@ -6,7 +6,7 @@ import Section from '../site/Section.astro';
 import Badge from '../ui/Badge.astro';
 import Button from '../ui/Button.astro';
 import Card from '../ui/Card.astro';
-import { getLang } from '@/i18n';
+import { getLang, routes } from '@/i18n';
 import { education, jobs, skills, spoken } from '@/data/career';
 import { site } from '@/lib/site';
 
@@ -67,6 +67,6 @@ const years = (from: number, to: number) => (from === to ? `${from}` : `${from} 
 
   <Section title={copy.talk} id="contact">
     <p class="-mt-4 mb-8 text-lg">{copy.talkLead}</p>
-    <Button variant="signature" size="lg" href={`mailto:${site.email}`} icon="arrow-up-right">{copy.cta}</Button>
+    <Button variant="signature" size="lg" href={routes.contact[lang]} icon="arrow-up-right">{copy.cta}</Button>
   </Section>
 </Base>

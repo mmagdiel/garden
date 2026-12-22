@@ -1,0 +1,11 @@
+---
+// Opens a WhatsApp chat with a first message. Without a number in src/lib/site.ts it shows only in development.
+import Button from '../ui/Button.astro';
+import { getLang, t } from '@/i18n';
+import { whatsappUrl } from '@/lib/site';
+interface Props { size?: 'md' | 'lg' }
+const { size = 'lg' } = Astro.props;
+const lang = getLang(Astro.url);
+const href = whatsappUrl(lang);
+---
+{href && <Button variant="text" size={size} href={href} icon="brand-whatsapp" target="_blank" rel="noopener">{t(lang).whatsapp}</Button>}
