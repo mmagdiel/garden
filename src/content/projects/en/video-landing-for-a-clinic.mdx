@@ -1,0 +1,38 @@
+---
+title: "A video landing page that brings in leads and costs very little"
+summary: "For an aesthetic clinic in Miami: a video that guides the visit, a short assessment and a form. More than 50 leads and USD 1 in video transfer."
+lang: en
+pair: clinic-video-landing
+topics: [web, cloud]
+year: 2026
+role: Client project
+stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
+image: ../../../assets/projects/clinic-video-landing.png
+imageAlt: "Assessment on the page, in Spanish: it asks what bothers you most about your skin and offers four answers to choose from."
+url: https://laser-co2-fractal.canvastetic.cloud/
+order: 2
+---
+## The problem
+
+An aesthetic clinic in Miami wanted to present its CO₂ laser treatment and collect the details of people who were interested. A treatment like this needs an explanation before you ask anyone for their phone number. I also wanted the page to be cheap to keep online.
+
+## What I did
+
+I built a page led by a video, a format known as a VSL (video sales letter):
+
+1. **The video comes first.** On arrival you only see the presentation of the treatment.
+2. **After 45 seconds the rest opens.** The treatments, the assessment and the contact form appear, for people who have already shown interest.
+3. **A two-question assessment.** What bothers them about their skin and what they have tried before.
+4. **The form.** The details arrive together with the answers, so the sales team knows what to talk about before calling.
+
+## Decisions and trade-offs
+
+- **A single container.** The page and the backend are compiled together into one Go program, built on PocketBase. There are no separate services to coordinate; in exchange, any change to the text needs a new deployment.
+- **A small server.** Everything runs on one of the cheapest DigitalOcean instances: 1 GB of RAM and one processor. That is enough because the page is static and the server only stores forms.
+- **The video lives elsewhere.** Bunny, a content delivery network that charges by use, delivers it. The heaviest part of the page never goes through the server.
+- **The data is protected.** Anyone can send the form, but only an administrator can read the leads. There are also filters against bots and repeated submissions.
+- **If the video fails, the page opens.** A player error does not leave anyone unable to write to the clinic.
+
+## Outcome
+
+The page has collected more than 50 leads, which the sales team uses to offer its services. So far, video transfer has cost USD 1 in total.

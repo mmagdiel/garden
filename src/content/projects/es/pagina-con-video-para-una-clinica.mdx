@@ -1,0 +1,38 @@
+---
+title: "Una página con video que consigue contactos y cuesta muy poco"
+summary: "Para una clínica estética de Miami: un video que guía la visita, una evaluación corta y un formulario. Más de 50 contactos y 1 USD en transferencia de video."
+lang: es
+pair: clinic-video-landing
+topics: [web, cloud]
+year: 2026
+role: Proyecto para cliente
+stack: [Astro, Tailwind CSS, Go, PocketBase, Bunny Stream, Docker, Coolify, DigitalOcean]
+image: ../../../assets/projects/clinic-video-landing.png
+imageAlt: "Evaluación de la página: pregunta qué es lo que más incomoda de la piel y ofrece cuatro respuestas para elegir."
+url: https://laser-co2-fractal.canvastetic.cloud/
+order: 2
+---
+## El problema
+
+Una clínica estética de Miami quería dar a conocer su tratamiento con láser CO₂ y recibir los datos de las personas interesadas. Un tratamiento así necesita explicación antes de pedirle a alguien que deje su teléfono. También busqué que mantener la página en línea costara poco.
+
+## Qué hice
+
+Construí una página guiada por un video, un formato conocido como VSL (*video sales letter*):
+
+1. **Primero, el video.** Al llegar solo se ve la presentación del tratamiento.
+2. **A los 45 segundos se abre el resto.** Aparecen los tratamientos, la evaluación y el contacto, para quien ya mostró interés.
+3. **Una evaluación de dos preguntas.** Qué le incomoda de su piel y qué ha intentado antes.
+4. **El formulario.** Los datos llegan junto con las respuestas, así el equipo de ventas sabe de qué hablar antes de llamar.
+
+## Decisiones y costos
+
+- **Un solo contenedor.** La página y el backend se compilan juntos en un único programa de Go, con PocketBase como base. No hay servicios separados que coordinar; a cambio, cualquier cambio de texto pide un nuevo despliegue.
+- **Un servidor pequeño.** Todo corre en una de las instancias más económicas de DigitalOcean: 1 GB de RAM y un procesador. Alcanza porque la página es estática y el servidor solo guarda formularios.
+- **El video vive en otro lado.** Lo entrega Bunny, una red de distribución de contenido que cobra por uso. Así el video, que es lo más pesado, no pasa por el servidor.
+- **Los datos, protegidos.** Cualquiera puede enviar el formulario, pero solo un administrador puede leer los contactos. También hay filtros contra robots y envíos repetidos.
+- **Si el video falla, la página se abre.** Un error del reproductor no deja a nadie sin poder escribir a la clínica.
+
+## Resultado
+
+La página ha reunido más de 50 contactos, que el equipo de ventas usa para ofrecer sus servicios. Hasta ahora, la transferencia de video ha costado 1 USD en total.

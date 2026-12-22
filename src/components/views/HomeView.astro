@@ -43,7 +43,7 @@ const showFilter = rest.length >= 6 && used.length > 1;
   {projects.length > 0 && <Section title={copy.projects} id="projects">
     {featured && <FeaturedProject {...featured.data} href={entryUrl('projects', featured.id, lang)} />}
     {showFilter && <div class="mt-8"><TopicFilter target="project-grid" topics={used} /></div>}
-    {rest.length > 0 && <div id="project-grid" class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+    {rest.length > 0 && <div id="project-grid" class:list={['mt-8 grid gap-5 sm:grid-cols-2', rest.length % 3 !== 1 && 'lg:grid-cols-3']}>
       {rest.map(p => <ProjectCard {...p.data} href={entryUrl('projects', p.id, lang)} />)}
     </div>}
   </Section>}
