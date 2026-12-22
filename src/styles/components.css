@@ -339,6 +339,15 @@ textarea.field__control { min-height: 128px; resize: vertical; }
 .site-footer a.site-footer__contact:hover { color: var(--brand-strong); }
 .site-footer a:not(.btn):hover { color: var(--heading); text-decoration: underline; text-underline-offset: 3px; }
 
+/* ---------- 404 illustration (src/assets/pageEaten.svg, from undraw.co) -------
+   The dog is copper; its eyes, nose and lines stay on ink in both modes.      */
+.page-eaten__dog { fill: var(--accent-decor); }
+.page-eaten__ink { fill: var(--ink-base); }
+.page-eaten__light { fill: var(--cocoa-50); }
+.page-eaten__paper { fill: light-dark(var(--cocoa-200), var(--cocoa-600)); }
+.page-eaten__print { fill: light-dark(var(--cocoa-400), var(--cocoa-800)); }
+.page-eaten__photo { fill: light-dark(var(--cocoa-50), var(--cocoa-400)); }
+
 /* ---------- 16:9 cover (articles, videos, social) ---------------------------
    Always on ink, in both modes. No signature frame.                          */
 .cover { container-type: inline-size; aspect-ratio: 16 / 9; width: 100%; overflow: hidden; border: 1px solid var(--ink-line); border-radius: var(--radius-sm); background: var(--ink-base); }

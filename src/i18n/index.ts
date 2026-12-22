@@ -15,6 +15,9 @@ export type SectionKey = keyof typeof routes;
 /** Where each project page lives. Its index is the home page. */
 export const projectsPath: Record<Lang, string> = { es: '/proyectos/', en: '/en/projects/' };
 
+/** Page not found. Hosts serve the Spanish one for any missing URL; it sends /en/ visitors to the English one. */
+export const notFoundPath: Record<Lang, string> = { es: '/404/', en: '/en/404/' };
+
 /** Main menu order: Learn, Blog, Notes, Talks, About. Projects are the home page, so the logo leads to them.
     It lists every section, including the ones still to be built. */
 export const menu: SectionKey[] = ['learn', 'blog', 'notes', 'talks', 'about'];

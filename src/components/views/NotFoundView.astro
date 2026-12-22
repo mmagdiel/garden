@@ -1,0 +1,31 @@
+---
+// Page not found, in both languages. Hosts serve /404.html for every missing URL, so the Spanish page
+// sends visitors of /en/… to the English one.
+import Base from '@/layouts/Base.astro';
+import Button from '../ui/Button.astro';
+import PageEaten from '@/assets/pageEaten.svg';
+import { getLang, notFoundPath, routes } from '@/i18n';
+
+const lang = getLang(Astro.url);
+const copy = {
+  es: { error: 'Error 404', title: 'El perro se comió esta página', lead: 'La dirección no existe o cambió de lugar. El perro lo niega todo.', home: 'Volver al inicio', blog: 'Leer el blog' },
+  en: { error: 'Error 404', title: 'The dog ate this page', lead: 'This address does not exist or has moved. The dog denies everything.', home: 'Go home', blog: 'Read the blog' },
+}[lang];
+---
+<Base title={copy.title} description={copy.lead} alternate={notFoundPath[lang === 'es' ? 'en' : 'es']} index={false}>
+  {lang === 'es' && <script is:inline slot="head" define:vars={{ english: notFoundPath.en }}>
+    if (location.pathname.startsWith('/en/')) location.replace(english);
+  </script>}
+  <div class="mx-auto grid max-w-page items-center gap-10 px-4 py-section md:grid-cols-2 md:px-6">
+    <div>
+      <p class="eyebrow mb-4">{copy.error}</p>
+      <h1>{copy.title}</h1>
+      <p class="mt-5 text-lg">{copy.lead}</p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <Button size="lg" href={routes.home[lang]} icon="arrow-left">{copy.home}</Button>
+        <Button variant="text" href={routes.blog[lang]}>{copy.blog}</Button>
+      </div>
+    </div>
+    <PageEaten class="mx-auto h-auto w-full max-w-xs md:max-w-sm" aria-hidden="true" />
+  </div>
+</Base>
