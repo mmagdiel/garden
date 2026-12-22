@@ -407,7 +407,7 @@ Composition:
 | Notes | `/notas/` · `/en/notes/` | Follow what he is exploring | Simple list by date, with its kind as a badge | The note | **Built** |
 | Talks | `/charlas/` · `/en/talks/` | Watch one or invite him | Upcoming, if any · past talks with event, date, slides and video | signature: Invite me | To build |
 | About | `/sobre-mi/` · `/en/about/` | Trust him | Short story · experience · education · what he works on now · contact | signature: Write to me | To build |
-| 404 | `/404/` · `/en/404/` | Get back | The dog that ate the page · one sentence and two links | solid: Go home | **Built** |
+| 404 | `/404/` · `/en/404/` | Get back | Moly, the puppy that ate the page · one sentence and two links | solid: Go home | **Built** |
 
 What goes where: **Learn** teaches step by step (including videos). **Blog** has long, edited articles. **Notes** are brief: a hack or a snippet, like a GitHub gist. **Talks** are given at events.
 
