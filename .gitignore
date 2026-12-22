@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # Private documents: the resumes hold personal data and this repository is public
 docs/*.pdf
+
+# Backend: visitors' data, the compiled binary and the site copied before compiling
+backend/pb_data/
+backend/server
+backend/public/*
+!backend/public/.gitkeep
